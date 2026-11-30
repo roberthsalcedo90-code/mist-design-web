@@ -296,7 +296,13 @@
             </div>
             <div class="nav-item"><a class="nav-link ${page === 'manifiesto.html' ? 'active' : ''}" href="manifiesto.html">Manifiesto</a></div>
             <div class="nav-item"><a class="nav-link ${page === 'diario.html' ? 'active' : ''}" href="diario.html">Blog</a></div>
-            <div class="nav-item"><a class="nav-link ${page === 'alianzas.html' ? 'active' : ''}" href="alianzas.html">Alianzas</a></div>
+            <div class="nav-item">
+              <a class="nav-link ${page === 'contacto.html' || page === 'alianzas.html' ? 'active' : ''}" href="contacto.html">Contacto ▾</a>
+              <div class="nav-dropdown" style="min-width:190px;">
+                <a href="contacto.html" ${page === 'contacto.html' ? 'style="color:var(--forest-btn); font-weight:800;"' : ''}><span>Contacto</span><span>→</span></a>
+                <a href="alianzas.html" ${page === 'alianzas.html' ? 'style="color:var(--forest-btn); font-weight:800;"' : ''}><span>Alianzas</span><span>→</span></a>
+              </div>
+            </div>
           </nav>
 
           <div class="header-actions">
@@ -309,7 +315,6 @@
               ${bagSvg}
               <span class="circle-badge js-cart-count">0</span>
             </button>
-            <a href="contacto.html" class="mist-contact-link">Contacto</a>
             <button class="mobile-toggle" type="button" onclick="document.getElementById('mobileDrawer').classList.toggle('open')">Menú</button>
           </div>
         </div>
@@ -321,8 +326,9 @@
         ${furnitureSubs.map(s => `<a href="catalogo.html${s.col ? '?col=' + encodeURIComponent(s.col) : ''}" style="font-size:0.95rem; padding-left:0.6rem; color:rgba(255,255,255,0.88);">${s.label}</a>`).join('')}
         <a href="manifiesto.html" style="font-size:1.05rem; font-weight:600; border-top:1px solid rgba(255,255,255,0.14); padding-top:0.7rem;">Manifiesto</a>
         <a href="diario.html" style="font-size:1.05rem; font-weight:600;">Blog</a>
-        <a href="alianzas.html" style="font-size:1.05rem; font-weight:600;">Alianzas Mist</a>
-        <a href="contacto.html" style="font-size:1.05rem; font-weight:600;">Contacto &amp; Cita individual</a>
+        <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--sand); margin-top:0.4rem;">Contacto</div>
+        <a href="contacto.html" style="font-size:1rem; font-weight:600; padding-left:0.6rem;">Contacto &amp; Cita previa</a>
+        <a href="alianzas.html" style="font-size:1rem; font-weight:600; padding-left:0.6rem; color:rgba(255,255,255,0.88);">Alianzas · Mist Trade</a>
       </div>
     `;
     document.body.prepend(headerWrap);

@@ -162,6 +162,14 @@ button { cursor: pointer; }
 }
 .nav-item:hover .nav-dropdown,
 .nav-item:focus-within .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dropdown::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
 .nav-dropdown a {
   display: flex;
   justify-content: space-between;
@@ -2217,6 +2225,242 @@ button { cursor: pointer; }
   line-height: 0.9;
 }
 
+/* ==================== ALIANZAS MIST TRADE ==================== */
+.alianzas-hero-band {
+  background: #F4F4F4;
+  padding: clamp(3rem, 5.5vw, 4.8rem) 0;
+}
+.alianzas-hero-grid {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.8rem, 4vw, 3rem);
+  align-items: center;
+}
+.alianzas-hero-title {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 800;
+  color: #04241F;
+  line-height: 1.02;
+  text-align: center;
+  margin: 0 0 1.25rem;
+}
+.alianzas-hero-title .font-bimbo {
+  display: block;
+  font-size: 1.4em;
+  font-weight: 400;
+  color: #882407;
+  line-height: 0.9;
+  margin-top: 0.12em;
+}
+.alianzas-hero-copy {
+  font-size: 0.88rem;
+  line-height: 1.68;
+  color: #3D3B38;
+  text-align: justify;
+  max-width: 380px;
+  margin: 0 auto 1.15rem;
+}
+.alianzas-tag-caption {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.alianzas-hero-art img {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.alianzas-form-band {
+  background: #FFFFFF;
+  padding: clamp(3rem, 5.5vw, 4.6rem) 0;
+}
+.alianzas-form-grid {
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 3.4rem);
+  align-items: center;
+}
+.alianzas-form-photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  display: block;
+}
+.alianzas-form-title {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 500;
+  color: #882407;
+  line-height: 1.12;
+  margin: 0 0 1.35rem;
+}
+.alianzas-field { margin-bottom: 0.9rem; }
+.alianzas-field label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #882407;
+  margin-bottom: 0.3rem;
+}
+.alianzas-field input,
+.alianzas-field textarea {
+  width: 100%;
+  background: #EDEDED;
+  border: 1px solid #DFDFDF;
+  border-radius: 6px;
+  padding: 0.68rem 0.9rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.alianzas-field textarea { min-height: 82px; resize: vertical; }
+.alianzas-field input:focus,
+.alianzas-field textarea:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #882407;
+}
+.alianzas-submit-wrap { display: flex; justify-content: flex-end; margin-top: 0.4rem; }
+.alianzas-submit-btn {
+  background: #882407;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 999px;
+  padding: 0.62rem 2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.alianzas-submit-btn:hover { background: #6E1C05; transform: translateY(-1px); }
+
+.alianzas-beneficios-band {
+  background: #882407;
+  color: #FFFFFF;
+  padding: clamp(3rem, 5.5vw, 4.4rem) 0;
+}
+.alianzas-beneficios-title {
+  text-align: center;
+  font-size: clamp(2.6rem, 5vw, 3.8rem);
+  font-weight: 400;
+  color: #F6F3EE;
+  line-height: 1;
+  margin: 0 0 2.2rem;
+}
+.alianzas-beneficios-grid {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.8rem, 4vw, 3.2rem);
+}
+.alianzas-beneficios-col h3 {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.85rem;
+}
+.alianzas-beneficios-list {
+  list-style: disc;
+  padding-left: 1.15rem;
+  margin: 0;
+  display: grid;
+  gap: 1.15rem;
+}
+.alianzas-beneficios-list li strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.alianzas-beneficios-list li p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.62;
+  color: rgba(255,255,255,0.92);
+  text-align: justify;
+}
+
+.alianzas-kit-band {
+  background: linear-gradient(155deg, #16442A 0%, #04241F 100%);
+  color: #FFFFFF;
+  padding: clamp(3.2rem, 5.5vw, 4.8rem) 0;
+}
+.alianzas-kit-head {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 2.3rem;
+}
+.alianzas-kit-head h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1.12;
+  margin: 0 0 0.9rem;
+}
+.alianzas-kit-head .font-bimbo {
+  display: block;
+  font-size: 1.48em;
+  font-weight: 400;
+  color: #E7DFD4;
+  line-height: 0.95;
+  margin-top: 0.1em;
+}
+.alianzas-kit-head p {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.88);
+  margin: 0;
+}
+.alianzas-kit-grid {
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.alianzas-kit-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 1.45rem 1.35rem;
+  border-radius: 4px;
+}
+.alianzas-kit-card h3 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.6rem;
+}
+.alianzas-kit-card p {
+  font-size: 0.78rem;
+  line-height: 1.62;
+  color: rgba(255,255,255,0.88);
+  margin: 0;
+  text-align: justify;
+}
+
+.alianzas-social-strip {
+  background: #FFFFFF;
+  padding: 2.2rem 0;
+  text-align: center;
+}
+.alianzas-social-strip h3 {
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  font-weight: 400;
+  color: #707B6B;
+  margin: 0 0 0.55rem;
+  line-height: 1;
+}
+
 @media (max-width: 900px) {
   .banner-feature-card,
   .chrome-editorial-grid,
@@ -2233,7 +2477,11 @@ button { cursor: pointer; }
   .contacto-hero-grid,
   .ubicacion-top-grid,
   .conoce-mist-grid,
-  .faq-2-cols { grid-template-columns: 1fr; }
+  .faq-2-cols,
+  .alianzas-hero-grid,
+  .alianzas-form-grid,
+  .alianzas-beneficios-grid { grid-template-columns: 1fr; }
+  .alianzas-kit-grid { grid-template-columns: 1fr; }
   .contacto-5-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .project-main-photo { height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 5; }
   .project-duet-imgs img { height: auto; min-height: 0; aspect-ratio: 4 / 4.6; }
