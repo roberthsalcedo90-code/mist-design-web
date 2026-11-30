@@ -1407,38 +1407,11 @@ button { cursor: pointer; }
   height: calc(100svh - 64px);
   min-height: 540px;
   max-height: 820px;
-  background: #CEC1AF url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 38% / cover no-repeat;
+  background: #5B373A url('img/banner-blog-mist.jpg') center center / cover no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   overflow: hidden;
-}
-.blog-vive-subbar {
-  position: relative;
-  z-index: 2;
-  padding: 0.9rem 1.25rem 1.05rem;
-  text-align: center;
-  background: rgba(246, 243, 238, 0.84);
-  backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(4, 36, 31, 0.08);
-  color: var(--ink);
-}
-.blog-vive-kicker {
-  display: block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--forest);
-  margin-bottom: 0.22rem;
-}
-.blog-vive-lead {
-  margin: 0 auto;
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.48;
-  color: var(--ink);
-  max-width: 620px;
 }
 .blog-script-banner {
   text-align: center;
@@ -1836,14 +1809,10 @@ button { cursor: pointer; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
   .blog-vive-hero {
     height: auto;
-    min-height: 460px;
+    min-height: 440px;
     max-height: none;
-    background:
-      url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 34% / 100% auto no-repeat,
-      linear-gradient(180deg, #C7B9A5 0%, #DFD6C8 60%, #EFE9DF 100%);
+    background: #5B373A url('img/banner-blog-mist.jpg') center 46% / 100% auto no-repeat;
   }
-  .blog-vive-subbar { padding: 0.85rem 1rem 1rem; }
-  .blog-vive-lead { font-size: 0.8rem; }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   .project-strip-3 img { border-radius: 8px; }
