@@ -1400,28 +1400,28 @@ button { cursor: pointer; }
 .blog-vive-hero {
   position: relative;
   width: 100%;
-  aspect-ratio: 1366 / 720;
-  min-height: 220px;
-  max-height: 680px;
-  background: #D8CEC0 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center / cover no-repeat;
+  height: calc(100svh - 64px);
+  min-height: 540px;
+  max-height: 800px;
+  background: #CEC1AF url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 45% / cover no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   overflow: hidden;
 }
 .blog-vive-subbar {
   position: relative;
   z-index: 2;
-  padding: 1rem 0;
+  padding: clamp(1rem, 2.5vw, 2rem) 0 clamp(1.4rem, 3.2vw, 2.6rem);
   color: var(--ink);
 }
 .blog-vive-lead {
   margin: 0;
-  font-size: 0.82rem;
-  font-weight: 500;
-  line-height: 1.45;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.48;
   color: var(--ink);
-  max-width: 240px;
+  max-width: 270px;
 }
 .blog-script-banner {
   text-align: center;
@@ -1783,9 +1783,16 @@ button { cursor: pointer; }
   .essence-arch-card { border-radius: 170px 170px 14px 14px; min-height: auto; padding: 2.1rem 1.3rem 1.6rem; }
   .pdp-shell { padding: 1.1rem; border-radius: 16px; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
-  .blog-vive-hero { aspect-ratio: 1366 / 768; min-height: 210px; justify-content: flex-end; }
-  .blog-vive-subbar { padding: 0.6rem 0; background: linear-gradient(180deg, transparent 0%, rgba(246, 243, 238, 0.72) 100%); }
-  .blog-vive-lead { font-size: 0.72rem; max-width: 280px; }
+  .blog-vive-hero {
+    height: auto;
+    min-height: 480px;
+    max-height: none;
+    background:
+      url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 38% / 100% auto no-repeat,
+      linear-gradient(180deg, #C7B9A5 0%, #DFD6C8 55%, #D9CFC0 100%);
+  }
+  .blog-vive-subbar { padding: 0.85rem 0 1.25rem; background: linear-gradient(180deg, transparent 0%, rgba(235, 226, 212, 0.85) 100%); }
+  .blog-vive-lead { font-size: 0.8rem; max-width: 300px; text-align: center; margin: 0 auto; }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   .project-strip-3 img { border-radius: 8px; }
