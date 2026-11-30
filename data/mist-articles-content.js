@@ -1,35 +1,45 @@
-// Data enriquecida editorial para los 13 artículos del Blog MIST DESIGN
 window.MIST_ARTICLES = {
   "colores-en-tendencia-para-transformar-tu-casa": {
     "date": "21 Nov 2026",
     "readTime": "4 min de lectura",
     "category": "Tendencias & Color",
     "author": "Equipo de Diseño Mist",
-    "lead": "Elegir los colores de tu casa es todo un reto, lo sabemos muy bien. Si algo hemos aprendido diseñando espacios en Colombia, es que no necesitas una reforma gigante ni cambiar todos tus muebles de la noche a la mañana para que tu sala o rincón favorito se sienta increíble.",
-    "quote": "Los colores no solo decoran; definen el estado de ánimo y la energía con la que habitas cada rincón.",
-    "takeaway": "Aplica la proporción 60-30-10: 60% de base en crema cálido, 30% en tonos secundarios como verde oliva o madera natural, y un 10% de acento vibrante en borgoña o terracota.",
-    "recommendedProducts": ["bellini-sofa-2-modulos-", "totem-table-", "tienda-sala-ochre-table", "lindby-lamp"],
+    "lead": "Elegir los colores de tu casa es todo un reto, lo sabemos muy bien. Si algo hemos aprendido diseñando espacios en Colombia, es que no necesitas una reforma gigante ni cambiar todos tus muebles de la noche a la mañana para que tu sala o rincón favorito se sienta increíble. La magia empieza cuando sumas tonos con intención: borgoña, terracota, verde oliva y crema cálido.",
+    "quote": "Los colores no solo decoran; definen el estado de animo y la energia con la que habitas cada rincon.",
+    "takeaway": "Aplica la proporcion 60-30-10: 60% de base en crema calido, 30% en tonos secundarios como verde oliva o madera natural Flor Morado, y un 10% de acento vibrante en borgona o terracota.",
+    "recommendedProducts": [
+      "bellini-sofa-2-modulos-",
+      "totem-table-",
+      "tienda-sala-ochre-table",
+      "lindby-lamp"
+    ],
     "sections": [
       {
-        "title": "1. Borgoña: profundidad y un toque de lujo silencioso",
-        "text": "El borgoña es el color sofisticado por excelencia de esta temporada. Su fuerza cromática aporta una sensación envolvente en cojines, butacas o muros de acento sin resultar invasivo. Combina de forma sublime con maderas cálidas como el Flor Morado y detalles en metal cromado."
+        "title": "1. Borgona: profundidad y un toque de lujo silencioso",
+        "text": "El borgona es el color sofisticado por excelencia de esta temporada. Su fuerza cromatica aporta una sensacion envolvente en cojines, butacas o muros de acento sin resultar invasivo. Combina de forma sublime con maderas calidas como el Flor Morado y detalles en metal cromado brillante."
       },
       {
         "title": "2. Terracota: calidez artesanal con vibra retro",
-        "text": "Inspirado en la tierra y la cerámica tradicional colombiana, el terracota conecta los espacios interiores con la naturaleza. En sofás curvos o alfombras de diseño geométrico, genera una atmósfera acogedora que invita al descanso y a la conversación familiar."
+        "text": "Inspirado en la tierra y la ceramica tradicional colombiana, el terracota conecta los espacios interiores con la naturaleza. En sofas curvos o alfombras de diseno geometrico, genera una atmosfera acogedora que invita al descanso y a la conversacion familiar prolongada."
       },
       {
-        "title": "3. Verde oliva: el nuevo neutro orgánico",
-        "text": "El verde oliva actúa como el conector vegetal ideal en la sala contemporánea. Es un tono que relaja la mirada, dialoga con plantas de interior y balancea tanto la frialdad del acero como la riqueza de las fibras naturales."
+        "title": "3. Verde oliva: el nuevo neutro organico",
+        "text": "El verde oliva actua como el conector vegetal ideal en la sala contemporanea. Es un tono que relaja la mirada, dialoga con plantas de interior y balancea tanto la frialdad del acero como la riqueza de las fibras naturales de algodon y lino."
       },
       {
-        "title": "4. Crema cálido: el fondo luminoso que une toda la paleta",
-        "text": "Olvídate del blanco hospitalario. El crema cálido (tono marfil o hueso) es la base luminosa que permite que las piezas de mobiliario escultórico brillen con personalidad propia manteniendo una acústica visual pacífica."
+        "title": "4. Crema calido: el fondo luminoso que une toda la paleta",
+        "text": "Olvidate del blanco hospitalario frio. El crema calido (tono marfil o hueso) es la base luminosa que permite que las piezas de mobiliario escultorico brillen con personalidad propia manteniendo una acustica visual pacifica y serena."
       },
       {
-        "title": "La regla de oro para combinarlos sin saturar tu casa",
-        "text": "Aplica la proporción 60-30-10: 60% de base en crema cálido en paredes y pisos, 30% en tonos secundarios como verde oliva o madera natural en los muebles protagonistas, y un 10% de acento vibrante en borgoña o terracota en cojines y piezas de autor."
+        "title": "La regla de oro 60-30-10 para combinarlos en casa",
+        "text": "Para lograr un equilibrio profesional sin saturar: destina el 60% del espacio al crema calido en paredes y alfombras principales; el 30% a la madera noble y al verde oliva en sofas y mesas de centro; y reserva el 10% restante para toques apasionados de borgona o terracota en cojines, lamparas y libros de mesa."
       }
+    ],
+    "gallery": [
+      "assets/blog-colores/book-holder-borgona.jpg",
+      "assets/blog-colores/book-holder-terracota.jpg",
+      "assets/blog-colores/mesa-auxiliar-verde-oliva-estudio.jpg",
+      "assets/blog-colores/lampara-arco-crema-calido.jpg"
     ]
   },
   "tendencia-cromo-5-piezas-imprescindibles-mist": {
@@ -37,31 +47,46 @@ window.MIST_ARTICLES = {
     "readTime": "5 min de lectura",
     "category": "Mobiliario & Acabados",
     "author": "Mist Design Studio",
-    "lead": "Descubre por qué el cromo tubular es el acabado protagonista del diseño contemporáneo: un guiño directo a la era Bauhaus que aporta ligereza, reflejos luminosos y durabilidad extrema a cualquier ambiente.",
-    "quote": "El acero tubular cromado no resta calidez; refleja la luz y multiplica la sensación de amplitud visual.",
-    "takeaway": "El cromo es el comodín atemporal: resiste décadas sin perder brillo y dialoga de forma impecable con maderas nativas y tapizados texturizados.",
-    "recommendedProducts": ["wassily-chair", "cantilever-chair1", "comedor-litmus-table-and-sillas-cantilever", "sputnik-lamp"],
+    "lead": "Querida comunidad MIST: durante decadas asociamos el diseno calido unicamente con la madera y los tonos tierra. Pero el interiorismo contemporaneo nos demuestra que el acero tubular cromado no es frio: refleja la luz natural, aligera la escala visual del mobiliario y aporta un aire escultural y moderno a cualquier ambiente.",
+    "quote": "El acero tubular cromado no resta calidez; refleja la luz y multiplica la sensacion de amplitud visual en el hogar.",
+    "takeaway": "El cromo es el comodin atemporal: resiste decadas sin perder brillo y dialoga de forma impecable con maderas nativas y tapizados texturizados en boucle.",
+    "recommendedProducts": [
+      "wassily-chair",
+      "cantilever-chair1",
+      "comedor-litmus-table-and-sillas-cantilever",
+      "sputnik-lamp"
+    ],
     "sections": [
       {
-        "title": "El renacer del cromo en el interiorismo moderno",
-        "text": "Lejos de sentirse frío, el acero tubular cromado pulido refleja los colores del entorno y aligera visualmente el espacio. Es la elección predilecta para quienes buscan piezas con presencia arquitectónica pero silueta aérea."
+        "title": "1. La Suspension Perfecta entre Arte e Historia: Silla Cantilever",
+        "text": "Inspirada en el movimiento vanguardista de la Bauhaus (Marcel Breuer y Mart Stam), la silla Cantilever prescinde de patas traseras. Su estructura de acero tubular cromado curvado en una sola linea continua logra un balanceo sutil y una comodidad ergonomica insuperable tanto en comedores como en escritorios creativos."
       },
       {
-        "title": "1. Silla Cantilever: el clásico voladizo",
-        "text": "Inspirada en el movimiento vanguardista de Marcel Breuer y Mart Stam, la silla Cantilever prescinde de patas traseras, logrando un balanceo sutil y una comodidad ergonómica inigualable."
+        "title": "2. El Toque Glamour de los 70: Studio 54 Table",
+        "text": "Una mesa auxiliar que captura la efervescencia y sofisticacion de los anos 70. Con curvas fluidas y superficie reflectante de brillo espejo, es la companera perfecta para ubicar junto a sofas bajos modulares, reflejando sutilmente alfombras y luminarias."
       },
       {
-        "title": "2. Mesa Studio 54: glamour funcional",
-        "text": "Una mesa auxiliar que captura la efervescencia de los años 70. Con curvas fluidas y superficie reflectante, es la compañera perfecta para ubicar junto a sofás bajos y modulares."
+        "title": "3. Geometria Atemporal para el Dia a Dia: Retro Table",
+        "text": "Mesas de centro que combinan tapas de cristal dicroico o maderas calidas con soportes tubulares en curva. Su transparencia y ligereza geometrica transforman la sala en una galeria de arte funcional donde el espacio nunca se siente congestionado."
       },
       {
-        "title": "3. Retro Table & Litmus Table",
-        "text": "Mesas de centro que combinan tapas de cristal dicroico o madera maciza con soportes tubulares en curva, transformando la sala en una galería de arte funcional."
+        "title": "4. Escultura Luminosa sobre tus Muebles: Deco Lamp",
+        "text": "Las luminarias de mesa cromadas trascienden su proposito practico: de dia actuan como acentos esculturales metalicos pulidos sobre credenzas y repisas; de noche, multiplican la calidez de bombillos de 2700K reflejando halos dorados."
       },
       {
-        "title": "Cómo cuidar tus muebles cromados",
-        "text": "Limpia periódicamente con un paño de microfibra suave humedecido con agua tibia y jabón neutro. Evita limpiadores abrasivos o cloro para preservar el brillo espejo intacto durante décadas."
+        "title": "5. El Secreto para Duplicar la Luz: Espejo Cromado",
+        "text": "Ubicar un espejo con marco tubular cromado frente a una ventana o en un recibidor multiplica la entrada de luz diurna, creando una sensacion inmediata de profundidad y modernidad arquitectonica."
+      },
+      {
+        "title": "Como Cuidar y Mantener tus Muebles Cromados",
+        "text": "Limpia periodicamente con un pano de microfibra suave humedecido con agua tibia y jabon neutro. Seca de inmediato con un segundo pano suave para evitar marcas de agua. Evita siempre limpiadores abrasivos, cloro o esponjas metalicas para preservar el acabado espejo intacto durante decadas."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/324280185_1791260102143718-2-vXTr2XI8659EYmCI.JPG",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/12-doHlfZhMkHdyiTM8.JPG",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1024,h=704,fit=crop/xnVtBOd44LiC4fNz/img_2649-hYFjmSRsC3N8zZ3k.JPG",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,h=366,fit=crop/xnVtBOd44LiC4fNz/img_2649-hYFjmSRsC3N8zZ3k.JPG"
     ]
   },
   "telas-inteligentes-facil-lavado-y-resistentes-a-mascotas-copy": {
@@ -69,27 +94,46 @@ window.MIST_ARTICLES = {
     "readTime": "4 min de lectura",
     "category": "Materiales & Cuidados",
     "author": "Paola Lozano · Directora Creativa",
-    "lead": "Tener mascotas y muebles de diseño exclusivo ya no es una contradicción. Te explicamos cómo las telas inteligentes de alta tecnología protegen tu inversión frente a manchas, rasguños y uso diario.",
-    "quote": "Un hogar auténtico se vive plenamente: con mascotas, amigos y café, sin miedo a las manchas cotidianas.",
-    "takeaway": "Las fibras hidrofóbicas y los tejidos cerrados anti-enganche permiten disfrutar la máxima sofisticación textil con total tranquilidad.",
-    "recommendedProducts": ["bellini-sofa-2-modulos-", "sofa-2-puestos-lounge", "tienda-decoracion-sujetalibros", "totem-table-"],
+    "lead": "Uno de los mitos mas comunes al decorar con mascotas es pensar que hay que elegir entre lo estetico o lo resistente. En Mist Design creemos que no tiene por que ser asi. La diferencia entre una tapiceria comun y una tela inteligente es la que define un mueble que permanece nuevo tras anos de vida real.",
+    "quote": "Un hogar autentico se vive plenamente: con mascotas, amigos y cafe, sin miedo a las manchas cotidianas.",
+    "takeaway": "Las fibras hidrofobicas y los tejidos cerrados anti-enganche permiten disfrutar la maxima sofisticacion textil con total tranquilidad y facil lavado en casa.",
+    "recommendedProducts": [
+      "bellini-sofa-2-modulos-",
+      "sofa-2-puestos-lounge",
+      "tienda-decoracion-sujetalibros",
+      "totem-table-"
+    ],
     "sections": [
       {
-        "title": "¿Qué hace inteligente a una tela?",
-        "text": "Las telas inteligentes incorporan un tratamiento molecular alrededor de cada fibra que impide que los líquidos y la suciedad penetren en el tejido. Basta un poco de agua y un paño para retirar manchas de café, vino o barro sin necesidad de desenfundar."
+        "title": "Que es una tela inteligente?",
+        "text": "Una tela inteligente es un tejido tecnico de avanzada tecnologia que incorpora un tratamiento molecular alrededor de cada fibra. Este escudo invisible actua como una barrera hidrofobica y oleofobica que impide que los liquidos, manchas de cafe, vino o barro penetren al interior de la espuma del mueble."
       },
       {
-        "title": "Resistencia a rasguños y desgaste (Pet-Friendly)",
-        "text": "Gracias a su tejido tupido sin bucles sueltos, las uñas de gatos y perros no encuentran dónde engancharse. Esto previene hilachas y desgarros comunes en tejidos tradicionales de lino o algodón abierto."
+        "title": "1. Facil de lavar sin desenfundar",
+        "text": "Basta con un papel absorbente para retirar el exceso y un pano humedo con agua limpia para eliminar manchas dificiles. Olvidate de desmontar cremalleras complejas o enviar fundas a costosos procesos de tintoreria que desgastan las fibras."
       },
       {
-        "title": "Texturas sofisticadas: Bouclé, Chenille y Terciopelo",
-        "text": "La protección no compromete la estética. En Mist trabajamos telas inteligentes en acabados de tacto suave, terciopelos mates y bouclés texturizados que lucen de revista y resisten la vida real."
+        "title": "2. Resistente a los rasgunos de mascotas (Pet-Friendly)",
+        "text": "A diferencia de telas convencionales de trama abierta o linos con lazos sueltos, nuestras telas inteligentes presentan un entramado cerrado y compacto. Las unas de perros y gatos no encuentran puntos de sujecion, evitando desgarros, hilachas y marcas indeseadas."
       },
       {
-        "title": "Protocolo de limpieza rápida en 3 pasos",
-        "text": "1. Retira el exceso de líquido con una toalla de papel absorbente. 2. Aplica un chorrito de agua sobre la mancha. 3. Frota suavemente en movimientos circulares con un paño de microfibra limpio."
+        "title": "3. Gran variedad de texturas: Boucle, Terciopelo y Lino Tecnico",
+        "text": "Proteger tu inversion no significa resignar elegancia tactil. En Mist trabajamos estas tecnologias sobre boucles aterciopelados, chenilles mullidos y terciopelos mates con caida suave que visten sofás de revista."
+      },
+      {
+        "title": "4. Antiestaticas y de secado rapido",
+        "text": "Nuestros textiles impiden la acumulacion de estatica, reduciendo la adherencia de pelos de mascotas. Una pasada rapida de rodillo o aspiradora basta para dejar el tapizado impecable en cuestion de segundos."
+      },
+      {
+        "title": "Protocolo de Limpieza en 3 Pasos",
+        "text": "Paso 1: Retira el exceso de solido o liquido con una toalla de papel absorbente. Paso 2: Aplica un poco de agua limpia directamente sobre la mancha (o jabon neutro si es grasa). Paso 3: Frota suavemente con un pano de microfibra en movimientos circulares y deja secar al aire."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/30-buQHBnfbOQ31vl0f.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/23-0RAAQuTK7RA9eAJ0.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/29-PXMVQ1KwSKHfImpa.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/24-piaNuM9Ra7A0Uneo.png"
     ]
   },
   "como-iluminar-tu-casa-para-que-se-vea-acogedoraor-mist-design-copy": {
@@ -97,23 +141,38 @@ window.MIST_ARTICLES = {
     "readTime": "4 min de lectura",
     "category": "Iluminación & Styling",
     "author": "Equipo de Diseño Mist",
-    "lead": "La iluminación es el 50% de la atmósfera de un hogar. Si sientes que tu sala o habitación se ve plana o fría, te compartimos 3 secretos de interiorismo para transformar tus rincones con luminarias escultóricas.",
-    "quote": "La luz cálida no solo ilumina un espacio: acaricia las texturas y transforma una casa en un refugio.",
-    "takeaway": "Combina tres capas de luz en 2700K y utiliza luminarias escultóricas que conserven su valor estético incluso cuando están apagadas.",
-    "recommendedProducts": ["lindby-lamp", "sputnik-lamp", "tulip-table", "solo-table"],
+    "lead": "Llevo mas de 5 anos trabajando como disenadora de interiores y si algo he aprendido, es que no necesitas una reforma millonaria para transformar un espacio. La verdadera magia empieza por la iluminacion: es el 50% de la experiencia sensorial de tu hogar.",
+    "quote": "La luz calida no solo ilumina un espacio: acaricia las texturas y transforma una casa en un refugio.",
+    "takeaway": "Combina tres capas de luz en 2700K y utiliza luminarias escultoricas que conserven su valor estetico incluso cuando estan apagadas.",
+    "recommendedProducts": [
+      "lindby-lamp",
+      "sputnik-lamp",
+      "tulip-table",
+      "solo-table"
+    ],
     "sections": [
       {
-        "title": "1. Despídete de la luz blanca cenital única",
-        "text": "Tener un solo bombillo blanco en el techo aplana los volúmenes y crea sombras duras. La clave está en crear capas de luz: combina luz ambiental difusa con iluminación puntual y lámparas de mesa decorativas."
+        "title": "1. Despidete de la lampara tradicional en esa esquina olvidada",
+        "text": "Todas tenemos una esquina en la sala o en el estudio donde la energia se siente plana o apagada. Sustituye las tipicas pantallas genericas por luminarias con caracter escultural como la Lindby Lamp o la Deco Lamp: piezas que dialogan con el espacio tanto encendidas como apagadas."
       },
       {
-        "title": "2. Temperatura de color: la calidez de 2700K",
-        "text": "El secreto de los espacios acogedores radica en utilizar bombillos cálidos (2700K a 3000K). Esta tonalidad imita la puesta de sol y activa la relajación en el sistema nervioso."
+        "title": "2. En tu comedor o barra: cambia el estilo industrial por piezas con personalidad",
+        "text": "Las campanas metalicas industriales de luz directa ya quedaron atras. Apuesta por disenos que distribuyan la luz en multiples direcciones de forma difusa (como nuestra Sputnik Lamp), generando un ambiente intimo alrededor de la mesa que favorezca la sobremesa."
       },
       {
-        "title": "3. Lámparas que funcionan como esculturas",
-        "text": "Nuestras lámparas Lindby, Sputnik, Deco y Ecrú no solo iluminan cuando están encendidas; apagadas durante el día actúan como acentos esculturales sobre credenzas, mesas auxiliares o repisas."
+        "title": "3. Por favor, saquemos la luz blanca fria de la conversacion",
+        "text": "La luz blanca fria (4000K-6500K) pertenece a hospitales y oficinas, no a tu santuario de descanso. Utiliza siempre bombillos calidos entre 2700K y 3000K: imitan los tonos dorados del atardecer, relajan el sistema nervioso y resaltan las vetas de la madera de Flor Morado."
+      },
+      {
+        "title": "La regla de las tres capas de luz",
+        "text": "Para un ambiente profesional combina: 1. Luz ambiental (plafones difusos o rebotados al techo). 2. Luz focal de tarea (lamparas de mesa para lectura o trabajo). 3. Luz de acento (luminarias puntuales que iluminen un cuadro, una textura o una planta)."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591145009_18085358192475082_1236662154188528912_n-idx6LsBfqlZE2vZw.jpg",
+      "https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591156359_18085358210475082_2303554179454619025_n-38Rkcv3BKsNRqoSr.jpg",
+      "https://assets.zyrosite.com/xnVtBOd44LiC4fNz/7-AZyiPxqGTaEnHnkC.png",
+      "https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png"
     ]
   },
   "que-es-estilo-mid-century-guia": {
@@ -121,43 +180,77 @@ window.MIST_ARTICLES = {
     "readTime": "5 min de lectura",
     "category": "Historia del Diseño",
     "author": "Mist Design Studio",
-    "lead": "¿Por qué el diseño Mid-Century Modern sigue siendo la tendencia más codiciada 70 años después de su nacimiento? Exploramos sus orígenes en la posguerra, sus principios de funcionalidad y cómo integrarlo hoy.",
-    "quote": "El diseño de mediados de siglo trasciende las épocas porque nació para servir a la vida humana y no a modas pasajeras.",
-    "takeaway": "Líneas limpias, maderas cálidas, patas cónicas flotantes y total honestidad constructiva definen el ADN Mid-Century.",
-    "recommendedProducts": ["wassily-chair", "silla-cane", "tulip-table", "solo-table"],
+    "lead": "Si has entrado a Pinterest o Instagram buscando inspiracion, seguro te has topado con sillas de madera curva, sofas bajos y mesas con patas delgadas en angulo. Ese es el estilo Mid-Century Modern: la corriente nacida en la posguerra que 70 anos despues sigue siendo el maximo referente de elegancia atemporal.",
+    "quote": "El diseno de mediados de siglo trasciende las epocas porque nacio para servir a la vida humana y no a modas pasajeras.",
+    "takeaway": "Lineas limpias, maderas calidas, patas conicas flotantes y total honestidad constructiva definen el ADN Mid-Century.",
+    "recommendedProducts": [
+      "wassily-chair",
+      "silla-cane",
+      "tulip-table",
+      "solo-table"
+    ],
     "sections": [
       {
-        "title": "El origen: forma que sigue a la función",
-        "text": "Surgido entre 1945 y 1969 de la mano de maestros como Charles & Ray Eames, Eero Saarinen y Arne Jacobsen, el Mid-Century buscó democratizar el buen diseño con líneas limpias, curvas orgánicas y ausencia de ornamentos superfluos."
+        "title": "Origen del estilo Mid-Century Modern",
+        "text": "Surgido aproximadamente entre 1945 y 1969 tras la Segunda Guerra Mundial, este movimiento fue impulsado por maestros visionarios como Charles y Ray Eames, Eero Saarinen, George Nelson y Arne Jacobsen. La idea central era revolucionaria: el buen diseno no debia ser exclusivo de unos pocos, sino accesible, ergonomico y adaptado al nuevo estilo de vida urbano."
       },
       {
-        "title": "Materiales icónicos",
-        "text": "La combinación magistral de madera maciza (nogal, teca, Flor Morado), acero tubular, cuero y fibra de vidrio define esta estética. Los muebles parecen flotar gracias a patas cónicas inclinadas."
+        "title": "Las caracteristicas que definen el estilo",
+        "text": "Formas organicas y curvas fluidas combinadas con lineas limpias; ausencia total de ornamentos superfluos; funcionalidad como prioridad; y el uso de patas conicas inclinadas de madera o acero que elevan los muebles del suelo, aportando ligereza y continuidad visual."
       },
       {
-        "title": "Cómo mezclarlo con elementos modernos sin recargar",
-        "text": "La regla es no saturar. Elige una o dos piezas protagonistas —como un Sofá Bellini o una mesa Tulip— y acompáñalas con arte contemporáneo, textiles neutros y plantas de gran formato."
+        "title": "Por que el Mid-Century sigue vigente despues de 70 anos",
+        "text": "Porque fue concebido pensando en la escala humana. Sus piezas no abruman los metros cuadrados de los apartamentos modernos, se integran sin esfuerzo con arte contemporaneo y envejecen con dignidad ganando caracter con el paso del tiempo."
+      },
+      {
+        "title": "Como saber si una pieza Mid-Century es de calidad",
+        "text": "Revisa la honestidad de sus materiales: busca estructuras en madera maciza noble (como nogal o Flor Morado) con vetas continuas; ensambles tradicionales bien ajustados; espumas de alta densidad que mantengan el rebote; y tapizados de fibras resistentes al roce continuo."
+      },
+      {
+        "title": "Como incorporarlo en tu hogar sin parecer un museo retro",
+        "text": "No intentes llenar todo el salon con muebles de la misma epoca. La clave de los interioristas es elegir una o dos piezas protagonistas —como el Sofa Bellini, una mesa Tulip o sillas Cantilever— y rodearlas de textiles neutros, plantas de gran formato e iluminacion contemporanea calida."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,fit=crop/xnVtBOd44LiC4fNz/captura-de-pantalla-2026-09-02-a-la-s-5.51.51a-p.m.-wWyo69RYLW0hbKu9.png"
     ]
   },
   "diseno-mid-century-en-colombia": {
     "date": "9 May 2026",
-    "readTime": "3 min de lectura",
+    "readTime": "4 min de lectura",
     "category": "Artesanía Local",
     "author": "Paola Lozano",
-    "lead": "Cómo adaptamos los cánones universales de mediados de siglo al contexto y los materiales de Colombia: maderas nobles Flor Morado, ebanistería tradicional y manufactura consciente bajo pedido.",
-    "quote": "Hacer diseño en Colombia es honrar las manos de nuestros ebanistas y la nobleza de nuestras maderas de origen sostenible.",
-    "takeaway": "La unión de Flor Morado macizo y tapicería ergonómica crea piezas con identidad local y sofisticación global.",
-    "recommendedProducts": ["silla-cane", "totem-table-", "tienda-mesas-helo-table", "bellini-sofa-2-modulos-"],
+    "lead": "El diseno Mid-Century no es solo una tradicion escandinava o norteamericana: en Colombia encontro su mejor hogar gracias a la riqueza de nuestras maderas nativas y al talento de ebanistas locales que transforman troncos sostenibles en obras de arte funcional.",
+    "quote": "Hacer diseno en Colombia es honrar las manos de nuestros ebanistas y la nobleza de nuestras maderas de origen sostenible.",
+    "takeaway": "La union de Flor Morado macizo y tapiceria ergonomica crea piezas con identidad local y sofisticacion global.",
+    "recommendedProducts": [
+      "silla-cane",
+      "totem-table-",
+      "tienda-mesas-helo-table",
+      "bellini-sofa-2-modulos-"
+    ],
     "sections": [
       {
         "title": "La nobleza del Flor Morado colombiano",
-        "text": "El Flor Morado es una madera nativa de veta pronunciada, tono cálido y densidad excepcional. En Mist la trabajamos artesanalmente respetando los tiempos de secado para garantizar estabilidad dimensional ante variaciones de humedad."
+        "text": "El Flor Morado es una madera nativa de veta pronunciada, tono calido ambarino y densidad excepcional. En Mist la trabajamos respetando meticulosamente los tiempos naturales de secado y curado en camara para garantizar que las piezas no sufran deformaciones por cambios de clima o humedad entre ciudades como Bogota, Medellin o Cali."
       },
       {
-        "title": "Producción bajo pedido vs. consumo masivo",
-        "text": "Fabricar bajo pedido toma 20 días hábiles, pero garantiza que cada ensamble, unión en inglete y acabado reciba la atención individual de maestros carpinteros locales."
+        "title": "Mist Design Co: Lideres en Mobiliario de Autor y Minimalista",
+        "text": "Nacimos con la mision de rescatar el valor de la manufactura local bajo pedido. Fabricar cada mueble en un periodo de 20 a 25 dias habiles nos permite personalizar medidas, ajustar tapicerias a requerimientos de mascotas y garantizar que cada union en inglete reciba el esmero de un maestro carpintero."
+      },
+      {
+        "title": "Donde encontrar tesoros Mid-Century en Colombia",
+        "text": "Ademas de los estudios de autor contemporaneos, Colombia cuenta con un circuito vibrante de restauradores y anticuarios en sectores tradicionales como San Felipe en Bogota, y ferias anuales de diseno independiente donde convergen ebanistas, ceramistas y disenadores textiles."
+      },
+      {
+        "title": "Consejos de Experto para Comprar Muebles de Diseno",
+        "text": "1. Prioriza la madera maciza frente al aglomerado melaminico, asegurando que el mueble resista traslados y decadas de uso. 2. Verifica la ergonomia de sentada y soporte lumbar. 3. Fijate en los detalles de union y pulido en las patas y cantos inferiores."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/xnVtBOd44LiC4fNz/captura-de-pantalla-2026-03-18-a-la-s-9.31.45a-a.m.-l6aKGg80J85raJAz.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/xnVtBOd44LiC4fNz/2-Lo4iCnBoaQhq8n2P.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/xnVtBOd44LiC4fNz/3-gk8BjKCBwy62ut2T.png"
     ]
   },
   "mist-x-gef-la-union-del-diseno-la-musica-y-la-moda": {
@@ -165,19 +258,38 @@ window.MIST_ARTICLES = {
     "readTime": "3 min de lectura",
     "category": "Colaboraciones",
     "author": "Mist Design Studio",
-    "lead": "Cuando el diseño de mobiliario se encuentra con la moda y la música: revivimos la experiencia sensorial de nuestra pop-up en la Zona T de Bogotá junto a la emblemática marca colombiana gef.",
-    "quote": "El mobiliario no es un objeto inerte; es el escenario donde la música, el estilo y las memorias se encuentran.",
-    "takeaway": "Una celebración de la cultura visual contemporánea colombiana en el epicentro comercial y artístico de Bogotá.",
-    "recommendedProducts": ["wassily-chair", "cantilever-chair1", "tienda-decoracion-sujetalibros", "bellini-sofa-2-modulos-"],
+    "lead": "En el corazon de la Zona T de Bogota, nacio una experiencia que redefinio el retail en Colombia: la colaboracion entre Mist Design Co. y gef, donde el mobiliario artesanal, la musica y la moda convergieron en un ecosistema de diseno sensorial unico.",
+    "quote": "El mobiliario no es un objeto inerte; es el escenario donde la musica, el estilo y las memorias se encuentran.",
+    "takeaway": "Una celebracion de la cultura visual contemporanea colombiana en el epicentro comercial y artistico de Bogota.",
+    "recommendedProducts": [
+      "wassily-chair",
+      "cantilever-chair1",
+      "tienda-decoracion-sujetalibros",
+      "bellini-sofa-2-modulos-"
+    ],
     "sections": [
       {
-        "title": "Una atmósfera inspirada en los años 70",
-        "text": "La colaboración transformó el espacio comercial en un salón retro contemporáneo con poltronas en pana acanalada, alfombras circulares y piezas auxiliares en tonos mostaza y chocolate."
+        "title": "Un manifiesto de identidad y artesania en la Zona T",
+        "text": "La colaboracion transformo el espacio comercial de gef en una sala retro contemporanea inspirada en los anos 70, donde el publico no solo venia a comprar ropa, sino a interactuar con sillones de autor, escuchar musica en vinilo y compartir cafe en un ambiente calido y envolvente."
       },
       {
-        "title": "El mobiliario como catalizador de experiencias",
-        "text": "El diseño de mobiliario no es estático; crea el escenario donde la música, la moda y las conversaciones humanas cobran vida."
+        "title": "El reto creativo: mobiliario que completa la experiencia",
+        "text": "El desafio fue concebir piezas con una identidad visual contundente y a la vez preparadas para soportar el alto trafico de cientos de visitantes diarios, demostrando que los tapizados tecnicos y las maderas macizas son capaces de rendir en cualquier exigencia sin perder sofisticacion."
+      },
+      {
+        "title": "Inspiracion 70s: el equilibrio entre el color y la madera",
+        "text": "Paletas en tonos mostaza, terracota, verde bosque y chocolate dialogaron con estructuras de madera maciza de Flor Morado y alfombras circulares, creando un salon intimo en pleno corazon comercial de Bogota."
+      },
+      {
+        "title": "Un compromiso con el talento y la manufactura local",
+        "text": "Esta colaboracion demostro el valor de las sinergias entre marcas nacionales: dos visiones creativas unidas para visibilizar la maestria textil y la ebanisteria de clase mundial que se produce en Colombia."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/1-Xh0vXFyc5f4zPSjb.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/2-SkKEIvMA1SCcCUw1.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/3-LZhDeUURR7Va6NqO.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/4-o7JPW5IpqFRAjM1O.png"
     ]
   },
   "medical-works": {
@@ -185,19 +297,38 @@ window.MIST_ARTICLES = {
     "readTime": "3 min de lectura",
     "category": "Proyectos & Interiorismo",
     "author": "Mist Trade Program",
-    "lead": "Redefiniendo el coworking para el sector salud en Colombia. El caso de éxito de Medical Works, donde el confort residencial transformó un espacio profesional de alta exigencia.",
-    "quote": "La arquitectura y el mobiliario para la salud deben transmitir calma profunda, empatía y dignidad humana.",
-    "takeaway": "Llevar el confort residencial a clínicas y consultorios reduce el estrés y eleva exponencialmente la experiencia de médicos y pacientes.",
-    "recommendedProducts": ["comedor-litmus-table-and-sillas-cantilever", "cantilever-chair1", "tulip-table", "silla-cane"],
+    "lead": "El diseno de espacios de salud ha dejado de ser frio e impersonal para transformarse en una experiencia integral de bienestar. En nuestro proyecto Medical Works, redefinimos el concepto de coworking medico a traves de piezas de mobiliario que transmiten calidez, empatia y tranquilidad.",
+    "quote": "La arquitectura y el mobiliario para la salud deben transmitir calma profunda, empatia y dignidad humana.",
+    "takeaway": "Llevar el confort residencial a clinicas y consultorios reduce el estres y eleva exponencialmente la experiencia de medicos y pacientes.",
+    "recommendedProducts": [
+      "comedor-litmus-table-and-sillas-cantilever",
+      "cantilever-chair1",
+      "tulip-table",
+      "silla-cane"
+    ],
     "sections": [
       {
-        "title": "El reto: humanizar los espacios de salud",
-        "text": "Los consultorios y salas de espera tradicionales suelen transmitir frialdad y ansiedad. El objetivo de Medical Works fue crear un entorno cálido, silencioso y ergonómico que inspire serenidad a médicos y pacientes."
+        "title": "La Primera Impresion: Elegancia y Calidez en Recepcion",
+        "text": "Desde el acceso principal, Medical Works rompe con la estetica clinica tradicional. La recepcion da la bienvenida con un sofa curvo modular en terciopelo inteligente facil de desinfectar y mesas auxiliares de bordes redondeados que eliminan la tension visual de las salas de espera tipicas."
       },
       {
-        "title": "La solución Mist Trade",
-        "text": "Implementamos sillones modulares en terciopelo inteligente de fácil desinfección, carpintería a medida en Flor Morado y mesas de centro de bordes redondeados que eliminan tensiones visuales."
+        "title": "Espacios de Conexion y Pausa para Especialistas",
+        "text": "Los profesionales de la salud requieren momentos de descanso de calidad. Disenamos areas lounge con butacas Cantilever y sillas enFlor Morado que proporcionan un apoyo ergonomico optimo durante las jornadas intensivas de consulta."
+      },
+      {
+        "title": "Funcionalidad en el Detalle Tecnico y Biofilia",
+        "text": "Cada pieza seleccionada cuenta con recubrimientos antifluido de alto desempeno que permiten desinfecciones frecuentes sin alterar la textura ni el color. La combinacion de maderas nobles y vegetacion viva crea un ambiente biofilico que disminuye la ansiedad de los pacientes."
+      },
+      {
+        "title": "Mist Trade: Soluciones para Arquitectura Corporativa",
+        "text": "A traves de nuestro programa Trade, colaboramos de la mano con arquitectos e interioristas para adaptar dimensiones, optimizar distribuciones y suministrar piezas de mobiliario con garantia comercial y plazos rigurosos de entrega."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/xnVtBOd44LiC4fNz/medical-w4-Zn5s9XDvqvx6mT7h.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/xnVtBOd44LiC4fNz/medical-w6-5X6840zWN71a6lLC.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/xnVtBOd44LiC4fNz/medical-w5-EULwCKrwHAtS5r8Y.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,h=768,fit=crop/xnVtBOd44LiC4fNz/medical-w2-IMw7iBjnhS5zrVZZ.png"
     ]
   },
   "guia-feria-del-hogar-2026-bogota": {
@@ -205,23 +336,36 @@ window.MIST_ARTICLES = {
     "readTime": "4 min de lectura",
     "category": "Guías de Compra",
     "author": "Equipo de Diseño Mist",
-    "lead": "Cada año miles de personas visitan Corferias buscando renovar su hogar. Te dejamos nuestra lista de verificación para tomar decisiones inteligentes y evitar compras impulsivas de muebles.",
-    "quote": "Una compra inteligente para el hogar se mide por su durabilidad y por cómo envejece con elegancia junto a tu familia.",
-    "takeaway": "Mide siempre los accesos de tu casa, verifica la densidad de espumas y apuesta por fabricantes con garantía local.",
-    "recommendedProducts": ["bellini-sofa-2-modulos-", "totem-table-", "lindby-lamp", "wassily-chair"],
+    "lead": "Cada septiembre, miles de personas llegan a Corferias buscando renovar su casa. La Feria del Hogar reune mas de 1.000 expositores y es uno de los mejores momentos para tomar inspiracion. Pero tambien es muy facil caer en compras impulsivas que terminan sobrando en casa. Te dejamos nuestra guia practica para comprar con inteligencia.",
+    "quote": "Una compra inteligente para el hogar se mide por su durabilidad y por como envejece con elegancia junto a tu familia.",
+    "takeaway": "Mide siempre los accesos de tu casa, verifica la densidad de espumas y apuesta por fabricantes con garantia y atencion local directa.",
+    "recommendedProducts": [
+      "bellini-sofa-2-modulos-",
+      "totem-table-",
+      "lindby-lamp",
+      "wassily-chair"
+    ],
     "sections": [
       {
-        "title": "1. Mide tu espacio antes de salir de casa",
-        "text": "Ten a la mano el plano o medidas reales de tu sala, pasillos y el ascensor de tu edificio. Un sofá de ensueño no sirve de nada si no pasa por la puerta."
+        "title": "Antes de ir: define estas 3 cosas clave",
+        "text": "1. Mide tu espacio literalmente: anota las medidas maximas de la pared donde ira el sofa, el diametro de la mesa de centro y el espacio de circulacion minimo (minimo 60 cm entre muebles). 2. Ten claro tu estilo de vida: considera ninos, mascotas y horas de uso diario. 3. Establece un presupuesto realista priorizando las piezas en las que pasaras mas tiempo."
       },
       {
-        "title": "2. Revisa la estructura interna, no solo la tela",
-        "text": "Pregunta siempre por el tipo de madera de la estructura (evita aglomerados en muebles de alto peso) y la densidad de las espumas (mínimo densidad 26 a 30 para sofás de uso diario)."
+        "title": "Que preguntar antes de comprar cualquier mueble en feria",
+        "text": "Pregunta siempre: que madera conforma la estructura interna (evita aglomerados en muebles de descanso)? Cual es la densidad exacta de la espuma (mide al menos D26 o D30 para que no se deforme)? Que tipo de tratamiento tiene la tela y cual es el respaldo de garantia local?"
       },
       {
-        "title": "3. Exige garantía y respaldo postventa local",
-        "text": "Comprar a fabricantes colombianos te asegura acceso a repuestos, retapizado futuro y atención directa sin intermediarios lejanos."
+        "title": "Tendencias reales que se destacan este ano",
+        "text": "Este ano destacan los perfiles bajos modulares acolchados, el regreso triunfal del acero tubular cromado pulido, las maderas nativas en acabado mate y las telas inteligentes antimanchas que resisten la vida real sin sacrificar tacto de lujo."
+      },
+      {
+        "title": "Si prefieres evitar las filas y tumultos de Corferias",
+        "text": "Comprar directamente a talleres de diseno local te permite personalizar la pieza con muestras fisicas de tela en mano, acordar fechas de entrega reales y recibir asesoria personalizada de interiorismo sin la presion de un pasillo abarrotado."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/mist-sep-Tmh0b89I9dOSznNq.jpeg",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/cff28e614a2f1e395ce8d28da9e1c616-orSwLa5KwP93fTCE.png"
     ]
   },
   "nos-vemos-en-vassar": {
@@ -229,43 +373,83 @@ window.MIST_ARTICLES = {
     "readTime": "3 min de lectura",
     "category": "Eventos & Comunidad",
     "author": "Mist Design Studio",
-    "lead": "El diseño se experimenta con todos los sentidos. Repasamos los momentos destacados de nuestra participación en Vassar Feria en el Parque El Country de Bogotá.",
-    "quote": "El verdadero diseño se toca, se prueba y se siente. Conectar con nuestra comunidad cara a cara es el mayor motor de creación.",
-    "takeaway": "Vassar reafirma el liderazgo y la pasión del diseño de autor independiente en Colombia.",
-    "recommendedProducts": ["tienda-decoracion-sujetalibros", "totem-table-", "wassily-chair", "lindby-lamp"],
+    "lead": "El diseno se experimenta mejor de cerca: tocando las maderas, sintiendo la suavidad de las telas y probando la comodidad de cada sentada. En la edicion #10 de Vassar, el Festival de Creadores en el Parque El Country de Bogota, compartimos nuestra vision del interiorismo cara a cara con nuestra comunidad.",
+    "quote": "El verdadero diseno se toca, se prueba y se siente. Conectar con nuestra comunidad cara a cara es el mayor motor de creacion.",
+    "takeaway": "Vassar reafirma el liderazgo y la pasion del diseno de autor independiente en Colombia, conectando artesania y vanguardia contemporanea.",
+    "recommendedProducts": [
+      "tienda-decoracion-sujetalibros",
+      "totem-table-",
+      "wassily-chair",
+      "lindby-lamp"
+    ],
     "sections": [
       {
-        "title": "Probar antes de elegir",
-        "text": "En Vassar tuvimos la oportunidad de conectar cara a cara con nuestra comunidad: ver a clientes probar la suavidad del Sofá Bellini y apreciar la textura viva de nuestras maderas macizas."
+        "title": "Una experiencia tactil y visual en el Parque El Country",
+        "text": "Durante los dias del festival, recreamos un ambiente vivo donde los visitantes pudieron comprobar la ergonomia del Sofa Bellini modular, apreciar el brillo limpio del acero cromado y dialogar con nuestros disenadores sobre como configurar sus espacios residenciales."
+      },
+      {
+        "title": "Coordenadas del evento y encuentro comunitario",
+        "text": "Vassar se consolida como el epicentro creativo de Bogota: un festival al aire libre donde conviven el diseno de mobiliario, la moda independiente, la musica y la gastronomia en un ambiente familiar e inspirador."
+      },
+      {
+        "title": "La importancia de probar antes de elegir tu mueble",
+        "text": "Elegir un sofa o una mesa de comedor es una decision que te acompanara anos. Ver las piezas en vivo permite dimensionar su escala real, comprobar la firmeza de las espumas y descubrir la textura organica de las maderas nobles de Flor Morado."
       },
       {
         "title": "El valor del emprendimiento creativo colombiano",
-        "text": "Vassar demostró una vez más que el talento local tiene nivel de clase mundial en creatividad, calidad de acabados y sostenibilidad."
+        "text": "Nuestra presencia en Vassar reafirma el compromiso de Mist con la manufactura consciente: piezas fabricadas a mano por ebanistas y tapiceros colombianos con estandares de diseno internacional."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/11-TlSa6uht38g1noCo.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/18-qmMfRma1NqM05Pp6.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/13-nf0ddBJzlQFC8gru.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/15-MFsjxJuCraYSQrdU.png"
     ]
   },
   "sofa-bellini-modular-para-tu-sala": {
     "date": "3 Oct 2026",
-    "readTime": "4 min de lectura",
+    "readTime": "5 min de lectura",
     "category": "Piezas Icónicas",
-    "author": "Paola Lozano",
-    "lead": "El Sofá Bellini se ha convertido en el favorito indiscutible de nuestros clientes. Te contamos por qué su diseño modular acolchado y sus proporciones generosas revolucionan la sala de estar.",
-    "quote": "El Bellini es una escultura habitable: curvas suaves que invitan a perder la noción del tiempo en tu sala.",
-    "takeaway": "Modularidad absoluta que te permite transformar la configuración en minutos y espumas de resiliencia superior.",
-    "recommendedProducts": ["bellini-sofa-2-modulos-", "totem-table-", "tienda-sala-ochre-table", "sofa-2-puestos-lounge"],
+    "author": "Paola Lozano · Directora Creativa",
+    "lead": "Querida comunidad MIST: si hay una pregunta recurrente en mis asesorias de interiorismo es: como lograr una sala que parezca de revista pero donde realmente podamos tirarnos a descansar, recibir amigos y dejar que nuestras mascotas se suban sin vivir con miedo? El Sofa Bellini modular es mi respuesta definitiva.",
+    "quote": "El Bellini es una escultura habitable: curvas suaves que invitan a perder la nocion del tiempo en tu sala con total libertad.",
+    "takeaway": "Modularidad absoluta que te permite transformar la configuracion en minutos y espumas de resiliencia superior con telas inteligentes a prueba de vida real.",
+    "recommendedProducts": [
+      "bellini-sofa-2-modulos-",
+      "totem-table-",
+      "tienda-sala-ochre-table",
+      "sofa-2-puestos-lounge"
+    ],
     "sections": [
       {
-        "title": "Silueta escultural inspirada en Mario Bellini",
-        "text": "Con sus costuras capitonadas características y su perfil bajo, el Bellini es una pieza que se aprecia desde cualquier ángulo de 360 grados, ideal para salas abiertas integradas al comedor."
+        "title": "1. El Fin de las Salas Rigidas: Modulos que Cambian Contigo",
+        "text": "Tu casa no es un museo estatico; tus necesidades cambian los fines de semana o cuando te mudas. Lo que hace unico al Bellini es su total libertad de configuracion: puedes mantenerlo en una linea recta continua y ordenada durante la semana, separarlo en poufs individuales para una reunion de amigos, o unirlo en una gran cama de peliculas."
       },
       {
-        "title": "Modularidad que se adapta a tu vida",
-        "text": "¿Te mudas o necesitas reorganizar para una reunión? Sus módulos independientes permiten configurarlo como sofá recto de 2 o 3 puestos, en L con chaise lounge, o como poufs individuales."
+        "title": "2. La Magia del Perfil Bajo (Low-Slung) y las Curvas Suaves",
+        "text": "Desde el punto de vista arquitectonico, los sofas altos y rigidos cortan la continuidad visual y hacen que los techos se vean mas bajos. El Bellini propone un perfil bajo apoyado suavemente en el suelo que despeja las paredes, maximiza la luz y aporta una fluidez escultural visible desde cualquier angulo de 360 grados."
       },
       {
-        "title": "Espumas de alta resiliencia",
-        "text": "Debajo de su acolchado visualmente mullido se encuentra un núcleo de espuma de alta densidad que mantiene la firmeza y recupera su forma después de horas de uso."
+        "title": "3. Si al Diseno, Si a las Mascotas: Textiles Inteligentes",
+        "text": "Quienes me conocen saben lo importante que es para mi que el diseno conviva en armonia con la vida real. Tapizamos el Bellini exclusivamente con telas inteligentes que repelen liquidos y cuyo tejido cerrado minimiza el enganche de unas, para que tus perros y gatos descansen a tu lado sin preocupaciones."
+      },
+      {
+        "title": "4. Hecho a Mano en Colombia: El Lujo de lo Hecho con Calma",
+        "text": "Detras de cada modulo del Bellini hay semanas de trabajo artesanal: estructuras en madera maciza seleccionada tratadas para durar decadas; espumas de alta densidad y resiliencia que no se hunden tras horas de uso; y patronaje minucioso de cada capitone y pliegue por maestros tapiceros colombianos."
+      },
+      {
+        "title": "Mis 3 Tips de Styling para tu Sofa Bellini",
+        "text": "1. Acompanalo de una alfombra de gran formato donde queden contenidos todos los modulos. 2. Juega con contrastes minerales: combina la suavidad del tapizado con mesas de centro en travertino, madera maciza de Flor Morado o acero cromado. 3. Utiliza iluminacion calida tenue a media altura dirigida hacia los pliegues para resaltar su volumen escultural."
+      },
+      {
+        "title": "Dudas sobre medidas o distribucion en tu espacio?",
+        "text": "Elegir el sofa principal es la decision mas relevante de tu sala. Fabricamos el Bellini en modulos de 2, 3 o 4 cuerpos con medidas personalizables para adaptarse con precision milimetrica a los metros cuadrados de tu apartamento o casa."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/whatsapp-image-2026-09-28-at-9.28.04-am-3-xblSfz0hUBArvQYp.jpeg",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/whatsapp-image-2026-09-28-at-9.34.09-am-1-PCedA9zqPaJONxmc.jpeg"
     ]
   },
   "guia-de-sofas-estilo-mid-century": {
@@ -273,39 +457,82 @@ window.MIST_ARTICLES = {
     "readTime": "4 min de lectura",
     "category": "Guías de Sofás",
     "author": "Mist Design Studio",
-    "lead": "¿Líneas rectas o curvas orgánicas? ¿Tapizado en bouclé o terciopelo? Esta guía práctica te ayuda a elegir el sofá perfecto según las dimensiones y el estilo de vida de tu hogar.",
-    "quote": "El sofá es el corazón del salón; elegir la forma correcta es el primer paso para una convivencia armoniosa.",
-    "takeaway": "Curvas orgánicas para dinamismo y circulación fluida; líneas rectas para sobriedad y serenidad arquitectónica.",
-    "recommendedProducts": ["bellini-sofa-2-modulos-", "sofa-2-puestos-lounge", "wassily-chair", "totem-table-"],
+    "lead": "Encontrar el sofa perfecto es el primer paso para definir el alma de tu hogar. Ya sea que busques una sala de entretenimiento familiar, un espacio compacto para visitas o una pieza de conversacion con silueta organica, esta guia practica te ayuda a elegir el sofa Mid-Century ideal segun tus metros cuadrados y habitos.",
+    "quote": "El sofa es el corazon del salon; elegir la forma correcta es el primer paso para una convivencia armoniosa.",
+    "takeaway": "Curvas organicas para dinamismo y circulacion fluida; lineas rectas estructuradas para sobriedad y serenidad arquitectonica.",
+    "recommendedProducts": [
+      "bellini-sofa-2-modulos-",
+      "sofa-2-puestos-lounge",
+      "wassily-chair",
+      "totem-table-"
+    ],
     "sections": [
       {
-        "title": "Curvy Sofa vs. Sofá Lounge Recto",
-        "text": "Los sofás curvos rompen la rigidez de los muros cuadrados y facilitan la circulación en salas pequeñas. Los sofás rectos de base en madera aportan orden y elegancia sobria."
+        "title": "1. Para salas de entretenimiento y descanso: Sofa Modular",
+        "text": "Si tu sala es el punto de encuentro principal para compartir peliculas o largas charlas familiares, el sofa modular es la mejor eleccion. Sus cuerpos reconfigurables se adaptan a la cantidad de personas y permiten sumar chaise lounges para recostarse comodamente."
       },
       {
-        "title": "Sofacama Peace: funcionalidad sin sacrificar belleza",
-        "text": "Para apartamentos que reciben visitas frecuentes, el modelo Peace ofrece un mecanismo abatible suave sin perder la estética de un sofá de diseño contemporáneo."
+        "title": "2. Espacios pequenos y visitas frecuentes: Sofacama Peace",
+        "text": "Vivir en un apartamento compacto no significa renunciar al buen gusto. El modelo Peace ofrece un mecanismo abatible suave de facil despliegue que se transforma en cama doble sin perder la estetica limpia de un sofa de diseno contemporaneo en madera y tela inteligente."
+      },
+      {
+        "title": "3. El balance entre sala y comedor: Chaise Lounge",
+        "text": "En espacios de concepto abierto donde la sala convive con el comedor o la cocina, una poltrona o sofa con chaise lounge permite delimitar ambientes de manera natural sin necesidad de levantar muros que bloqueen la luz o la circulacion."
+      },
+      {
+        "title": "4. Una pieza unica de diseno escultorico: Curvy Sofa",
+        "text": "Las curvas organicas rompen la monotonia de las paredes ortogonales. Un sofa de silueta ondulada aporta movimiento, suaviza el transito y se convierte de inmediato en la pieza protagonista de cualquier proyecto de interiorismo."
+      },
+      {
+        "title": "Claves de Eleccion: Dimensiones y Proporciones",
+        "text": "Mide siempre la distancia a la pared opuesta y procura dejar al menos 40 cm entre el sofa y la mesa de centro. Opta por telas antimanchas de facil lavado y estructuras en madera maciza para asegurar una inversion duradera."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/1-iodGWSpQNdpwpeNt.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/3-ceZNUmXgJgqHi2V9.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/2-HTKO7AubdhYOJ89t.png",
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/xnVtBOd44LiC4fNz/4-vlohtH1AU7wegvZz.png"
     ]
   },
   "muebles-pet-friendly-mid-century": {
     "date": "24 Aug 2026",
-    "readTime": "4 min de lectura",
+    "readTime": "5 min de lectura",
     "category": "Mascotas & Hogar",
     "author": "Equipo de Diseño Mist",
-    "lead": "Guía completa para diseñar una sala a prueba de perros y gatos sin renunciar al buen gusto: camas integradas, telas antimanchas y mesas con refugio.",
-    "quote": "Nuestras mascotas son parte esencial de la familia; su descanso merece el mismo nivel de diseño y confort que el nuestro.",
-    "takeaway": "Telas inteligentes antifluido y maderas macizas selladas garantizan años de convivencia feliz sin deterioro de tu inversión.",
-    "recommendedProducts": ["bellini-sofa-2-modulos-", "sofa-2-puestos-lounge", "totem-table-", "tienda-mesas-helo-table"],
+    "lead": "Si compartes tu hogar con un perro o un gato, seguro conoces el dilema: quieres una sala bonita, con personalidad y piezas de autor, pero tambien sabes que las garras, el pelo o un accidente pueden arruinar tu tapiceria. La buena noticia es que el estilo Mid-Century y la vida con mascotas son perfectamente compatibles.",
+    "quote": "Nuestras mascotas son parte esencial de la familia; su descanso merece el mismo nivel de diseno y confort que el nuestro.",
+    "takeaway": "Telas inteligentes antifluido y maderas macizas selladas garantizan anos de convivencia feliz sin deterioro de tu inversion.",
+    "recommendedProducts": [
+      "bellini-sofa-2-modulos-",
+      "sofa-2-puestos-lounge",
+      "totem-table-",
+      "tienda-mesas-helo-table"
+    ],
     "sections": [
       {
-        "title": "Muebles con doble propósito para mascotas",
-        "text": "Nuestra Mesa Refugio y la Cama Nido Orbit integran el descanso de tu mascota en la estética del mobiliario principal en madera y telas combinadas."
+        "title": "Por que el estilo Mid-Century funciona tan bien con mascotas?",
+        "text": "El diseno de mediados de siglo nacio para simplificar la vida cotidiana. Sus patas altas elevadas del suelo permiten que los robots aspiradores y escobas limpien pelos facilmente debajo del sofa sin mover muebles pesados. Ademas, las formas redondeadas y las maderas macizas selladas resisten roces y saltos sin desgastarse."
       },
       {
-        "title": "Mantenimiento preventivo",
-        "text": "Aspira regularmente para retirar pelos sueltos y mantén las uñas de tus mascotas recortadas para alargar la vida útil de tus tapizados favoritos."
+        "title": "Que hace que una tela sea realmente Pet-Friendly?",
+        "text": "Una verdadera tela pet-friendly combina dos factores tecnicos indispensables: 1. Tejido cerrado de alta densidad sin bucles sueltos, impidiendo que las unas de gatos y perros se enganchen y saquen hilachas. 2. Tratamiento molecular antifluido que hace que los liquidos resbalen en la superficie, facilitando su retiro antes de que penetren."
+      },
+      {
+        "title": "5 piezas que no pueden faltar en un hogar Mid-Century Pet-Friendly",
+        "text": "1. Sofa modular tapizado en tela inteligente antimanchas. 2. Mesa Refugio: una mesa de centro auxiliar en Flor Morado con un nicho inferior acogedor para que tu perro o gato descanse cerca de ti. 3. Cama Nido Orbit con estructura de madera a juego con el salon. 4. Alfombras lavables de pelo corto. 5. Puff auxiliar de facil traslado."
+      },
+      {
+        "title": "Como limpiar tapiceria inteligente paso a paso",
+        "text": "Retira inmediatamente el exceso de liquido con una toalla de papel sin presionar hacia adentro. Aplica unas gotas de agua tibia sobre la mancha y frota suavemente en movimientos circulares con un pano de microfibra limpio. Para pelos, utiliza un guante de goma humedo o una aspiradora con boquilla para tapicerias."
+      },
+      {
+        "title": "Diseno y funcionalidad no son opuestos",
+        "text": "En Mist demostramos a diario que tener mascotas no obliga a resignar la sofisticacion. Con los materiales adecuados y la arquitectura de mobiliario correcta, tu casa puede lucir salida de una revista internacional y ser, al mismo tiempo, el espacio mas comodo del mundo para tu mascota."
       }
+    ],
+    "gallery": [
+      "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,fit=crop/xnVtBOd44LiC4fNz/photo-2026-06-10-07-27-02-814eqGeKcO0vavWp.jpg"
     ]
   }
 };

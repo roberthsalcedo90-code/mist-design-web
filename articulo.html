@@ -6,10 +6,10 @@
   <title>Artículo de Inspiración | MIST DESIGN</title>
   <meta name="description" content="Artículos de interiorismo, diseño de muebles Mid-Century, guías de color, iluminación y cuidado de materiales en Colombia.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130o">
-  <script defer src="data/mist-catalog.js?v=20261130o"></script>
-  <script defer src="data/mist-articles-content.js?v=20261130o"></script>
-  <script defer src="assets/mist-app.js?v=20261130o"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130p">
+  <script defer src="data/mist-catalog.js?v=20261130p"></script>
+  <script defer src="data/mist-articles-content.js?v=20261130p"></script>
+  <script defer src="assets/mist-app.js?v=20261130p"></script>
 </head>
 <body style="background:#FDFBF7;">
   <div id="mistHeader"></div>
@@ -233,18 +233,18 @@
         document.getElementById('articleTakeawayText').textContent = editorial.takeaway;
       }
 
-      // 8. Galería fotográfica (filtrando métodos de pago y logos pequeños)
-      if (blog.gallery && blog.gallery.length > 1) {
-        const photos = blog.gallery.filter(url => {
-          return !url.includes('metodos-de-pago') && !url.includes('f=png') && url !== blog.image;
-        });
-        if (photos.length > 0) {
-          const galSec = document.getElementById('articleGallerySection');
-          galSec.style.display = 'block';
-          document.getElementById('articleGalleryGrid').innerHTML = photos.slice(0, 4).map(u => `
-            <img class="article-gallery-img" src="${u}" alt="${blog.title}" loading="lazy">
-          `).join('');
-        }
+      // 8. Galería fotográfica (priorizando fotos reales extraídas de cada artículo)
+      const photos = (editorial.gallery && editorial.gallery.length > 0)
+        ? editorial.gallery
+        : (blog.gallery || []).filter(url => {
+            return !url.includes('metodos-de-pago') && !url.includes('f=png') && url !== blog.image;
+          });
+      if (photos.length > 0) {
+        const galSec = document.getElementById('articleGallerySection');
+        galSec.style.display = 'block';
+        document.getElementById('articleGalleryGrid').innerHTML = photos.slice(0, 4).map(u => `
+          <img class="article-gallery-img" src="${u}" alt="${blog.title}" loading="lazy">
+        `).join('');
       }
 
       // 9. Productos recomendados en el artículo
