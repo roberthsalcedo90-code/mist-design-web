@@ -1341,7 +1341,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130q') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130r') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1489,7 +1489,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (BANNER COLLAGE + ESENCIA EN ARCOS VERDES) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130q') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130r') center top / 100% auto repeat-y fixed;
   padding: 0 13.2% 0 13%;
   height: calc(100svh - 66px);
   min-height: 434px;
@@ -1694,11 +1694,43 @@ button { cursor: pointer; }
   height: calc(100svh - 66px);
   min-height: 434px;
   max-height: 794px;
-  background: #5B373A url('img/banner-blog-mist.jpg?v=20261130k') center center / cover no-repeat;
+  background: #511713 url('img/banner-blog-mist.jpg?v=20261130r') center center / cover no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
+  align-items: center;
   overflow: hidden;
+  text-align: center;
+}
+.blog-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem clamp(1.2rem, 5vw, 3rem);
+  max-width: 900px;
+  margin: auto;
+}
+.blog-hero-phrase {
+  font-family: 'Bimbo', cursive, sans-serif;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #FDFBF7;
+  margin: 0 0 clamp(0.75rem, 1.8vw, 1.4rem);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  letter-spacing: 0.01em;
+}
+.blog-hero-mist-img {
+  width: clamp(240px, 42vw, 440px);
+  height: auto;
+  max-width: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.32));
+  user-select: none;
+  pointer-events: none;
 }
 .blog-script-banner {
   text-align: center;
@@ -2854,9 +2886,17 @@ button { cursor: pointer; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
   .blog-vive-hero {
     height: auto;
-    min-height: 452px;
+    min-height: 380px;
     max-height: none;
-    background: #5B373A url('img/banner-blog-mist.jpg?v=20261130k') center 46% / 100% auto no-repeat;
+    padding: clamp(3rem, 10vw, 4.5rem) 1rem;
+    background: #511713 url('img/banner-blog-mist.jpg?v=20261130r') center center / cover no-repeat;
+  }
+  .blog-hero-phrase {
+    font-size: clamp(1.75rem, 6.2vw, 2.35rem);
+    margin-bottom: 0.85rem;
+  }
+  .blog-hero-mist-img {
+    width: clamp(210px, 64vw, 320px);
   }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
