@@ -456,7 +456,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/disenio-sin-tiitulo-39-3EvOSErcNaWPq7wI.png') center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130n') center / auto 100% repeat-x;
   display: block;
 }
 @media (max-width: 720px) {
@@ -1489,7 +1489,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (BANNER COLLAGE + ESENCIA EN ARCOS VERDES) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/sin-tiitulo-sitio-web-14-A1ORpvZK2YiACMSD.png') center top / 100% auto repeat-y scroll;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130n') center top / 100% auto repeat-y scroll;
   padding: 0 19.65% 0 13.5%;
   height: calc(100svh - 66px);
   min-height: 434px;
