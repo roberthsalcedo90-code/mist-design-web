@@ -354,7 +354,7 @@ button { cursor: pointer; }
   position: relative;
   width: 100%;
   height: 100svh;
-  min-height: 600px;
+  min-height: 500px;
   max-height: 860px;
   overflow: hidden;
   background: #4E1112 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/fondo-navidad-6lONweHzi1uY34S9.jpg') center / cover no-repeat;
@@ -1215,10 +1215,10 @@ button { cursor: pointer; }
 .manifiesto-hero-banner {
   position: relative;
   background: #F4EFE7 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/sin-tiitulo-sitio-web-14-A1ORpvZK2YiACMSD.png') center top / 100% auto repeat-y fixed;
-  padding: 0 19.5% 0 11%;
-  height: 100svh;
-  min-height: 600px;
-  max-height: 860px;
+  padding: 0 clamp(4.5rem, 15vw, 13.5rem) 0 clamp(3rem, 9vw, 8.5rem);
+  height: calc(100svh - 66px);
+  min-height: 434px;
+  max-height: 794px;
   display: flex;
   align-items: stretch;
   overflow: hidden;
@@ -1260,8 +1260,8 @@ button { cursor: pointer; }
   width: 100%;
   height: 100%;
   max-height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
+  object-fit: contain;
+  object-position: right bottom;
   display: block;
 }
 .manifiesto-essence-band {
@@ -1415,9 +1415,9 @@ button { cursor: pointer; }
 .blog-vive-hero {
   position: relative;
   width: 100%;
-  height: 100svh;
-  min-height: 600px;
-  max-height: 860px;
+  height: calc(100svh - 66px);
+  min-height: 434px;
+  max-height: 794px;
   background: #5B373A url('img/banner-blog-mist.jpg?v=20261130d') center center / cover no-repeat;
   display: flex;
   flex-direction: column;
@@ -2516,7 +2516,7 @@ button { cursor: pointer; }
     background-color: #F4EFE7;
     padding: 2.2rem 1.25rem 0;
     height: auto;
-    min-height: 510px;
+    min-height: 452px;
     max-height: none;
   }
   .manifiesto-essence-band { background-attachment: scroll; }
@@ -2578,7 +2578,7 @@ button { cursor: pointer; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
   .blog-vive-hero {
     height: auto;
-    min-height: 510px;
+    min-height: 452px;
     max-height: none;
     background: #5B373A url('img/banner-blog-mist.jpg?v=20261130d') center 46% / 100% auto no-repeat;
   }
