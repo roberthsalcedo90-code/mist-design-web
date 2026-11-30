@@ -1396,12 +1396,213 @@ button { cursor: pointer; }
 }
 .reviews-follow-bar a:hover { color: var(--terra); transform: translateY(-2px); }
 
+/* ---------- BLOG / DIARIO DE ESTILO ---------- */
+.blog-vive-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1366 / 680;
+  min-height: 360px;
+  max-height: 640px;
+  background: #D8CEC0 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center / cover no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.blog-vive-subbar {
+  position: relative;
+  z-index: 2;
+  padding: 1.25rem 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(26, 26, 26, 0.24) 100%);
+  color: var(--ink);
+}
+.blog-script-banner {
+  text-align: center;
+  padding: clamp(2.4rem, 4.5vw, 3.6rem) 0 1.6rem;
+  background: #FFFFFF;
+}
+.blog-script-headline {
+  font-size: clamp(1.95rem, 3.6vw, 3.1rem);
+  color: var(--ink);
+  line-height: 1.12;
+  margin: 0 auto;
+  max-width: 780px;
+  font-weight: 300;
+}
+.blog-editorial-band {
+  background: #ECEAE6;
+  padding: clamp(2.8rem, 5vw, 4.2rem) 0;
+}
+.blog-grid-2 {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.4rem) clamp(1.2rem, 2.5vw, 2rem);
+}
+.blog-card-clean {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.blog-card-clean-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #E2DFD9;
+}
+.blog-card-clean-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease);
+}
+.blog-card-clean:hover .blog-card-clean-img img { transform: scale(1.04); }
+.blog-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.2rem;
+}
+.blog-page-btn {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(26,26,26,0.16);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.65rem;
+  transition: all 0.2s;
+}
+.blog-page-btn.active, .blog-page-btn:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #FFFFFF;
+}
+.project-showcase-a {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  gap: clamp(1.5rem, 3.5vw, 2.8rem);
+  align-items: start;
+}
+.project-main-photo {
+  width: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+}
+.project-duet-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.project-duet-imgs img {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.project-showcase-b {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(1.5rem, 3.5vw, 2.8rem);
+  align-items: center;
+  margin-top: clamp(2.8rem, 5vw, 4.2rem);
+}
+.project-strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+.project-strip-3 img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.cita-split {
+  max-width: 1020px;
+  margin: clamp(3rem, 5.5vw, 4.5rem) auto 0;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.8rem, 4vw, 3.2rem);
+  align-items: center;
+}
+.cita-blob-wrap { position: relative; }
+.cita-blob-form {
+  background: var(--forest);
+  border-radius: 42% 58% 62% 38% / 44% 52% 48% 56%;
+  padding: clamp(2.4rem, 4vw, 3.3rem) clamp(2rem, 4.2vw, 3.6rem);
+  display: grid;
+  gap: 0.72rem;
+  position: relative;
+  z-index: 2;
+}
+.cita-blob-form .mist-input {
+  border-radius: 999px;
+  border: 0;
+  padding: 0.78rem 1.15rem;
+  font-size: 0.84rem;
+}
+.cita-blob-form textarea.mist-input { border-radius: 18px; }
+.cita-pebble-dots {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  padding-right: 1.5rem;
+}
+.cita-pebble-dots span:first-child {
+  width: 42px; height: 28px; background: var(--forest); border-radius: 60% 40% 50% 50%;
+}
+.cita-pebble-dots span:last-child {
+  width: 72px; height: 48px; background: var(--forest); border-radius: 46% 54% 62% 38%;
+}
+.ig-4-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.ig-4-card {
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: block;
+  background: var(--bg);
+}
+.ig-4-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.ig-4-card:hover img { transform: scale(1.05); }
+
 @media (max-width: 900px) {
   .banner-feature-card,
   .chrome-editorial-grid,
   .manifiesto-hero-grid,
   .essence-top-grid,
-  .reviews-blobs-2 { grid-template-columns: 1fr; }
+  .reviews-blobs-2,
+  .blog-grid-2,
+  .project-showcase-a,
+  .project-showcase-b,
+  .cita-split { grid-template-columns: 1fr; }
+
+  .ig-4-grid { grid-template-columns: repeat(2, 1fr); }
+  .cita-blob-form { border-radius: 28px; padding: 2rem 1.4rem; }
+  .cita-pebble-dots { display: none; }
 
   .collection-mosaic-grid { grid-template-columns: repeat(2, 1fr); }
   .split-band > div[style*="justify-content:flex-end"] { justify-content: flex-start !important; }
@@ -1481,6 +1682,11 @@ button { cursor: pointer; }
   .essence-arch-card { border-radius: 170px 170px 14px 14px; min-height: auto; padding: 2.1rem 1.3rem 1.6rem; }
   .pdp-shell { padding: 1.1rem; border-radius: 16px; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
+  .blog-vive-hero { aspect-ratio: auto; min-height: 290px; }
+  .blog-script-banner { padding: 1.8rem 0 1.2rem; }
+  .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .project-strip-3 img { border-radius: 8px; }
+  .ig-4-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .footer-bottom { padding-bottom: 3.6rem; }
   .wa-float { right: 0.85rem; bottom: 0.85rem; padding: 0.6rem 0.95rem; font-size: 0.68rem; }

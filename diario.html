@@ -4,89 +4,156 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog e Inspiración para transformar tus espacios | MIST DESIGN</title>
-  <meta name="description" content="Blog e Inspiración: diseño mid-century, telas resistentes para mascotas, colores en tendencia, tendencia cromo y proyectos como Medical Works." />
+  <meta name="description" content="Vive Mist: guías de diseño mid-century, tendencia cromo, iluminación cálida, proyectos Wild Chair y Walnut Table en Colombia." />
   <link rel="stylesheet" href="assets/mist-theme.css" />
 </head>
 <body>
 
-  <section class="page-hero-band">
-    <div class="container split-band">
-      <div>
-        <span class="mist-kicker" style="color:var(--sand);">INSPIRACIÓN / BLOG MIST DESIGN</span>
-        <h1 class="mist-h1" style="color:#FFFFFF; margin-bottom:0.75rem;">
-          Diario de <span class="font-bimbo" style="color:var(--sand); font-size:1.25em;">estilo</span> e inspiración
-        </h1>
-        <p style="max-width:560px; color:rgba(255,255,255,0.88); margin:0 0 1.2rem;">
-          Un espacio para conectar e inspirarte con ideas, conceptos y tendencias del diseño Mid-Century, telas inteligentes resistentes a mascotas, tendencia cromo y proyectos en Colombia.
+  <!-- DIVISIÓN 1: HERO VIVE MIST + CENEFA AJEDREZ ORIGINAL -->
+  <section class="blog-vive-hero" aria-label="Vive Mist — Blog e Inspiración">
+    <div class="blog-vive-subbar">
+      <div class="container">
+        <p style="margin:0; font-size:0.86rem; font-weight:600; color:#FFFFFF; text-shadow:0 1px 10px rgba(0,0,0,0.45); max-width:360px;">
+          Un espacio para conectar e inspirarte con ideas, conceptos y tendencias del diseño.
         </p>
-        <a href="#articulos" class="btn-mist-white">Explorar artículos &rarr;</a>
-      </div>
-      <div>
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png" alt="Blog de Inspiración Mist Design" style="border-radius:20px; width:100%; max-height:320px; object-fit:cover;">
       </div>
     </div>
   </section>
+  <div class="hero-checkered-border" aria-hidden="true"></div>
 
-  <section class="section-pad" id="articleReaderSection" style="display:none; background:#FFFFFF; border-bottom:1px solid var(--hairline);">
+  <!-- DIVISIÓN 2: HEADLINE + 4 PIEZAS DE ILUMINACIÓN EN VENTA -->
+  <section class="blog-script-banner" id="iluminacion-blog">
+    <div class="container">
+      <h1 class="blog-script-headline">
+        <span class="font-bimbo" style="font-size:1.35em;">Blog de</span>
+        <em style="font-weight:300;">inspiración</em>
+        <span class="font-bimbo" style="font-size:1.35em;">para crear espacios funcionales y atemporales</span>
+      </h1>
+      <div style="display:flex; justify-content:flex-end; margin:1.25rem 0 1.4rem;">
+        <a href="catalogo.html?col=Iluminaci%C3%B3n" class="text-link" style="font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em;">Ver más en la tienda &rarr;</a>
+      </div>
+      <div class="product-grid" id="blogLampGrid"></div>
+    </div>
+  </section>
+
+  <!-- LECTOR INTERACTIVO CUANDO SE ABRE UN ARTÍCULO (?slug=...) -->
+  <section class="section-pad" id="articleReaderSection" style="display:none; background:#FFFFFF; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);">
     <div class="container" style="max-width:860px;" id="articleReader"></div>
   </section>
 
-  <section class="section-pad" id="articulos">
+  <!-- DIVISIÓN 3: GRILLA DE BLOG EN 2 COLUMNAS CON PAGINACIÓN (1 · 2 · 3) -->
+  <section class="blog-editorial-band" id="articulos">
     <div class="container">
-      <div style="margin-bottom:1.8rem;">
-        <span class="mist-kicker">BLOG DE INSPIRACIÓN</span>
-        <h2 class="mist-h2">Espacios funcionales y atemporales</h2>
-      </div>
-      <div class="journal-grid" id="journalGrid"></div>
+      <div class="blog-grid-2" id="journalGrid"></div>
+      <div class="blog-pagination" id="blogPagination"></div>
     </div>
   </section>
 
-  <!-- DIVISIÓN NUESTROS PROYECTOS (VISUAL GALLERY ORIGINAL) -->
-  <section class="section-pad band-sand" id="proyectos">
+  <!-- DIVISIÓN 4: NUESTROS PROYECTOS (WILD CHAIR + PILLOW HUGS + WALNUT TABLE) + AGENDA TU CITA -->
+  <section class="section-pad band-white" id="proyectos">
     <div class="container">
-      <div class="split-band" style="align-items:end; margin-bottom:2rem;">
-        <div>
-          <span class="mist-kicker" style="color:var(--terra);">CURADURÍA &amp; EDICIONES ESPECIALES</span>
-          <h2 class="mist-h1">Nuestros <span class="font-bimbo" style="color:var(--forest-btn); font-size:1.25em;">proyectos</span></h2>
-        </div>
-        <p style="font-size:0.88rem; color:var(--body); margin:0; max-width:460px;">
-          Diseñamos piezas protagonistas de tu espacio que representan la personalidad de nuestros clientes, desde tapicería en animal print Embrace Your Wild hasta espacios Medical Works.
+      <div class="split-band" style="align-items:center; margin-bottom:2.6rem;">
+        <h2 class="mist-h1">
+          Nuestros <span class="font-bimbo" style="color:var(--chrome-blue); font-size:1.26em; font-weight:400;">proyectos</span>
+        </h2>
+        <p style="font-size:0.86rem; color:var(--body); margin:0; max-width:420px; justify-self:end;">
+          Diseñamos piezas protagonistas de tu espacio que representan las personalidades de nuestros clientes.
         </p>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1.1rem;">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/8-uclAGGdh42LtyMzQ.png" alt="Proyecto Mist Design 01" style="border-radius:16px; width:100%; aspect-ratio:4/5; object-fit:cover;">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/7-AZyiPxqGTaEnHnkC.png" alt="Proyecto Mist Design 02" style="border-radius:16px; width:100%; aspect-ratio:4/5; object-fit:cover;">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/6-SXt8tt9GSr52dctf.png" alt="Proyecto Mist Design 03" style="border-radius:16px; width:100%; aspect-ratio:4/5; object-fit:cover;">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png" alt="Proyecto Mist Design 04" style="border-radius:16px; width:100%; aspect-ratio:4/5; object-fit:cover;">
+      <!-- Proyecto A: Wild Chair + Pillow Hugs -->
+      <div class="project-showcase-a">
+        <img class="project-main-photo" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591145025_18085358183475082_4792304759997580197_n-BgjMpx3aLrvprttt.jpg" alt="Embrace Your Wild — Camila x MIST DESIGN">
+
+        <div>
+          <h3 style="font-size:1.15rem; font-weight:700; color:var(--ink); margin:0 0 0.45rem;">Wild Chair</h3>
+          <p style="font-size:0.86rem; color:var(--body); margin:0 0 1.4rem; line-height:1.6;">
+            Diseñada para quienes no temen destacar. Su tapicería en animal print no es solo estética, es una armadura de confort. Perfecta para oficinas creativas o rincones de lectura íntimos donde la silla, al igual que tú, toma el control.
+          </p>
+
+          <h3 style="font-size:1.12rem; font-weight:700; color:var(--ink); margin:0 0 0.45rem;">
+            Pillow Hugs: <span class="font-bimbo" style="color:var(--chrome-blue); font-size:1.45em; font-weight:400;">the house jewels</span>
+          </h3>
+          <p style="font-size:0.86rem; color:var(--body); margin:0; line-height:1.6;">
+            Más que cojines, son <em>statements</em> de diseño. Disponibles en 4 referencias cromáticas (<strong>Blue Shine, Martini, Esmeralda, Wild Rose</strong>). Cada pieza está diseñada para romper la monotonía de cualquier ambiente, aportando una textura aterciopelada y una forma orgánica única.
+          </p>
+
+          <div class="project-duet-imgs">
+            <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591145009_18085358192475082_1236662154188528912_n-idx6LsBfqlZE2vZw.jpg" alt="Wild Chair MIST Design">
+            <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591156359_18085358210475082_2303554179454619025_n-38Rkcv3BKsNRqoSr.jpg" alt="Pillow Hugs The House Jewels">
+          </div>
+        </div>
+      </div>
+
+      <!-- Proyecto B: Mucho más que diseño: Un punto de encuentro (Walnut Table) -->
+      <div class="project-showcase-b">
+        <div>
+          <h3 style="font-size:clamp(1.4rem, 2.4vw, 1.9rem); font-weight:700; color:var(--ink); line-height:1.15; margin:0 0 0.3rem;">
+            Mucho más que diseño:<br>
+            <span class="font-bimbo" style="color:var(--forest); font-size:1.35em; font-weight:400;">un punto de encuentro</span>
+          </h3>
+          <p style="font-size:0.86rem; color:var(--body); margin:1rem 0 0.85rem; line-height:1.62;">
+            ¿Sabías que las mesas de centro de mediados de siglo no nacieron para ser decorativas? Fueron creadas para acompañar el auge del buen café y las largas conversaciones. Eran el corazón del hogar.
+          </p>
+          <p style="font-size:0.86rem; color:var(--body); margin:0 0 0.85rem; line-height:1.62;">
+            Nuestra <strong>Walnut Table</strong> retoma esa inspiración exacta. Es el equilibrio perfecto entre la nostalgia del diseño <em>mid-century</em> y la calidez que exige la vida cotidiana de hoy. Una pieza pensada para ser compartida, para sostener tus tazas, tus libros y, sobre todo, tus historias.
+          </p>
+          <p style="font-size:0.86rem; color:var(--ink); font-weight:600; margin:0;">
+            Dale a tu salón ese toque acogedor que solo la madera natural puede dar.
+          </p>
+        </div>
+        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/8-uclAGGdh42LtyMzQ.png" alt="Walnut Table Mid-Century MIST Design" style="width:100%; border-radius:14px; aspect-ratio:4/3.6; object-fit:cover;">
+      </div>
+
+      <div class="project-strip-3">
+        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/7-AZyiPxqGTaEnHnkC.png" alt="Detalle Madera Walnut Table">
+        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/6-SXt8tt9GSr52dctf.png" alt="Espacio de encuentro Mid-Century">
+        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png" alt="Sala pet-friendly Walnut Table">
+      </div>
+
+      <!-- DIVISIÓN 5: AGENDA TU CITA (BLOB VERDE BOSQUE + TEXTURAS NOGAL) -->
+      <div class="cita-split" id="agendar-cita">
+        <div class="cita-blob-wrap">
+          <div style="text-align:center; margin-bottom:0.8rem;">
+            <span style="font-size:1.35rem; font-weight:700; color:var(--forest);">agenda tu</span>
+            <span class="font-bimbo" style="font-size:3rem; color:var(--forest); margin-left:0.25rem; line-height:0.9;">Cita</span>
+          </div>
+          <form class="cita-blob-form" id="blogCitaForm">
+            <input class="mist-input" type="text" required id="bcNombre" placeholder="Nombre *">
+            <input class="mist-input" type="email" required id="bcEmail" placeholder="Correo *">
+            <input class="mist-input" type="tel" required id="bcTel" placeholder="Celular *">
+            <textarea class="mist-input" rows="3" required id="bcMsg" placeholder="Mensaje *"></textarea>
+            <button type="submit" class="btn-mist" style="background:#3E563F; border-color:#3E563F; width:140px; margin:0.3rem auto 0;">Enviar</button>
+          </form>
+          <div class="cita-pebble-dots" aria-hidden="true"><span></span><span></span></div>
+        </div>
+
+        <div>
+          <h3 style="font-size:clamp(1.35rem, 2.3vw, 1.8rem); font-weight:700; color:var(--forest); margin:0 0 0.25rem; line-height:1.15;">
+            ¿La imaginaste en tu espacio?
+          </h3>
+          <div class="font-bimbo" style="font-size:clamp(2.2rem, 3.6vw, 3rem); color:var(--chrome-blue); margin-bottom:1rem; line-height:1.05;">
+            lo hacemos realidad.
+          </div>
+          <p style="font-size:0.88rem; color:var(--body); margin:0; line-height:1.65;">
+            El diseño de mediados de siglo se trata de los detalles. Agenda una cita personalizada para conocer nuestras texturas de madera de nogal y definir la medida exacta que tu proyecto necesita.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- DIVISIÓN NUESTRO INSTAGRAM -->
-  <section class="section-pad band-white">
+  <!-- DIVISIÓN 6: NUESTRO INSTAGRAM (@MIST.DESIGN.CO) -->
+  <section class="section-pad band-white" style="border-top:1px solid var(--hairline);">
     <div class="container">
-      <div class="split-band" style="align-items:end; margin-bottom:1.8rem;">
-        <div>
-          <span class="mist-kicker">COMUNIDAD @MIST.DESIGN.CO</span>
-          <h2 class="mist-h2">Nuestro <span class="font-bimbo" style="color:var(--terra); font-size:1.25em;">Instagram</span></h2>
-        </div>
-        <div style="display:flex; justify-content:flex-end;">
-          <a href="https://www.instagram.com/mist.design.co/" target="_blank" rel="noopener" class="btn-mist-outline">Seguir a @mist.design.co &rarr;</a>
-        </div>
+      <div style="text-align:center; margin-bottom:2rem;">
+        <a href="https://www.instagram.com/mist.design.co/" target="_blank" rel="noopener" style="display:inline-flex; align-items:baseline; gap:0.4rem;">
+          <span class="font-bimbo" style="font-size:2.4rem; color:var(--forest);">nuestro</span>
+          <span style="font-size:1.65rem; font-weight:800; color:var(--forest);">Instagram</span>
+        </a>
       </div>
 
-      <div class="materials-3-grid">
-        <a href="https://www.instagram.com/mist.design.co/" target="_blank" rel="noopener" class="material-card" style="padding:0.6rem;">
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591145025_18085358183475082_4792304759997580197_n-BgjMpx3aLrvprttt.jpg" alt="Instagram Mist Design 1" style="margin-bottom:0; aspect-ratio:1;">
-        </a>
-        <a href="https://www.instagram.com/mist.design.co/" target="_blank" rel="noopener" class="material-card elevated" style="padding:0.6rem;">
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591145009_18085358192475082_1236662154188528912_n-idx6LsBfqlZE2vZw.jpg" alt="Instagram Mist Design 2" style="margin-bottom:0; aspect-ratio:1;">
-        </a>
-        <a href="https://www.instagram.com/mist.design.co/" target="_blank" rel="noopener" class="material-card" style="padding:0.6rem;">
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/591156359_18085358210475082_2303554179454619025_n-38Rkcv3BKsNRqoSr.jpg" alt="Instagram Mist Design 3" style="margin-bottom:0; aspect-ratio:1;">
-        </a>
-      </div>
+      <div class="ig-4-grid" id="blogIgGrid"></div>
     </div>
   </section>
 
@@ -95,53 +162,97 @@
   <script>
     (function () {
       const D = window.MIST_DATA;
-      const slug = new URLSearchParams(location.search).get('slug');
 
+      // 1. 4 lámparas destacadas (Iluminación)
+      const lampSlugs = ['lindby-lamp', 'ecru-lamp', 'deco-lamp', 'sputnik-lamp'];
+      let lamps = lampSlugs.map(s => D.products.find(p => p.slug === s)).filter(Boolean);
+      if (lamps.length < 4) {
+        lamps = D.products.filter(p => p.collections && p.collections.includes('Iluminación')).slice(0, 4);
+      }
+      document.getElementById('blogLampGrid').innerHTML = lamps.map(MistApp.renderProductCard).join('');
+
+      // 2. Lector de artículo completo (?slug=...)
+      const slug = new URLSearchParams(location.search).get('slug');
       if (slug) {
         const post = D.blogs.find(b => b.slug === slug);
         if (post) {
           document.title = `${post.title} | MIST DESIGN`;
-          document.getElementById('articleReaderSection').style.display = 'block';
+          const sec = document.getElementById('articleReaderSection');
+          sec.style.display = 'block';
           const paras = (post.body_preview || []).filter(line => line.length > 20);
           document.getElementById('articleReader').innerHTML = `
-            <a href="diario.html" class="btn-mist-outline" style="margin-bottom:1.4rem;">&larr; Volver al Blog</a>
-            <h2 class="mist-h1" style="font-size:clamp(1.8rem, 3.5vw, 2.7rem); margin:0 0 1rem;">${post.title}</h2>
-            <p style="font-size:1rem; color:var(--muted); margin-bottom:1.5rem;">${post.excerpt}</p>
+            <a href="diario.html#articulos" class="btn-mist-outline" style="margin-bottom:1.4rem;">&larr; Volver al Blog</a>
+            <h2 class="mist-h1" style="font-size:clamp(1.7rem, 3.3vw, 2.55rem); margin:0 0 1rem;">${post.title}</h2>
+            <p style="font-size:0.98rem; color:var(--muted); margin-bottom:1.5rem;">${post.excerpt}</p>
             ${post.image ? `<img src="${post.image}" alt="${post.title}" style="width:100%; max-height:460px; object-fit:cover; border-radius:16px; border:1px solid var(--hairline); margin-bottom:1.8rem;">` : ''}
-            <div style="display:grid; gap:1rem; font-size:0.96rem; line-height:1.8; color:var(--body);">
+            <div style="display:grid; gap:1rem; font-size:0.95rem; line-height:1.78; color:var(--body);">
               ${paras.map(p => `<p style="margin:0;">${p}</p>`).join('')}
             </div>
             ${post.gallery && post.gallery.length > 1 ? `
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-top:1.8rem;">
                 ${post.gallery.slice(1).map(im => `<img src="${im}" alt="${post.title}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid var(--hairline);">`).join('')}
               </div>` : ''}
-            <div style="margin-top:2rem; padding:1.6rem; background:var(--bg); border:1px solid var(--hairline); border-radius:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-              <div>
-                <strong style="font-size:1.05rem; display:block;">¿Te inspiró esta guía?</strong>
-                <span style="font-size:0.86rem; color:var(--muted);">Descubre nuestra colección o agenda tu asesoría gratuita de 40 minutos.</span>
-              </div>
-              <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-                <a href="catalogo.html" class="btn-mist">Ver Catálogo</a>
-                <a href="contacto.html#personalizar" class="btn-mist-outline">Agendar cita</a>
-              </div>
-            </div>
           `;
+          setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
         }
       }
 
-      document.getElementById('journalGrid').innerHTML = D.blogs.map(b => `
-        <article class="journal-card">
-          <a href="diario.html?slug=${encodeURIComponent(b.slug)}" class="journal-img">
-            <img src="${b.image || D.brand.ambient_img}" alt="${b.title}" loading="lazy">
-          </a>
-          <div class="journal-body">
-            <span class="journal-tag">Blog · MIST DESIGN</span>
-            <a href="diario.html?slug=${encodeURIComponent(b.slug)}"><h3 class="journal-title">${b.title}</h3></a>
-            <p class="journal-excerpt">${b.excerpt}</p>
-            <a href="diario.html?slug=${encodeURIComponent(b.slug)}" style="margin-top:auto; font-size:0.74rem; font-weight:700; color:var(--forest-btn); text-decoration:underline; text-underline-offset:3px;">Leer artículo &rarr;</a>
-          </div>
-        </article>
+      // 3. Grilla de 2 columnas con paginación real (6 artículos por página)
+      const perPage = 6;
+      let page = 1;
+      const totalPages = Math.max(1, Math.ceil(D.blogs.length / perPage));
+
+      const renderBlogPage = () => {
+        const start = (page - 1) * perPage;
+        const slice = D.blogs.slice(start, start + perPage);
+        document.getElementById('journalGrid').innerHTML = slice.map(b => `
+          <article class="blog-card-clean">
+            <a href="diario.html?slug=${encodeURIComponent(b.slug)}" class="blog-card-clean-img">
+              <img src="${b.image || D.brand.ambient_img}" alt="${b.title}" loading="lazy">
+            </a>
+            <a href="diario.html?slug=${encodeURIComponent(b.slug)}">
+              <h3 style="font-size:1.05rem; font-weight:700; color:var(--ink); margin:0.35rem 0 0; line-height:1.3;">${b.title}</h3>
+            </a>
+            <p style="font-size:0.83rem; color:var(--muted); margin:0; line-height:1.55;">${b.excerpt}</p>
+            <a href="diario.html?slug=${encodeURIComponent(b.slug)}" style="font-size:0.78rem; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; align-self:flex-start;">Leer más</a>
+          </article>
+        `).join('');
+
+        let pagHtml = '';
+        for (let i = 1; i <= totalPages; i++) {
+          pagHtml += `<button type="button" class="blog-page-btn ${i === page ? 'active' : ''}" data-pg="${i}">${i}</button>`;
+        }
+        document.getElementById('blogPagination').innerHTML = pagHtml;
+        document.querySelectorAll('.blog-page-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            page = Number(btn.dataset.pg);
+            renderBlogPage();
+            document.getElementById('articulos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      };
+      renderBlogPage();
+
+      // 4. Nuestro Instagram (4 tiles reales)
+      const igImgs = [
+        D.blogs[0] && D.blogs[0].image,
+        D.blogs[1] && D.blogs[1].image,
+        D.blogs[10] && D.blogs[10].image,
+        'https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png'
+      ].filter(Boolean);
+      document.getElementById('blogIgGrid').innerHTML = igImgs.map((src, i) => `
+        <a href="https://www.instagram.com/mist.design.co/" target="_blank" rel="noopener" class="ig-4-card">
+          <img src="${src}" alt="Instagram @mist.design.co ${i + 1}" loading="lazy">
+        </a>
       `).join('');
+
+      // 5. Formulario Agenda tu Cita -> WhatsApp
+      document.getElementById('blogCitaForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const msg = `Hola Mist Design! Agenda cita desde Blog:%0A• Nombre: ${encodeURIComponent(document.getElementById('bcNombre').value)}%0A• Correo: ${encodeURIComponent(document.getElementById('bcEmail').value)}%0A• Celular: ${encodeURIComponent(document.getElementById('bcTel').value)}%0A• Mensaje: ${encodeURIComponent(document.getElementById('bcMsg').value)}`;
+        window.open(`https://wa.me/573114445233?text=${msg}`, '_blank');
+        MistApp.toast('Abriendo WhatsApp para agendar tu cita');
+      });
     })();
   </script>
 </body>
