@@ -28,38 +28,57 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 2: NUESTROS SERVICIOS · BAUHAUS -->
+  <!-- DIVISIÓN 2: NUESTROS SERVICIOS · BAUHAUS (ILUSTRACIÓN + 2 TARJETAS GRANDES) -->
   <section class="section-pad band-white">
     <div class="container">
-      <div class="split-band" style="align-items:end; margin-bottom:2rem;">
-        <div>
-          <span class="mist-kicker">TRES MANIFIESTOS DE LA BAUHAUS</span>
-          <h2 class="mist-h1">Nuestros <span class="font-bimbo" style="color:var(--forest-btn); font-size:1.25em;">servicios</span></h2>
+      <div class="services-bauhaus-top">
+        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/disenio-sin-tiitulo-30-NQ2NxiSvT9xa7Abt.png" alt="Diseño Mid-Century MIST">
+        <div style="text-align:center;">
+          <h2 class="mist-h1" style="margin-bottom:1rem;">Nuestros servicios</h2>
+          <p style="font-size:0.9rem; color:var(--body); margin:0 auto 1.1rem; max-width:390px; line-height:1.6;">
+            Inspiradas en el diseño de mediados de siglo. Fabricamos piezas únicas, versátiles y funcionales. Tres manifiestos que nos dejó la <strong>BAUHAUS.</strong>
+          </p>
+          <p style="font-size:0.86rem; color:var(--ink); margin:0;">
+            <strong>Nuestros Productos son fabricados artesanalmente:</strong><br>
+            Tiempo de producción de <strong>20 días hábiles</strong><br>
+            + envío (5 a 10 días).
+          </p>
         </div>
-        <p style="font-size:0.9rem; color:var(--body); margin:0; max-width:480px;">
-          Inspiradas en el diseño de mediados de siglo, fabricamos piezas únicas, versátiles y funcionales. Tiempo artesanal de producción: <strong>20 días hábiles</strong> + envío (5 a 10 días).
-        </p>
       </div>
 
-      <div class="materials-3-grid">
-        <article class="material-card">
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/632faa5127f2859f304efd9ec7b962ae-HBrjXAhSqz3c8Bva.jpg" alt="Hecho a Mano en Colombia">
-          <h3>Hecho a Mano</h3>
-          <p>Apoyamos el talento local colombiano con ebanistería artesanal y control estricto costura por costura.</p>
-        </article>
-        <article class="material-card elevated">
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/cff28e614a2f1e395ce8d28da9e1c616-orSwLa5KwP93fTCE.png" alt="Tapicería Inteligente Mist">
-          <h3>Tapicería Inteligente</h3>
-          <p>Tejidos que resisten manchas, tecnología antifluido y limpieza diaria sin esfuerzo en cada mueble.</p>
-        </article>
-        <article class="material-card" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/disenio-sin-tiitulo-30-NQ2NxiSvT9xa7Abt.png" alt="Compra Fácil y Segura Mist" style="object-fit:contain; background:var(--bg);">
-          <div>
-            <h3>Compra Fácil y Segura</h3>
-            <p>Piezas fabricadas bajo pedido con asesoría directa por WhatsApp y envíos asegurados en Colombia.</p>
+      <div class="services-split-2">
+        <article class="service-big-card">
+          <div class="service-big-head">
+            <h3>Hecho a Mano</h3>
+            <p>Apoyamos el talento local con muebles artesanales de alta calidad colombiana</p>
           </div>
+          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/cff28e614a2f1e395ce8d28da9e1c616-orSwLa5KwP93fTCE.png" alt="Hecho a Mano en Colombia MIST">
+        </article>
+
+        <article class="service-big-card">
+          <div class="service-big-head">
+            <h3>Tapicería Inteligente</h3>
+            <p>Tejidos que resisten manchas y facilitan la limpieza diaria en cada mueble</p>
+          </div>
+          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/632faa5127f2859f304efd9ec7b962ae-HBrjXAhSqz3c8Bva.jpg" alt="Tapicería Inteligente Mist Design">
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- DIVISIÓN 3: CARRUSEL DE PIEZAS PROTAGONISTAS (3 COLUMNAS + ORDENAR POR) -->
+  <section class="section-pad band-white" style="padding-top:0;">
+    <div class="container">
+      <div style="display:flex; justify-content:flex-end; align-items:center; gap:0.65rem; margin-bottom:1.4rem;">
+        <span style="font-size:0.76rem; color:var(--muted);">Ordenar por:</span>
+        <select id="manifiestoSort" class="select-sort" aria-label="Ordenar piezas destacadas">
+          <option value="featured">Destacado</option>
+          <option value="price-asc">Precio: Menor a mayor</option>
+          <option value="price-desc">Precio: Mayor a menor</option>
+        </select>
+      </div>
+      <div class="product-grid-3" id="manifiestoProdsGrid"></div>
+      <div class="blog-pagination" id="manifiestoProdsNav"></div>
     </div>
   </section>
 
@@ -126,7 +145,22 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 4: REVIEWS DE NUESTROS CLIENTES (BLOBS VERDES ORIGINALES) -->
+  <!-- DIVISIÓN 5: NUESTRA COMUNIDAD (MOSAICO 4x3 DE 12 FOTOS) -->
+  <section class="section-pad band-white" id="comunidad">
+    <div class="container">
+      <div class="community-head-row">
+        <h2 class="mist-h1" style="font-size:clamp(1.75rem, 3vw, 2.5rem);">
+          Nuestra <span class="font-bimbo" style="color:var(--forest); font-size:1.3em; font-weight:400;">comunidad</span>
+        </h2>
+        <p style="font-size:0.86rem; color:var(--body); margin:0; max-width:440px;">
+          Cada rincón cuenta una historia y nuestros clientes son la mejor historia para inspirar ...
+        </p>
+      </div>
+      <div class="community-grid-12" id="communityMosaicGrid"></div>
+    </div>
+  </section>
+
+  <!-- DIVISIÓN 6: REVIEWS DE NUESTROS CLIENTES (BLOBS VERDES ORIGINALES) -->
   <section class="section-pad">
     <div class="container">
       <div style="text-align:center;">
@@ -188,5 +222,61 @@
 
   <script src="data/mist-catalog.js"></script>
   <script src="assets/mist-app.js"></script>
+  <script>
+    (function () {
+      const D = window.MIST_DATA;
+      const sofaSlugs = [
+        'chaise-modular',
+        'sillas-modernas-chaise-lounge',
+        'sofa-comodo-chaise-curvy-sofa',
+        'bellini-sofa-2-modulos-',
+        'bellini-sofa-modular',
+        'poltrona-sara',
+        'concha-chair',
+        'retro-chair-poltrona',
+        'astro-chair-chrome-edition'
+      ];
+      let showcase = sofaSlugs.map(s => D.products.find(p => p.slug === s)).filter(Boolean);
+      if (showcase.length < 6) {
+        showcase = D.products.filter(p => p.collections && p.collections.includes('Sala')).slice(0, 9);
+      }
+
+      let curPage = 1;
+      let sortMode = 'featured';
+      const perPage = 3;
+
+      const renderShowcase = () => {
+        let list = showcase.slice();
+        if (sortMode === 'price-asc') list.sort((a, b) => a.price - b.price);
+        else if (sortMode === 'price-desc') list.sort((a, b) => b.price - a.price);
+        const total = Math.max(1, Math.ceil(list.length / perPage));
+        if (curPage > total) curPage = 1;
+        const slice = list.slice((curPage - 1) * perPage, curPage * perPage);
+        document.getElementById('manifiestoProdsGrid').innerHTML = slice.map(MistApp.renderProductCard).join('');
+        document.getElementById('manifiestoProdsNav').innerHTML = Array.from({ length: total }, (_, i) => i + 1).map(n =>
+          `<button type="button" class="blog-page-btn ${n === curPage ? 'active' : ''}" onclick="setManifPage(${n})">${n}</button>`
+        ).join('');
+      };
+      window.setManifPage = (n) => { curPage = n; renderShowcase(); };
+      document.getElementById('manifiestoSort').addEventListener('change', (e) => {
+        sortMode = e.target.value;
+        curPage = 1;
+        renderShowcase();
+      });
+      renderShowcase();
+
+      // Mosaico 4x3 (12 fotos) de Nuestra comunidad
+      const communityImgs = D.blogs.slice(0, 12).map(b => ({
+        src: b.image,
+        alt: b.title,
+        href: `diario.html?slug=${encodeURIComponent(b.slug)}`
+      }));
+      document.getElementById('communityMosaicGrid').innerHTML = communityImgs.map(item => `
+        <a href="${item.href}" class="community-tile" title="${item.alt}">
+          <img src="${item.src}" alt="${item.alt}" loading="lazy">
+        </a>
+      `).join('');
+    })();
+  </script>
 </body>
 </html>

@@ -1400,21 +1400,28 @@ button { cursor: pointer; }
 .blog-vive-hero {
   position: relative;
   width: 100%;
-  aspect-ratio: 1366 / 680;
-  min-height: 360px;
-  max-height: 640px;
+  aspect-ratio: 1366 / 720;
+  min-height: 220px;
+  max-height: 680px;
   background: #D8CEC0 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center / cover no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   overflow: hidden;
 }
 .blog-vive-subbar {
   position: relative;
   z-index: 2;
-  padding: 1.25rem 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(26, 26, 26, 0.24) 100%);
+  padding: 1rem 0;
   color: var(--ink);
+}
+.blog-vive-lead {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 240px;
 }
 .blog-script-banner {
   text-align: center;
@@ -1589,6 +1596,94 @@ button { cursor: pointer; }
 }
 .ig-4-card:hover img { transform: scale(1.05); }
 
+/* ---------- MANIFIESTO: SERVICIOS BAUHAUS, CARRUSEL SOFÁS Y COMUNIDAD 4x3 ---------- */
+.services-bauhaus-top {
+  max-width: 1020px;
+  margin: 0 auto clamp(2.2rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3.2rem);
+  align-items: center;
+}
+.services-bauhaus-top img {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: block;
+  object-fit: contain;
+}
+.services-split-2 {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+.service-big-card {
+  background: #ECEAE6;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.service-big-head {
+  padding: 1.65rem 1.75rem 1.35rem;
+}
+.service-big-head h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 0.4rem;
+}
+.service-big-head p {
+  font-size: 0.84rem;
+  color: var(--body);
+  margin: 0;
+  line-height: 1.5;
+}
+.service-big-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: center 28%;
+  display: block;
+}
+.product-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.community-head-row {
+  max-width: 1040px;
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.community-grid-12 {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+.community-tile {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  background: var(--bg);
+}
+.community-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease);
+}
+.community-tile:hover img { transform: scale(1.05); }
+
 @media (max-width: 900px) {
   .banner-feature-card,
   .chrome-editorial-grid,
@@ -1598,7 +1693,12 @@ button { cursor: pointer; }
   .blog-grid-2,
   .project-showcase-a,
   .project-showcase-b,
-  .cita-split { grid-template-columns: 1fr; }
+  .cita-split,
+  .services-bauhaus-top,
+  .services-split-2 { grid-template-columns: 1fr; }
+  .product-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .community-grid-12 { grid-template-columns: repeat(3, 1fr); }
+  .services-bauhaus-top > div { text-align: center !important; }
 
   .ig-4-grid { grid-template-columns: repeat(2, 1fr); }
   .cita-blob-form { border-radius: 28px; padding: 2rem 1.4rem; }
@@ -1606,6 +1706,7 @@ button { cursor: pointer; }
 
   .collection-mosaic-grid { grid-template-columns: repeat(2, 1fr); }
   .split-band > div[style*="justify-content:flex-end"] { justify-content: flex-start !important; }
+  .split-band > p { justify-self: start !important; }
 
   /* Secciones compactas y simétricas en tablet y móvil */
   .section-pad { padding: 2.8rem 0; }
@@ -1682,11 +1783,16 @@ button { cursor: pointer; }
   .essence-arch-card { border-radius: 170px 170px 14px 14px; min-height: auto; padding: 2.1rem 1.3rem 1.6rem; }
   .pdp-shell { padding: 1.1rem; border-radius: 16px; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
-  .blog-vive-hero { aspect-ratio: auto; min-height: 290px; }
+  .blog-vive-hero { aspect-ratio: 1366 / 768; min-height: 210px; justify-content: flex-end; }
+  .blog-vive-subbar { padding: 0.6rem 0; background: linear-gradient(180deg, transparent 0%, rgba(246, 243, 238, 0.72) 100%); }
+  .blog-vive-lead { font-size: 0.72rem; max-width: 280px; }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   .project-strip-3 img { border-radius: 8px; }
   .ig-4-grid { grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+  .product-grid-3 { grid-template-columns: repeat(2, 1fr); gap: 0.72rem; }
+  .community-grid-12 { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
+  .service-big-head { padding: 1.25rem 1.2rem 1rem; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .footer-bottom { padding-bottom: 3.6rem; }
   .wa-float { right: 0.85rem; bottom: 0.85rem; padding: 0.6rem 0.95rem; font-size: 0.68rem; }
