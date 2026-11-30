@@ -1407,7 +1407,7 @@ button { cursor: pointer; }
   height: calc(100svh - 64px);
   min-height: 540px;
   max-height: 820px;
-  background: #5B373A url('img/banner-blog-mist.jpg') center center / cover no-repeat;
+  background: #5B373A url('img/banner-blog-mist.jpg?v=20261130d') center center / cover no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
     height: auto;
     min-height: 440px;
     max-height: none;
-    background: #5B373A url('img/banner-blog-mist.jpg') center 46% / 100% auto no-repeat;
+    background: #5B373A url('img/banner-blog-mist.jpg?v=20261130d') center 46% / 100% auto no-repeat;
   }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
