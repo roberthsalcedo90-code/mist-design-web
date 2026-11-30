@@ -1489,7 +1489,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (BANNER COLLAGE + ESENCIA EN ARCOS VERDES) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130n') center top / 100% auto repeat-y scroll;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130o') center top / 100% auto repeat-y scroll;
   padding: 0 19.65% 0 13.5%;
   height: calc(100svh - 66px);
   min-height: 434px;
