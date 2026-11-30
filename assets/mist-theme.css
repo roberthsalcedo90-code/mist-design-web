@@ -1206,24 +1206,23 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (BANNER COLLAGE + ESENCIA EN ARCOS VERDES) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/sin-tiitulo-sitio-web-14-A1ORpvZK2YiACMSD.png') center / 100% 100% no-repeat;
-  padding: 0 clamp(2rem, 12.5vw, 14.5rem);
-  min-height: clamp(380px, 44vw, 520px);
+  background: #F4EFE7 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/sin-tiitulo-sitio-web-14-A1ORpvZK2YiACMSD.png') center top / 100% auto repeat-y fixed;
+  padding: 0 19.5% 0 11%;
+  min-height: clamp(460px, 52vw, 620px);
   display: flex;
   align-items: stretch;
   overflow: hidden;
 }
 .manifiesto-hero-grid {
   width: 100%;
-  max-width: 1060px;
-  margin: 0 auto;
+  margin: 0;
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: clamp(1.2rem, 3vw, 2.4rem);
-  align-items: center;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1rem, 2.5vw, 2.2rem);
+  align-items: stretch;
 }
 .manifiesto-hero-copy {
-  padding: clamp(2.8rem, 4.5vw, 4rem) 0;
+  padding: clamp(3rem, 5vw, 4.5rem) clamp(1rem, 2vw, 2rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1238,20 +1237,23 @@ button { cursor: pointer; }
   margin: 0 0 2rem;
 }
 .manifiesto-hero-art {
-  align-self: end;
+  align-self: stretch;
   display: flex;
+  align-items: flex-end;
   justify-content: flex-end;
+  height: 100%;
 }
 .manifiesto-hero-art img {
   width: 100%;
-  max-width: 490px;
-  max-height: clamp(360px, 43vw, 505px);
-  object-fit: contain;
+  height: 100%;
+  min-height: clamp(420px, 48vw, 580px);
+  object-fit: cover;
+  object-position: right center;
   display: block;
 }
 .manifiesto-essence-band {
   position: relative;
-  background: #1A1A1A url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/whatsapp-image-2026-04-08-at-5.22.03-pm-2vcGEsAXNws4rEM3.jpeg') center / cover no-repeat;
+  background: #1A1A1A url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/whatsapp-image-2026-04-08-at-5.22.03-pm-2vcGEsAXNws4rEM3.jpeg') center center / cover no-repeat fixed;
   color: #FFFFFF;
   padding: clamp(3.6rem, 6vw, 5.2rem) 0;
   overflow: hidden;
@@ -1400,28 +1402,56 @@ button { cursor: pointer; }
 .blog-vive-hero {
   position: relative;
   width: 100%;
-  height: calc(100svh - 64px);
-  min-height: 540px;
-  max-height: 800px;
-  background: #CEC1AF url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 45% / cover no-repeat;
+  min-height: calc(100svh - 64px);
+  max-height: 820px;
+  background: linear-gradient(180deg, #C7B9A5 0%, #DFD6C8 68%, #EFE9DF 100%);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
   overflow: hidden;
+}
+.blog-vive-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem clamp(0.75rem, 2.5vw, 2rem) 0;
+}
+.blog-vive-img {
+  width: 100%;
+  max-height: clamp(340px, 68vh, 620px);
+  object-fit: contain;
+  display: block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
 }
 .blog-vive-subbar {
   position: relative;
   z-index: 2;
-  padding: clamp(1rem, 2.5vw, 2rem) 0 clamp(1.4rem, 3.2vw, 2.6rem);
+  padding: 0.9rem 1rem 1.25rem;
+  text-align: center;
+  border-top: 1px solid rgba(4, 36, 31, 0.08);
   color: var(--ink);
 }
+.blog-vive-kicker {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 0.25rem;
+}
 .blog-vive-lead {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.48;
+  margin: 0 auto;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
   color: var(--ink);
-  max-width: 270px;
+  max-width: 620px;
 }
 .blog-script-banner {
   text-align: center;
@@ -1497,12 +1527,15 @@ button { cursor: pointer; }
   display: grid;
   grid-template-columns: 0.94fr 1.06fr;
   gap: clamp(1.5rem, 3.5vw, 2.8rem);
-  align-items: center;
+  align-items: end;
   margin-bottom: clamp(2.8rem, 4.5vw, 3.8rem);
 }
 .justify-copy {
   text-align: justify;
   text-justify: inter-word;
+  text-align-last: left;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 .project-showcase-a {
   display: grid;
@@ -1750,14 +1783,16 @@ button { cursor: pointer; }
   }
   .manifiesto-hero-banner {
     background-image: none;
+    background-attachment: scroll;
     background-color: #F4EFE7;
     padding: 2.6rem 1.25rem 0;
     min-height: auto;
   }
+  .manifiesto-essence-band { background-attachment: scroll; }
   .manifiesto-hero-copy { align-items: center; text-align: center; padding: 0.8rem 0 1.6rem; }
   .manifiesto-script-title { font-size: clamp(2.55rem, 10.5vw, 3.4rem); margin-bottom: 1.4rem; }
-  .manifiesto-hero-art { justify-content: center; }
-  .manifiesto-hero-art img { max-width: 340px; max-height: 320px; }
+  .manifiesto-hero-art { justify-content: center; height: auto; }
+  .manifiesto-hero-art img { max-width: 340px; min-height: 0; height: auto; max-height: 340px; object-fit: contain; }
 
   .essence-top-grid > div { text-align: center !important; }
   .essence-top-grid p { text-align: center; margin: 0 auto; }
@@ -1810,16 +1845,11 @@ button { cursor: pointer; }
   .essence-arch-card { border-radius: 170px 170px 14px 14px; min-height: auto; padding: 2.1rem 1.3rem 1.6rem; }
   .pdp-shell { padding: 1.1rem; border-radius: 16px; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
-  .blog-vive-hero {
-    height: auto;
-    min-height: 480px;
-    max-height: none;
-    background:
-      url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 38% / 100% auto no-repeat,
-      linear-gradient(180deg, #C7B9A5 0%, #DFD6C8 55%, #D9CFC0 100%);
-  }
-  .blog-vive-subbar { padding: 0.85rem 0 1.25rem; background: linear-gradient(180deg, transparent 0%, rgba(235, 226, 212, 0.85) 100%); }
-  .blog-vive-lead { font-size: 0.8rem; max-width: 300px; text-align: center; margin: 0 auto; }
+  .blog-vive-hero { min-height: auto; max-height: none; }
+  .blog-vive-stage { padding: 0.65rem 0.5rem 0; }
+  .blog-vive-img { max-height: 290px; }
+  .blog-vive-subbar { padding: 0.85rem 1rem 1.1rem; }
+  .blog-vive-lead { font-size: 0.8rem; }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
   .project-strip-3 img { border-radius: 8px; }
