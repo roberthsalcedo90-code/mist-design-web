@@ -1208,7 +1208,9 @@ button { cursor: pointer; }
   position: relative;
   background: #F4EFE7 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/sin-tiitulo-sitio-web-14-A1ORpvZK2YiACMSD.png') center top / 100% auto repeat-y fixed;
   padding: 0 19.5% 0 11%;
-  min-height: clamp(460px, 52vw, 620px);
+  height: calc(100svh - 64px);
+  min-height: 540px;
+  max-height: 820px;
   display: flex;
   align-items: stretch;
   overflow: hidden;
@@ -1246,9 +1248,9 @@ button { cursor: pointer; }
 .manifiesto-hero-art img {
   width: 100%;
   height: 100%;
-  min-height: clamp(420px, 48vw, 580px);
-  object-fit: cover;
-  object-position: right center;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
   display: block;
 }
 .manifiesto-essence-band {
@@ -1402,37 +1404,22 @@ button { cursor: pointer; }
 .blog-vive-hero {
   position: relative;
   width: 100%;
-  min-height: calc(100svh - 64px);
+  height: calc(100svh - 64px);
+  min-height: 540px;
   max-height: 820px;
-  background: linear-gradient(180deg, #C7B9A5 0%, #DFD6C8 68%, #EFE9DF 100%);
+  background: #CEC1AF url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 38% / cover no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   overflow: hidden;
-}
-.blog-vive-stage {
-  flex: 1;
-  width: 100%;
-  max-width: 1380px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem clamp(0.75rem, 2.5vw, 2rem) 0;
-}
-.blog-vive-img {
-  width: 100%;
-  max-height: clamp(340px, 68vh, 620px);
-  object-fit: contain;
-  display: block;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
 }
 .blog-vive-subbar {
   position: relative;
   z-index: 2;
-  padding: 0.9rem 1rem 1.25rem;
+  padding: 0.9rem 1.25rem 1.05rem;
   text-align: center;
+  background: rgba(246, 243, 238, 0.84);
+  backdrop-filter: blur(8px);
   border-top: 1px solid rgba(4, 36, 31, 0.08);
   color: var(--ink);
 }
@@ -1443,13 +1430,13 @@ button { cursor: pointer; }
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--forest);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.22rem;
 }
 .blog-vive-lead {
   margin: 0 auto;
   font-size: 0.88rem;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.48;
   color: var(--ink);
   max-width: 620px;
 }
@@ -1786,7 +1773,9 @@ button { cursor: pointer; }
     background-attachment: scroll;
     background-color: #F4EFE7;
     padding: 2.6rem 1.25rem 0;
-    min-height: auto;
+    height: auto;
+    min-height: 460px;
+    max-height: none;
   }
   .manifiesto-essence-band { background-attachment: scroll; }
   .manifiesto-hero-copy { align-items: center; text-align: center; padding: 0.8rem 0 1.6rem; }
@@ -1845,10 +1834,15 @@ button { cursor: pointer; }
   .essence-arch-card { border-radius: 170px 170px 14px 14px; min-height: auto; padding: 2.1rem 1.3rem 1.6rem; }
   .pdp-shell { padding: 1.1rem; border-radius: 16px; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
-  .blog-vive-hero { min-height: auto; max-height: none; }
-  .blog-vive-stage { padding: 0.65rem 0.5rem 0; }
-  .blog-vive-img { max-height: 290px; }
-  .blog-vive-subbar { padding: 0.85rem 1rem 1.1rem; }
+  .blog-vive-hero {
+    height: auto;
+    min-height: 460px;
+    max-height: none;
+    background:
+      url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/9-hv4SE7YAdKU88avU.png') center 34% / 100% auto no-repeat,
+      linear-gradient(180deg, #C7B9A5 0%, #DFD6C8 60%, #EFE9DF 100%);
+  }
+  .blog-vive-subbar { padding: 0.85rem 1rem 1rem; }
   .blog-vive-lead { font-size: 0.8rem; }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
