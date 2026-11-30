@@ -1495,26 +1495,39 @@ button { cursor: pointer; }
 }
 .project-showcase-a {
   display: grid;
-  grid-template-columns: 0.96fr 1.04fr;
+  grid-template-columns: 0.94fr 1.06fr;
   gap: clamp(1.5rem, 3.5vw, 2.8rem);
-  align-items: start;
+  align-items: stretch;
 }
 .project-main-photo {
   width: 100%;
+  height: 100%;
+  min-height: 460px;
+  max-height: 620px;
   border-radius: 14px;
   object-fit: cover;
-  aspect-ratio: 4 / 5;
+  object-position: center 22%;
+}
+.project-col-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.4rem;
+  height: 100%;
 }
 .project-duet-imgs {
+  flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.9rem;
-  margin-top: 1.4rem;
+  margin-top: 0;
 }
 .project-duet-imgs img {
   width: 100%;
-  aspect-ratio: 4 / 4.6;
+  height: 100%;
+  min-height: 240px;
   object-fit: cover;
+  object-position: center top;
   border-radius: 12px;
 }
 .project-showcase-b {
@@ -1696,6 +1709,8 @@ button { cursor: pointer; }
   .cita-split,
   .services-bauhaus-top,
   .services-split-2 { grid-template-columns: 1fr; }
+  .project-main-photo { height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 5; }
+  .project-duet-imgs img { height: auto; min-height: 0; aspect-ratio: 4 / 4.6; }
   .product-grid-3 { grid-template-columns: repeat(2, 1fr); }
   .community-grid-12 { grid-template-columns: repeat(3, 1fr); }
   .services-bauhaus-top > div { text-align: center !important; }
