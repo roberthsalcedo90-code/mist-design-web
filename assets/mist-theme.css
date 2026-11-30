@@ -1245,7 +1245,7 @@ button { cursor: pointer; }
   font-size: clamp(2.6rem, 4.6vw, 4.2rem);
   line-height: 1.06;
   color: var(--forest);
-  margin: 0 0 1.45rem;
+  margin: 0 0 2.15rem;
 }
 .manifiesto-hero-art {
   align-self: stretch;
