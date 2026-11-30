@@ -793,6 +793,36 @@ button { cursor: pointer; }
   color: #FFFFFF;
   padding: clamp(3.2rem, 6vw, 4.8rem) 0;
 }
+/* ---------- CATÁLOGO HERO BANNER (COMO SEGUNDA IMAGEN) ---------- */
+.catalog-hero-banner {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - 66px);
+  min-height: 434px;
+  max-height: 794px;
+  background: #511713 url('img/banner-catalogo-bg.jpg?v=20261130s') center top / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.catalog-hero-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.catalog-hero-art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
 .catalog-header { text-align: center; padding: 3rem 0 2rem; }
 .search-pill {
   max-width: 380px; margin: 1.2rem auto 0; background: #FFFFFF;
@@ -1341,7 +1371,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130r') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130s') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1489,7 +1519,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (BANNER COLLAGE + ESENCIA EN ARCOS VERDES) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130r') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130s') center top / 100% auto repeat-y fixed;
   padding: 0 13.2% 0 13%;
   height: calc(100svh - 66px);
   min-height: 434px;
@@ -1503,16 +1533,17 @@ button { cursor: pointer; }
   height: 100%;
   margin: 0;
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(1rem, 2.2vw, 2.2rem);
   align-items: stretch;
 }
 .manifiesto-hero-copy {
-  padding: clamp(1.4rem, 3vw, 2.8rem) clamp(0.4rem, 1.5vw, 1.4rem) clamp(1.4rem, 3vw, 2.8rem) 0;
+  padding: clamp(1.4rem, 3vw, 2.8rem) clamp(0.4rem, 1.5vw, 1.4rem) clamp(1.4rem, 3vw, 2.8rem) clamp(2.5rem, 6.5vw, 6.5rem);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+  max-width: 520px;
 }
 .manifiesto-script-title {
   font-family: var(--font-bimbo);
@@ -1694,43 +1725,11 @@ button { cursor: pointer; }
   height: calc(100svh - 66px);
   min-height: 434px;
   max-height: 794px;
-  background: #511713 url('img/banner-blog-mist.jpg?v=20261130r') center center / cover no-repeat;
+  background: #511713 url('img/banner-blog-mist.jpg?v=20261130s') center center / cover no-repeat;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-end;
   overflow: hidden;
-  text-align: center;
-}
-.blog-hero-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem clamp(1.2rem, 5vw, 3rem);
-  max-width: 900px;
-  margin: auto;
-}
-.blog-hero-phrase {
-  font-family: 'Bimbo', cursive, sans-serif;
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
-  font-weight: 400;
-  line-height: 1.15;
-  color: #FDFBF7;
-  margin: 0 0 clamp(0.75rem, 1.8vw, 1.4rem);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
-  letter-spacing: 0.01em;
-}
-.blog-hero-mist-img {
-  width: clamp(240px, 42vw, 440px);
-  height: auto;
-  max-width: 100%;
-  display: block;
-  filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.32));
-  user-select: none;
-  pointer-events: none;
 }
 .blog-script-banner {
   text-align: center;
@@ -2884,19 +2883,19 @@ button { cursor: pointer; }
   .essence-arch-card { border-radius: 170px 170px 14px 14px; min-height: auto; padding: 2.1rem 1.3rem 1.6rem; }
   .pdp-shell { padding: 1.1rem; border-radius: 16px; }
   .pdp-thumb-col { overflow-x: auto; padding-bottom: 0.25rem; }
+  .catalog-hero-banner {
+    height: auto;
+    min-height: 240px;
+    max-height: none;
+    aspect-ratio: 1024 / 426;
+    background: #511713 url('img/banner-catalogo-bg.jpg?v=20261130s') center top / contain no-repeat;
+  }
   .blog-vive-hero {
     height: auto;
-    min-height: 380px;
+    min-height: 240px;
     max-height: none;
-    padding: clamp(3rem, 10vw, 4.5rem) 1rem;
-    background: #511713 url('img/banner-blog-mist.jpg?v=20261130r') center center / cover no-repeat;
-  }
-  .blog-hero-phrase {
-    font-size: clamp(1.75rem, 6.2vw, 2.35rem);
-    margin-bottom: 0.85rem;
-  }
-  .blog-hero-mist-img {
-    width: clamp(210px, 64vw, 320px);
+    aspect-ratio: 1024 / 419;
+    background: #511713 url('img/banner-blog-mist.jpg?v=20261130s') center center / contain no-repeat;
   }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
