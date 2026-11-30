@@ -1214,8 +1214,8 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (BANNER COLLAGE + ESENCIA EN ARCOS VERDES) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/sin-tiitulo-sitio-web-14-A1ORpvZK2YiACMSD.png') center top / 100% auto repeat-y fixed;
-  padding: 0 clamp(4.5rem, 15vw, 13.5rem) 0 clamp(3rem, 9vw, 8.5rem);
+  background: #F4EFE7 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/sin-tiitulo-sitio-web-14-A1ORpvZK2YiACMSD.png') center top / 100% auto repeat-y scroll;
+  padding: 0 19.65% 0 13.5%;
   height: calc(100svh - 66px);
   min-height: 434px;
   max-height: 794px;
@@ -1228,12 +1228,12 @@ button { cursor: pointer; }
   height: 100%;
   margin: 0;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(1rem, 2.5vw, 2.2rem);
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: clamp(1rem, 2.2vw, 2.2rem);
   align-items: stretch;
 }
 .manifiesto-hero-copy {
-  padding: clamp(3rem, 5vw, 4.5rem) clamp(1rem, 2vw, 2rem);
+  padding: clamp(1.4rem, 3vw, 2.8rem) clamp(0.4rem, 1.5vw, 1.4rem) clamp(1.4rem, 3vw, 2.8rem) 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1242,10 +1242,10 @@ button { cursor: pointer; }
 .manifiesto-script-title {
   font-family: var(--font-bimbo);
   font-weight: 400;
-  font-size: clamp(2.9rem, 5.1vw, 4.35rem);
+  font-size: clamp(2.6rem, 4.6vw, 4.2rem);
   line-height: 1.06;
   color: var(--forest);
-  margin: 0 0 2rem;
+  margin: 0 0 1.45rem;
 }
 .manifiesto-hero-art {
   align-self: stretch;
@@ -1257,8 +1257,9 @@ button { cursor: pointer; }
   overflow: hidden;
 }
 .manifiesto-hero-art img {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
   max-height: 100%;
   object-fit: contain;
   object-position: right bottom;
