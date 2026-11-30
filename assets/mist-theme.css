@@ -34,6 +34,18 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 html {
   scroll-behavior: smooth;
   background: var(--bg);
@@ -800,7 +812,7 @@ button { cursor: pointer; }
   height: calc(100svh - 66px);
   min-height: 434px;
   max-height: 794px;
-  background: #511713 url('img/banner-catalogo-bg.jpg?v=20261130t') center top / cover no-repeat;
+  background: #511713 url('img/banner-catalogo-bg.jpg?v=20261130u') center top / cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1371,7 +1383,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130t') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130u') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1519,7 +1531,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (BANNER COLLAGE + ESENCIA EN ARCOS VERDES) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130t') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130u') center top / 100% auto repeat-y fixed;
   padding: 0 13.2% 0 13%;
   height: calc(100svh - 66px);
   min-height: 434px;
@@ -1725,7 +1737,7 @@ button { cursor: pointer; }
   height: calc(100svh - 66px);
   min-height: 434px;
   max-height: 794px;
-  background: #511713 url('img/banner-blog-mist.jpg?v=20261130t') center center / cover no-repeat;
+  background: #511713 url('img/banner-blog-mist.jpg?v=20261130u') center center / cover no-repeat;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -2888,14 +2900,14 @@ button { cursor: pointer; }
     min-height: 240px;
     max-height: none;
     aspect-ratio: 1024 / 426;
-    background: #511713 url('img/banner-catalogo-bg.jpg?v=20261130t') center top / contain no-repeat;
+    background: #511713 url('img/banner-catalogo-bg.jpg?v=20261130u') center top / contain no-repeat;
   }
   .blog-vive-hero {
     height: auto;
     min-height: 240px;
     max-height: none;
     aspect-ratio: 1024 / 419;
-    background: #511713 url('img/banner-blog-mist.jpg?v=20261130t') center center / contain no-repeat;
+    background: #511713 url('img/banner-blog-mist.jpg?v=20261130u') center center / contain no-repeat;
   }
   .blog-script-banner { padding: 1.8rem 0 1.2rem; }
   .project-strip-3 { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
