@@ -295,7 +295,7 @@
               </div>
             </div>
             <div class="nav-item"><a class="nav-link ${page === 'manifiesto.html' ? 'active' : ''}" href="manifiesto.html">Manifiesto</a></div>
-            <div class="nav-item"><a class="nav-link ${page === 'diario.html' ? 'active' : ''}" href="diario.html">Blog</a></div>
+            <div class="nav-item"><a class="nav-link ${page === 'diario.html' || page === 'articulo.html' ? 'active' : ''}" href="diario.html">Blog</a></div>
             <div class="nav-item">
               <a class="nav-link ${page === 'contacto.html' || page === 'alianzas.html' ? 'active' : ''}" href="contacto.html">Contacto ▾</a>
               <div class="nav-dropdown" style="min-width:190px;">

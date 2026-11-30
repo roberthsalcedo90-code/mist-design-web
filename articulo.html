@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artículo de Inspiración | MIST DESIGN</title>
+  <meta name="description" content="Artículos de interiorismo, diseño de muebles Mid-Century, guías de color, iluminación y cuidado de materiales en Colombia.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130o">
+  <script defer src="data/mist-catalog.js?v=20261130o"></script>
+  <script defer src="data/mist-articles-content.js?v=20261130o"></script>
+  <script defer src="assets/mist-app.js?v=20261130o"></script>
+</head>
+<body style="background:#FDFBF7;">
+  <div id="mistHeader"></div>
+
+  <main class="article-page-wrap">
+    <div class="container" style="max-width:980px; padding-top:1.5rem;">
+
+      <!-- Migas de pan / Breadcrumb -->
+      <nav class="article-breadcrumb-nav" aria-label="Breadcrumb" id="articleBreadcrumbs">
+        <a href="index.html">Inicio</a>
+        <span class="sep">/</span>
+        <a href="diario.html">Blog</a>
+        <span class="sep">/</span>
+        <span id="bcCategory" style="color:var(--forest-btn); font-weight:600;">Artículo</span>
+      </nav>
+
+      <!-- Cabecera Editorial -->
+      <header class="article-header">
+        <div class="article-cat-badge" id="articleCatBadge">Tendencias</div>
+        <div class="article-meta-line" id="articleMetaLine">
+          <span id="articleDate">21 Nov 2026</span>
+          <span>·</span>
+          <span id="articleReadTime">4 min de lectura</span>
+        </div>
+        <h1 class="article-title" id="articleTitle">Cargando artículo...</h1>
+
+        <!-- Byline y botones de compartir -->
+        <div class="article-byline-bar">
+          <div class="article-author-card">
+            <div class="article-author-avatar" id="authorAvatar">MD</div>
+            <div class="article-author-info">
+              <span class="article-author-name" id="authorName">Equipo de Diseño Mist</span>
+              <span class="article-author-role" id="authorRole">Mist Design Studio · Bogotá, Colombia</span>
+            </div>
+          </div>
+
+          <div class="article-share-group">
+            <button type="button" class="article-share-btn" id="shareCopyBtn" title="Copiar enlace">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <span>Copiar enlace</span>
+            </button>
+            <a href="#" class="article-share-btn" id="shareWaBtn" target="_blank" rel="noopener" title="Compartir en WhatsApp">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- Fotografía Hero Principal -->
+      <figure class="article-hero-media" id="articleHeroBox">
+        <img class="article-hero-img" id="articleHeroImg" src="" alt="">
+      </figure>
+
+      <!-- Cuerpo del Artículo -->
+      <article class="article-body-wrapper" id="articleContent">
+        <!-- Lead -->
+        <div class="article-lead" id="articleLead"></div>
+
+        <!-- Pull Quote -->
+        <div class="article-quote-box" id="articleQuoteBox" style="display:none;">
+          <p class="article-quote-text" id="articleQuoteText"></p>
+          <span class="article-quote-author" id="articleQuoteAuthor">— MIST DESIGN</span>
+        </div>
+
+        <!-- Secciones dinámicas -->
+        <div id="articleSections"></div>
+
+        <!-- Takeaway / Idea Clave -->
+        <div class="article-takeaway-box" id="articleTakeawayBox" style="display:none;">
+          <div class="article-takeaway-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+            <span>Idea Clave para tu Espacio</span>
+          </div>
+          <p class="article-takeaway-text" id="articleTakeawayText"></p>
+        </div>
+
+        <!-- Galería complementaria -->
+        <div id="articleGallerySection" style="display:none;">
+          <h3 style="font-size:1.15rem; font-weight:700; color:var(--forest); margin:2rem 0 1rem; text-align:center;">
+            Moodboard de inspiración
+          </h3>
+          <div class="article-gallery-grid" id="articleGalleryGrid"></div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Sección de Piezas Recomendadas de la Tienda -->
+    <section class="article-shop-section" id="articleShopSection">
+      <div class="container" style="max-width:1160px;">
+        <div class="article-shop-head">
+          <span class="article-cat-badge">Colección Relacionada</span>
+          <h3>Lleva este estilo a tu hogar</h3>
+          <p>Piezas artesanales de mobiliario e iluminación protagonistas para recrear esta atmósfera en tu sala o comedor.</p>
+        </div>
+        <div class="product-grid" id="articleProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Navegación entre Artículos (Anterior / Siguiente) -->
+    <div class="container" style="max-width:980px;">
+      <div class="article-nav-strip" id="articleNavStrip">
+        <a href="#" class="article-nav-card" id="prevArticleCard">
+          <img class="article-nav-thumb" id="prevArticleImg" src="" alt="">
+          <div class="article-nav-meta">
+            <span class="article-nav-kicker">&larr; Artículo anterior</span>
+            <span class="article-nav-title" id="prevArticleTitle"></span>
+          </div>
+        </a>
+
+        <a href="#" class="article-nav-card" id="nextArticleCard" style="text-align:right; flex-direction:row-reverse;">
+          <img class="article-nav-thumb" id="nextArticleImg" src="" alt="">
+          <div class="article-nav-meta">
+            <span class="article-nav-kicker">Siguiente artículo &rarr;</span>
+            <span class="article-nav-title" id="nextArticleTitle"></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Botón de retorno al Blog -->
+      <div style="text-align:center; margin:2.5rem 0 3.5rem;">
+        <a href="diario.html#articulos" class="btn-mist-outline" style="padding:0.75rem 1.6rem; font-size:0.82rem; font-weight:700;">
+          &larr; Ver todos los artículos en el Blog
+        </a>
+      </div>
+
+      <!-- Banner de Asesoría de Diseño -->
+      <div class="cita-split" style="background:#FFFFFF; border:1px solid var(--hairline); border-radius:18px; padding:2rem; box-shadow:0 6px 20px rgba(0,0,0,0.03);">
+        <div>
+          <h3 style="font-size:clamp(1.25rem, 2.2vw, 1.65rem); font-weight:700; color:var(--forest); margin:0 0 0.4rem; line-height:1.2;">
+            ¿Te inspiró este artículo para transformar tu casa?
+          </h3>
+          <p class="justify-copy" style="font-size:0.88rem; color:var(--body); margin:0 0 1.2rem; line-height:1.65;">
+            Nuestro equipo de interioristas en Bogotá te asesora sin costo para elegir las dimensiones, maderas nobles y textiles inteligentes ideales para tus espacios.
+          </p>
+          <a href="https://wa.me/573114445233?text=Hola%20Mist%20Design!%20Le%C3%AD%20el%20blog%20y%20quiero%20asesor%C3%ADa%20personalizada" target="_blank" rel="noopener" class="btn-mist" style="display:inline-flex; align-items:center; gap:0.5rem; text-decoration:none;">
+            <span>Agendar asesoría por WhatsApp</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <div style="text-align:center;">
+          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/6-SXt8tt9GSr52dctf.png" alt="Asesoría de diseño MIST" style="width:100%; max-height:240px; object-fit:cover; border-radius:14px;">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const D = window.MIST_DATA;
+      const E = window.MIST_ARTICLES || {};
+
+      if (!D || !D.blogs || !D.blogs.length) return;
+
+      // Obtener slug de la URL o usar el primero por defecto
+      const params = new URLSearchParams(window.location.search);
+      let slug = params.get('slug');
+
+      let currentIdx = D.blogs.findIndex(b => b.slug === slug);
+      if (currentIdx === -1) {
+        currentIdx = 0;
+        slug = D.blogs[0].slug;
+      }
+
+      const blog = D.blogs[currentIdx];
+      const editorial = E[slug] || {};
+
+      // 1. Título y Metadatos
+      document.title = `${blog.title} | Blog MIST DESIGN`;
+      document.getElementById('articleTitle').textContent = blog.title;
+      document.getElementById('bcCategory').textContent = editorial.category || 'Inspiración';
+      document.getElementById('articleCatBadge').textContent = editorial.category || 'Diseño de Interiores';
+      document.getElementById('articleDate').textContent = editorial.date || '2026';
+      document.getElementById('articleReadTime').textContent = editorial.readTime || '4 min de lectura';
+
+      // 2. Autor y avatar
+      const author = editorial.author || 'Equipo de Diseño Mist';
+      document.getElementById('authorName').textContent = author;
+      const initials = author.split(' ').map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase();
+      document.getElementById('authorAvatar').textContent = initials || 'MD';
+
+      // 3. Imagen principal Hero
+      const heroImg = document.getElementById('articleHeroImg');
+      const imgSrc = blog.image || (D.brand && D.brand.ambient_img) || '';
+      heroImg.src = imgSrc;
+      heroImg.alt = blog.title;
+
+      // 4. Lead / Párrafo inicial
+      const leadText = editorial.lead || blog.excerpt || '';
+      document.getElementById('articleLead').textContent = leadText;
+
+      // 5. Cita destacada (Pull Quote)
+      if (editorial.quote) {
+        document.getElementById('articleQuoteBox').style.display = 'block';
+        document.getElementById('articleQuoteText').textContent = `“${editorial.quote}”`;
+        document.getElementById('articleQuoteAuthor').textContent = `— ${author}`;
+      }
+
+      // 6. Secciones del artículo
+      const sectionsBox = document.getElementById('articleSections');
+      if (editorial.sections && editorial.sections.length > 0) {
+        sectionsBox.innerHTML = editorial.sections.map(s => `
+          <section class="article-section">
+            <h2>${s.title}</h2>
+            <p>${s.text}</p>
+          </section>
+        `).join('');
+      } else if (blog.body_preview && blog.body_preview.length) {
+        sectionsBox.innerHTML = `
+          <section class="article-section">
+            ${blog.body_preview.filter(p => p.length > 20).map(p => `<p>${p}</p>`).join('')}
+          </section>
+        `;
+      }
+
+      // 7. Takeaway / Idea Clave
+      if (editorial.takeaway) {
+        document.getElementById('articleTakeawayBox').style.display = 'block';
+        document.getElementById('articleTakeawayText').textContent = editorial.takeaway;
+      }
+
+      // 8. Galería fotográfica (filtrando métodos de pago y logos pequeños)
+      if (blog.gallery && blog.gallery.length > 1) {
+        const photos = blog.gallery.filter(url => {
+          return !url.includes('metodos-de-pago') && !url.includes('f=png') && url !== blog.image;
+        });
+        if (photos.length > 0) {
+          const galSec = document.getElementById('articleGallerySection');
+          galSec.style.display = 'block';
+          document.getElementById('articleGalleryGrid').innerHTML = photos.slice(0, 4).map(u => `
+            <img class="article-gallery-img" src="${u}" alt="${blog.title}" loading="lazy">
+          `).join('');
+        }
+      }
+
+      // 9. Productos recomendados en el artículo
+      const recSlugs = editorial.recommendedProducts || [
+        'bellini-sofa-2-modulos-',
+        'totem-table-',
+        'tienda-sala-ochre-table',
+        'lindby-lamp'
+      ];
+      let recProducts = recSlugs.map(s => D.products.find(p => p.slug === s)).filter(Boolean);
+      if (recProducts.length < 4) {
+        const fallbacks = D.products.filter(p => !recProducts.includes(p)).slice(0, 4 - recProducts.length);
+        recProducts = recProducts.concat(fallbacks);
+      }
+      document.getElementById('articleProductsGrid').innerHTML = recProducts.map(MistApp.renderProductCard).join('');
+
+      // 10. Botones de compartir
+      const shareUrl = window.location.href;
+      document.getElementById('shareWaBtn').href = `https://wa.me/?text=${encodeURIComponent(`Te comparto este artículo de Mist Design: "${blog.title}" ${shareUrl}`)}`;
+      document.getElementById('shareCopyBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          if (window.MistApp && MistApp.toast) {
+            MistApp.toast('Enlace copiado al portapapeles');
+          } else {
+            alert('Enlace copiado al portapapeles');
+          }
+        });
+      });
+
+      // 11. Navegación Anterior / Siguiente artículo
+      const totalBlogs = D.blogs.length;
+      const prevIdx = (currentIdx - 1 + totalBlogs) % totalBlogs;
+      const nextIdx = (currentIdx + 1) % totalBlogs;
+
+      const prevBlog = D.blogs[prevIdx];
+      const nextBlog = D.blogs[nextIdx];
+
+      document.getElementById('prevArticleCard').href = `articulo.html?slug=${encodeURIComponent(prevBlog.slug)}`;
+      document.getElementById('prevArticleImg').src = prevBlog.image || D.brand.ambient_img;
+      document.getElementById('prevArticleTitle').textContent = prevBlog.title;
+
+      document.getElementById('nextArticleCard').href = `articulo.html?slug=${encodeURIComponent(nextBlog.slug)}`;
+      document.getElementById('nextArticleImg').src = nextBlog.image || D.brand.ambient_img;
+      document.getElementById('nextArticleTitle').textContent = nextBlog.title;
+    });
+  </script>
+</body>
+</html>

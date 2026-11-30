@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog e Inspiración para transformar tus espacios | MIST DESIGN</title>
   <meta name="description" content="Vive Mist: guías de diseño mid-century, tendencia cromo, iluminación cálida, proyectos Wild Chair y Walnut Table en Colombia." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130n" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130o" />
 </head>
 <body>
 
@@ -153,7 +153,7 @@
   </section>
 
   <script src="data/mist-catalog.js"></script>
-  <script src="assets/mist-app.js?v=20261130n"></script>
+  <script src="assets/mist-app.js?v=20261130o"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -166,30 +166,11 @@
       }
       document.getElementById('blogLampGrid').innerHTML = lamps.map(MistApp.renderProductCard).join('');
 
-      // 2. Lector de artículo completo (?slug=...)
+      // 2. Redirección si se abre diario.html con ?slug=... hacia articulo.html
       const slug = new URLSearchParams(location.search).get('slug');
       if (slug) {
-        const post = D.blogs.find(b => b.slug === slug);
-        if (post) {
-          document.title = `${post.title} | MIST DESIGN`;
-          const sec = document.getElementById('articleReaderSection');
-          sec.style.display = 'block';
-          const paras = (post.body_preview || []).filter(line => line.length > 20);
-          document.getElementById('articleReader').innerHTML = `
-            <a href="diario.html#articulos" class="btn-mist-outline" style="margin-bottom:1.4rem;">&larr; Volver al Blog</a>
-            <h2 class="mist-h1" style="font-size:clamp(1.7rem, 3.3vw, 2.55rem); margin:0 0 1rem;">${post.title}</h2>
-            <p style="font-size:0.98rem; color:var(--muted); margin-bottom:1.5rem;">${post.excerpt}</p>
-            ${post.image ? `<img src="${post.image}" alt="${post.title}" style="width:100%; max-height:460px; object-fit:cover; border-radius:16px; border:1px solid var(--hairline); margin-bottom:1.8rem;">` : ''}
-            <div style="display:grid; gap:1rem; font-size:0.95rem; line-height:1.78; color:var(--body);">
-              ${paras.map(p => `<p style="margin:0;">${p}</p>`).join('')}
-            </div>
-            ${post.gallery && post.gallery.length > 1 ? `
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; margin-top:1.8rem;">
-                ${post.gallery.slice(1).map(im => `<img src="${im}" alt="${post.title}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; border:1px solid var(--hairline);">`).join('')}
-              </div>` : ''}
-          `;
-          setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-        }
+        window.location.replace(`articulo.html?slug=${encodeURIComponent(slug)}`);
+        return;
       }
 
       // 3. Grilla de 2 columnas con paginación real (6 artículos por página)
@@ -202,14 +183,14 @@
         const slice = D.blogs.slice(start, start + perPage);
         document.getElementById('journalGrid').innerHTML = slice.map(b => `
           <article class="blog-card-clean">
-            <a href="diario.html?slug=${encodeURIComponent(b.slug)}" class="blog-card-clean-img">
+            <a href="articulo.html?slug=${encodeURIComponent(b.slug)}" class="blog-card-clean-img">
               <img src="${b.image || D.brand.ambient_img}" alt="${b.title}" loading="lazy">
             </a>
-            <a href="diario.html?slug=${encodeURIComponent(b.slug)}">
+            <a href="articulo.html?slug=${encodeURIComponent(b.slug)}">
               <h3 style="font-size:1.05rem; font-weight:700; color:var(--ink); margin:0.35rem 0 0; line-height:1.3;">${b.title}</h3>
             </a>
             <p class="justify-copy" style="font-size:0.83rem; color:var(--muted); margin:0; line-height:1.55;">${b.excerpt}</p>
-            <a href="diario.html?slug=${encodeURIComponent(b.slug)}" style="font-size:0.78rem; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; align-self:flex-start;">Leer más</a>
+            <a href="articulo.html?slug=${encodeURIComponent(b.slug)}" style="font-size:0.78rem; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; align-self:flex-start;">Leer más</a>
           </article>
         `).join('');
 
