@@ -1493,6 +1493,17 @@ button { cursor: pointer; }
   border-color: var(--forest);
   color: #FFFFFF;
 }
+.projects-head-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: clamp(1.5rem, 3.5vw, 2.8rem);
+  align-items: center;
+  margin-bottom: clamp(2.8rem, 4.5vw, 3.8rem);
+}
+.justify-copy {
+  text-align: justify;
+  text-justify: inter-word;
+}
 .project-showcase-a {
   display: grid;
   grid-template-columns: 0.94fr 1.06fr;
@@ -1704,6 +1715,7 @@ button { cursor: pointer; }
   .essence-top-grid,
   .reviews-blobs-2,
   .blog-grid-2,
+  .projects-head-grid,
   .project-showcase-a,
   .project-showcase-b,
   .cita-split,
