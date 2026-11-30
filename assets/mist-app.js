@@ -262,6 +262,7 @@
   const mountChrome = () => {
     const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const isHome = (page === 'index.html' || page === '');
+    const hasHeroBanner = isHome || page === 'catalogo.html' || page === 'manifiesto.html' || page === 'diario.html';
     const furnitureSubs = [
       { label: 'Todo el catálogo', col: '' },
       { label: 'Sala', col: 'Sala' },
@@ -280,7 +281,7 @@
 
     const headerWrap = document.createElement('div');
     headerWrap.innerHTML = `
-      <header class="site-header ${isHome ? 'is-fixed-home is-hero-top' : ''}" id="siteHeader">
+      <header class="site-header ${hasHeroBanner ? 'is-fixed-home is-hero-top' : ''}" id="siteHeader">
         <div class="header-inner">
           <a href="index.html" aria-label="MIST DESIGN" style="display:inline-flex; align-items:center;">
             <img src="${DATA.brand.logo || ''}" alt="MIST DESIGN" style="height:36px; width:auto; object-fit:contain;">
@@ -405,7 +406,7 @@
     `;
     document.body.appendChild(footer);
 
-    if (isHome) {
+    if (hasHeroBanner) {
       const syncHeader = () => {
         const hdr = document.getElementById('siteHeader');
         if (!hdr) return;
