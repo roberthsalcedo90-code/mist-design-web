@@ -401,17 +401,16 @@
               <a href="mailto:${DATA.brand.email}" aria-label="Correo electrónico" class="footer-social-icon-btn" title="Correo">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </a>
-              <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social-icon-btn" title="Facebook">
+              <a href="https://www.facebook.com/profile.php?id=61550787479912" target="_blank" rel="noopener" aria-label="Facebook MIST DESIGN" class="footer-social-icon-btn" title="Facebook">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z"/></svg>
               </a>
-              <a href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest" class="footer-social-icon-btn" title="Pinterest">
+              <a href="https://co.pinterest.com/mistdesigncoco/" target="_blank" rel="noopener" aria-label="Pinterest MIST DESIGN" class="footer-social-icon-btn" title="Pinterest">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-4.37 23.18c-.05-.98-.1-2.49.02-3.56.12-.97.77-5.32.77-5.32s-.2-.4-.2-.98c0-.92.53-1.6 1.2-1.6.57 0 .84.43.84.94 0 .57-.36 1.43-.55 2.22-.16.66.33 1.2.98 1.2 1.18 0 2.08-1.24 2.08-3.04 0-1.59-1.14-2.7-2.77-2.7-1.89 0-3 1.42-3 2.88 0 .57.22 1.18.5 1.51.05.07.06.13.04.2-.06.26-.2.82-.23.94-.04.15-.13.18-.3.11-1.12-.52-1.82-2.15-1.82-3.46 0-2.82 2.05-5.4 5.9-5.4 3.1 0 5.5 2.21 5.5 5.16 0 3.08-1.94 5.56-4.64 5.56-.91 0-1.76-.47-2.05-1.03l-.56 2.13c-.2.78-.75 1.76-1.12 2.36A12 12 0 1 0 12 0z"/></svg>
               </a>
             </div>
             <ul class="footer-links">
               <li><a href="mailto:${DATA.brand.email}">${DATA.brand.email}</a></li>
               <li><a href="https://wa.me/${DATA.brand.whatsapp}" target="_blank">WhatsApp ${DATA.brand.whatsapp_display}</a></li>
-              <li><a href="${DATA.brand.instagram}" target="_blank">Instagram @mist.design.co</a></li>
             </ul>
           </div>
         </div>
