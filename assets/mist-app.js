@@ -436,7 +436,90 @@
     updateCartUI();
   };
 
-  document.addEventListener('DOMContentLoaded', mountChrome);
+  // Animación de entrada suave para imágenes (Reveal on scroll / load estilo mistdesignco.com)
+  function initImageReveal() {
+    const selector = `
+      .mist-prod-card,
+      .chrome-duet-photos img,
+      .project-main-photo,
+      .project-duet-imgs img,
+      .project-strip-3 img,
+      .journal-img img,
+      .room-slice,
+      .service-item img,
+      .service-big-card img,
+      .contacto-art-wrap img,
+      .conoce-mist-grid img,
+      .alianzas-hero-art img,
+      .alianzas-form-photo img,
+      .descubre-mist-band img,
+      .ext-banner-panel img,
+      .collection-mosaic-card,
+      .article-hero-img,
+      .article-gallery-img,
+      .mist-reveal-img
+    `;
+
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll(selector).forEach(el => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -30px 0px',
+      threshold: 0.05
+    });
+
+    function observeElements(root = document) {
+      const els = root.querySelectorAll(selector);
+      const vh = window.innerHeight || 800;
+      els.forEach((el, index) => {
+        if (!el.classList.contains('is-revealed')) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh && rect.bottom > 0) {
+            const delay = Math.min((index % 8) * 50, 320);
+            setTimeout(() => el.classList.add('is-revealed'), delay);
+          } else {
+            observer.observe(el);
+          }
+        }
+      });
+    }
+
+    observeElements();
+
+    const mo = new MutationObserver(() => {
+      observeElements();
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    setTimeout(() => {
+      document.querySelectorAll(selector).forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < (window.innerHeight || 800)) {
+          el.classList.add('is-revealed');
+        }
+      });
+    }, 1200);
+  }
+
+  const startApp = () => {
+    mountChrome();
+    initImageReveal();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startApp);
+  } else {
+    startApp();
+  }
 
   window.MistApp = {
     DATA,
