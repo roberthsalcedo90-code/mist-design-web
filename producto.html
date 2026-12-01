@@ -6,9 +6,9 @@
   <title>Pieza — MIST DESIGN</title>
   <meta name="description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130af">
-  <script defer src="data/mist-catalog.js?v=20261130af"></script>
-  <script defer src="assets/mist-app.js?v=20261130af"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130ag">
+  <script defer src="data/mist-catalog.js?v=20261130ag"></script>
+  <script defer src="assets/mist-app.js?v=20261130ag"></script>
 </head>
 <body style="background:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -94,30 +94,44 @@
       document.title = `${product.title} | MIST DESIGN`;
 
       const primaryCol = (product.collections && product.collections[0]) || 'Mesas';
-      const gallery = (product.images && product.images.length) ? product.images : [D.brand.ambient_img];
+      const rawGallery = [
+        ...(product.images && product.images.length ? product.images : []),
+        ...(product.variants || []).map(vr => vr.image).filter(Boolean)
+      ];
+      const gallery = rawGallery.length ? [...new Set(rawGallery)] : [D.brand.ambient_img];
 
       let activeVariantIdx = 0;
       let activeImgIdx = 0;
       let qty = 1;
 
-      const renderGallery = () => {
+      const renderGallery = (animateSwap = false) => {
         const thumbCol = document.getElementById('pdpThumbCol');
         const mainImgBox = document.getElementById('pdpMainImgBox');
         if (!thumbCol || !mainImgBox) return;
 
-        thumbCol.innerHTML = gallery.slice(0, 6).map((img, i) => `
+        thumbCol.innerHTML = gallery.map((img, i) => `
           <button type="button" class="pdp-thumb ${i === activeImgIdx ? 'active' : ''}" data-idx="${i}" aria-label="Ver imagen ${i + 1}">
-            <img src="${img}" alt="${product.title}">
+            <img src="${img}" alt="${product.title}" loading="lazy">
           </button>
         `).join('');
 
         const currentImg = gallery[activeImgIdx] || gallery[0];
-        mainImgBox.innerHTML = `<img src="${currentImg}" alt="${product.title}">`;
+        mainImgBox.innerHTML = `<img src="${currentImg}" alt="${product.title}" class="${animateSwap ? 'pdp-img-swap' : ''}">`;
+
+        // Mantener la miniatura activa visible dentro de la columna de miniaturas
+        const activeThumb = thumbCol.querySelector('.pdp-thumb.active');
+        if (activeThumb && thumbCol.scrollHeight > thumbCol.clientHeight) {
+          const top = activeThumb.offsetTop - (thumbCol.clientHeight / 2) + (activeThumb.clientHeight / 2);
+          thumbCol.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        } else if (activeThumb && thumbCol.scrollWidth > thumbCol.clientWidth) {
+          const left = activeThumb.offsetLeft - (thumbCol.clientWidth / 2) + (activeThumb.clientWidth / 2);
+          thumbCol.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        }
 
         thumbCol.querySelectorAll('[data-idx]').forEach(btn => {
           btn.addEventListener('click', () => {
             activeImgIdx = Number(btn.dataset.idx);
-            renderGallery();
+            renderGallery(true);
           });
         });
       };
@@ -127,14 +141,15 @@
         if (!rightCol) return;
 
         const v = (product.variants && product.variants[activeVariantIdx]) || { price: product.price, sku: 'CLC-01', options: [], image: '' };
+        const variantLabel = (v.options && v.options.length) ? v.options.join(' / ') : (v.title || '');
         const priceTxt = (window.MistApp && MistApp.formatCOP) ? MistApp.formatCOP(v.price || product.price) : ('$' + Number(v.price || product.price).toLocaleString('es-CO') + ' COP');
         const liked = (window.MistApp && MistApp.getWish) ? MistApp.getWish().includes(product.id) : false;
-        const waUrl = `https://wa.me/573114445233?text=${encodeURIComponent(`Hola Mist Design! Quiero consultar o comprar: ${product.title} (${v.sku || product.slug}).`)}`;
+        const waUrl = `https://wa.me/573114445233?text=${encodeURIComponent(`Hola Mist Design! Quiero consultar o comprar: ${product.title}${variantLabel ? ` — ${variantLabel}` : ''} (${v.sku || product.slug}).`)}`;
 
         const variantsHtml = (product.variants && product.variants.length > 1) ? `
           <div style="margin: 0.6rem 0 0.9rem;">
             <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:0.35rem;">
-              Acabado / Variante
+              Acabado / Variante: <strong style="color:var(--forest);">${variantLabel}</strong>
             </div>
             <div class="variant-grid">
               ${product.variants.map((vr, i) => `
@@ -191,6 +206,16 @@
         rightCol.querySelectorAll('[data-v]').forEach(btn => {
           btn.addEventListener('click', () => {
             activeVariantIdx = Number(btn.dataset.v);
+            const selectedVar = product.variants && product.variants[activeVariantIdx];
+            if (selectedVar && selectedVar.image) {
+              let idx = gallery.indexOf(selectedVar.image);
+              if (idx === -1) {
+                gallery.push(selectedVar.image);
+                idx = gallery.length - 1;
+              }
+              activeImgIdx = idx;
+              renderGallery(true);
+            }
             renderRightCol();
           });
         });

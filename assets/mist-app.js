@@ -218,7 +218,7 @@
         <div style="margin-top:0.75rem;">
           <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Acabado / Opción</div>
           <div class="variant-grid">
-            ${p.variants.slice(0, 12).map((vr, i) => `
+            ${p.variants.map((vr, i) => `
               <button type="button" class="variant-btn ${i === selectedIdx ? 'active' : ''}" data-vidx="${i}">
                 ${(vr.options && vr.options.length) ? vr.options.join(' / ') : vr.title}
               </button>
