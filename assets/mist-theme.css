@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130ae') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130af') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1417,7 +1417,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ae') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130af') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1516,7 +1516,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261130ae') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261130af') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1726,7 +1726,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ae') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130af') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3716,5 +3716,59 @@ html.mist-anim-ready :where(
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* ========================================================
+   DOCUMENTOS LEGALES (politicas.html)
+   ======================================================== */
+.legal-doc {
+  padding: clamp(1.8rem, 3.8vw, 2.8rem);
+  scroll-margin-top: 96px;
+}
+.legal-doc .legal-subtitle {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0 0 1.4rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--hairline);
+}
+.legal-doc h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--forest);
+  margin: 1.45rem 0 0.55rem;
+  line-height: 1.35;
+}
+.legal-doc p {
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--body);
+  margin: 0 0 0.78rem;
+  text-align: justify;
+}
+.legal-doc ul {
+  margin: 0.4rem 0 1rem;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 0.38rem;
+}
+.legal-doc li {
+  font-size: 0.89rem;
+  line-height: 1.65;
+  color: var(--body);
+}
+.legal-doc li::marker {
+  color: var(--terra);
+}
+.legal-doc a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-doc a:hover {
+  color: var(--terra);
 }
 
