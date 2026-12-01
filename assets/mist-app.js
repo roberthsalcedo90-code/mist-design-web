@@ -465,6 +465,8 @@
       return;
     }
 
+    document.documentElement.classList.add('mist-anim-ready');
+
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -473,8 +475,8 @@
         }
       });
     }, {
-      rootMargin: '0px 0px -30px 0px',
-      threshold: 0.05
+      rootMargin: '80px 0px 80px 0px',
+      threshold: 0.01
     });
 
     function observeElements(root = document) {
@@ -483,9 +485,11 @@
       els.forEach((el, index) => {
         if (!el.classList.contains('is-revealed')) {
           const rect = el.getBoundingClientRect();
-          if (rect.top < vh && rect.bottom > 0) {
-            const delay = Math.min((index % 8) * 50, 320);
-            setTimeout(() => el.classList.add('is-revealed'), delay);
+          if (rect.top < vh + 60 && rect.bottom > -60) {
+            const delay = Math.min((index % 8) * 55, 320);
+            requestAnimationFrame(() => {
+              setTimeout(() => el.classList.add('is-revealed'), delay);
+            });
           } else {
             observer.observe(el);
           }
@@ -500,14 +504,24 @@
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
+    window.addEventListener('scroll', () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll(selector).forEach(el => {
+        if (!el.classList.contains('is-revealed')) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh + 80) el.classList.add('is-revealed');
+        }
+      });
+    }, { passive: true });
+
     setTimeout(() => {
       document.querySelectorAll(selector).forEach(el => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < (window.innerHeight || 800)) {
+        if (rect.top < (window.innerHeight || 800) + 120) {
           el.classList.add('is-revealed');
         }
       });
-    }, 1200);
+    }, 900);
   }
 
   const startApp = () => {
