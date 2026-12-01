@@ -233,6 +233,7 @@
     const liked = getWish().includes(p.id);
     const hasVariants = p.variants && p.variants.length > 1;
     const buyAction = hasVariants ? `MistApp.openQuickView('${p.id}')` : `MistApp.addToCart('${p.id}', 0)`;
+    const bagPlusSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1"/><path d="M12.5 20H7a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><line x1="17.5" y1="14.5" x2="17.5" y2="20.5"/><line x1="14.5" y1="17.5" x2="20.5" y2="17.5"/></svg>`;
 
     return `
       <article class="mist-prod-card">
@@ -243,6 +244,7 @@
             <img class="img-main" src="${img1}" alt="${p.title}" loading="lazy">
             ${img2 !== img1 ? `<img class="img-hover" src="${img2}" alt="${p.title}" loading="lazy">` : ''}
           </a>
+          <button type="button" class="prod-quick-bag-btn" onclick="event.preventDefault(); event.stopPropagation(); ${buyAction}" title="${hasVariants ? 'Elegir color y agregar al carrito' : 'Agregar al carrito'}" aria-label="Agregar ${p.title} al carrito">${bagPlusSvg}</button>
         </div>
         <div style="padding:0.85rem 0.35rem 0; display:flex; flex-direction:column; gap:0.25rem; flex:1;">
           <div style="font-size:0.66rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted);">${getMainSpaceLabel(p)}</div>

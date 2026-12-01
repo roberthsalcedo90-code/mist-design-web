@@ -6,9 +6,9 @@
   <title>Contacto &amp; Showrooms | MIST DESIGN</title>
   <meta name="description" content="Contáctanos hoy mismo en MIST DESIGN. Agenda tu cita previa en Bogotá, explora piezas disponibles, reseñas y preguntas frecuentes.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261201b">
-  <script defer src="data/mist-catalog.js?v=20261201b"></script>
-  <script defer src="assets/mist-app.js?v=20261201b"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261201c">
+  <script defer src="data/mist-catalog.js?v=20261201c"></script>
+  <script defer src="assets/mist-app.js?v=20261201c"></script>
 </head>
 <body data-page="contacto">
   <div id="mistHeader"></div>
@@ -310,10 +310,15 @@
             const priceTxt = (window.MistApp && MistApp.formatCOP) ? MistApp.formatCOP(p.price) : ('$' + Number(p.price).toLocaleString('es-CO') + ' COP');
             return `
               <article class="contacto-prod-card">
-                <a class="contacto-prod-imgbox" href="producto.html?slug=${encodeURIComponent(p.slug)}">
-                  <span class="contacto-prod-badge">${badgeText}</span>
-                  <img src="${img}" alt="${p.title}" loading="lazy">
-                </a>
+                <div class="contacto-prod-imgbox" style="position:relative;">
+                  <a href="producto.html?slug=${encodeURIComponent(p.slug)}" style="display:block; width:100%; height:100%;">
+                    <span class="contacto-prod-badge">${badgeText}</span>
+                    <img src="${img}" alt="${p.title}" loading="lazy">
+                  </a>
+                  <button type="button" class="prod-quick-bag-btn" onclick="event.preventDefault(); event.stopPropagation(); ${act}" title="${hasVars ? 'Elegir color y agregar al carrito' : 'Agregar al carrito'}" aria-label="Agregar ${p.title} al carrito">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1"/><path d="M12.5 20H7a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><line x1="17.5" y1="14.5" x2="17.5" y2="20.5"/><line x1="14.5" y1="17.5" x2="20.5" y2="17.5"/></svg>
+                  </button>
+                </div>
                 <a class="contacto-prod-title" href="producto.html?slug=${encodeURIComponent(p.slug)}">${p.title}</a>
                 <div class="contacto-prod-price">${priceTxt}</div>
                 <button type="button" class="contacto-buy-btn" onclick="${act}">Comprar</button>
