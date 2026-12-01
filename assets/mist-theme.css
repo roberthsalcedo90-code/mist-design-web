@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130z') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130aa') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1417,7 +1417,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130z') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130aa') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1498,60 +1498,71 @@ button { cursor: pointer; }
   .services-lead { text-align: center; }
 }
 
+/* Cabecera simétrica y encuadrada para Colecciones por Ambiente */
+.spaces-head-split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2.5rem;
+  margin-bottom: 2.6rem;
+}
+.spaces-head-desc {
+  font-size: 0.92rem;
+  color: var(--body);
+  margin: 0;
+  max-width: 480px;
+  text-align: justify;
+  line-height: 1.68;
+}
+
 .collection-mosaic-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 .collection-mosaic-card {
   position: relative;
-  border-radius: 20px;
-  background: #FFFFFF;
-  border: 1px solid var(--hairline);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2.2rem 1.4rem;
+  padding: 1.6rem 1.2rem;
   color: var(--forest);
   transition: all 0.28s var(--ease);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
   cursor: pointer;
   width: 100%;
 }
 .collection-mosaic-card:hover {
+  background: rgba(28, 66, 45, 0.05);
   transform: translateY(-4px);
-  border-color: var(--forest);
-  box-shadow: 0 10px 28px rgba(28, 66, 45, 0.1);
 }
-.collection-mosaic-card .mosaic-icon-circle {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: rgba(28, 66, 45, 0.07);
+.collection-mosaic-card .mosaic-icon-clean {
   color: var(--forest);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.95rem;
   transition: all 0.28s var(--ease);
 }
-.collection-mosaic-card:hover .mosaic-icon-circle {
-  background: var(--forest);
-  color: #FFFFFF;
-  transform: scale(1.06);
+.collection-mosaic-card:hover .mosaic-icon-clean {
+  color: var(--terra);
+  transform: scale(1.12);
 }
 .collection-mosaic-card strong {
   display: block;
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--forest);
   margin-bottom: 0.35rem;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .collection-mosaic-card small {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--terra);
   transition: color 0.2s ease;
@@ -1590,7 +1601,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130z') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130aa') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3005,28 +3016,33 @@ button { cursor: pointer; }
     margin-bottom: 1.5rem;
   }
 
+  .spaces-head-split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .spaces-head-desc {
+    max-width: 100%;
+    text-align: justify;
+  }
+
   .collection-mosaic-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.85rem;
   }
   .collection-mosaic-card {
-    padding: 1.5rem 1rem;
-    border-radius: 16px;
+    padding: 1.1rem 0.6rem;
   }
-  .collection-mosaic-card .mosaic-icon-circle {
-    width: 52px;
-    height: 52px;
-    margin-bottom: 0.65rem;
-  }
-  .collection-mosaic-card .mosaic-icon-circle svg {
-    width: 28px;
-    height: 28px;
+  .collection-mosaic-card .mosaic-icon-clean svg {
+    width: 36px;
+    height: 36px;
   }
   .collection-mosaic-card strong {
     font-size: 0.98rem;
   }
   .collection-mosaic-card small {
-    font-size: 0.72rem;
+    font-size: 0.74rem;
   }
 
   .essence-top-grid > div { text-align: center !important; }
