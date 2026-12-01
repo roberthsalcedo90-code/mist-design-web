@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130ab') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130ac') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1417,7 +1417,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ab') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ac') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1498,77 +1498,166 @@ button { cursor: pointer; }
   .services-lead { text-align: center; }
 }
 
-/* Cabecera simétrica y encuadrada para Colecciones por Ambiente */
-.spaces-head-split {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2.5rem;
-  margin-bottom: 2.6rem;
+/* ========================================================
+   CATÁLOGO — AMBIENTES + PERSONALIZACIÓN CON CENEFAS VERTICALES
+   ======================================================== */
+.catalog-spaces-checkered-band {
+  position: relative;
+  background: #ECE4DB url('img/cenefa-cuadros-verticales.png?v=20261130ac') center top / 100% auto repeat-y fixed;
+  color: var(--ink);
+  padding: clamp(3.6rem, 6.2vw, 5.4rem) clamp(1.5rem, 10.5vw, 10.5rem);
+  overflow: hidden;
 }
-.spaces-head-desc {
-  font-size: 0.92rem;
-  color: var(--body);
+.catalog-spaces-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.catalog-spaces-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4.2rem);
+  align-items: center;
+  margin-bottom: clamp(2.4rem, 4.5vw, 3.6rem);
+}
+.catalog-spaces-intro {
+  text-align: left;
+}
+.catalog-spaces-intro .mist-kicker {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: #54534E;
+  margin-bottom: 0.65rem;
+}
+.catalog-spaces-heading {
+  font-size: clamp(2rem, 3.3vw, 2.95rem);
+  font-weight: 800;
+  color: #1A1A18;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.45rem;
+}
+.catalog-spaces-heading .font-bimbo {
+  color: #9E3C23;
+  font-size: 1.38em;
+  font-weight: 400;
+  display: inline-block;
+  line-height: 0.85;
+  margin-left: 0.08em;
+  vertical-align: baseline;
+}
+.catalog-spaces-copy {
+  font-size: clamp(0.98rem, 1.32vw, 1.18rem);
+  line-height: 1.74;
+  color: #4D4C48;
   margin: 0;
-  max-width: 480px;
   text-align: justify;
-  line-height: 1.68;
+  max-width: 570px;
 }
 
+/* Grilla 2x3 de íconos limpios sin recuadro a la derecha */
 .collection-mosaic-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.55rem 1.85rem;
+  align-items: start;
 }
 .collection-mosaic-card {
   position: relative;
   background: transparent;
   border: none;
   box-shadow: none;
-  border-radius: 18px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 1.6rem 1.2rem;
+  padding: 0.75rem 0.5rem;
   color: var(--forest);
-  transition: all 0.28s var(--ease);
+  transition: transform 0.25s var(--ease), background 0.25s ease;
   cursor: pointer;
   width: 100%;
 }
 .collection-mosaic-card:hover {
   background: rgba(28, 66, 45, 0.05);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 .collection-mosaic-card .mosaic-icon-clean {
-  color: var(--forest);
+  color: #1A2F26;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.95rem;
-  transition: all 0.28s var(--ease);
+  margin-bottom: 0.48rem;
+  transition: transform 0.25s var(--ease), color 0.25s ease;
 }
 .collection-mosaic-card:hover .mosaic-icon-clean {
-  color: var(--terra);
-  transform: scale(1.12);
+  color: #9E3C23;
+  transform: scale(1.1);
 }
 .collection-mosaic-card strong {
   display: block;
-  font-size: 1.15rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  color: var(--forest);
-  margin-bottom: 0.35rem;
+  color: #1A1A18;
+  margin-bottom: 0.18rem;
   line-height: 1.25;
 }
 .collection-mosaic-card small {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  color: var(--terra);
+  color: #9E3C23;
   transition: color 0.2s ease;
 }
 .collection-mosaic-card:hover small {
   color: var(--forest);
+}
+
+/* Bloque inferior: Sofá verde recortado superpuesto sobre tarjeta blanca */
+.catalog-custom-overlap {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  position: relative;
+}
+.catalog-custom-sofa-wrap {
+  position: relative;
+  z-index: 2;
+  margin-right: -3.2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+.catalog-custom-sofa-wrap img {
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 24px rgba(24, 28, 16, 0.18));
+}
+.catalog-custom-card {
+  position: relative;
+  z-index: 1;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: clamp(2rem, 3.2vw, 2.65rem) clamp(1.9rem, 3vw, 2.7rem) clamp(2rem, 3.2vw, 2.65rem) clamp(3.8rem, 5.4vw, 5.1rem);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.045);
+  text-align: left;
+}
+.catalog-custom-title {
+  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-weight: 800;
+  color: #1A1A18;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0.35rem 0 0.75rem;
+}
+.catalog-custom-copy {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #54534E;
+  margin: 0 0 1.45rem;
+  text-align: justify;
 }
 
 .ext-banner-panel {
@@ -1601,7 +1690,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ab') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ac') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3016,33 +3105,56 @@ button { cursor: pointer; }
     margin-bottom: 1.5rem;
   }
 
-  .spaces-head-split {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 1.8rem;
+  .catalog-spaces-checkered-band {
+    background-image: none;
+    background-attachment: scroll;
+    padding: 3rem 1.25rem;
   }
-  .spaces-head-desc {
+  .catalog-spaces-top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2.2rem;
+  }
+  .catalog-spaces-copy {
     max-width: 100%;
     text-align: justify;
   }
 
   .collection-mosaic-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.85rem;
+    gap: 1.15rem 0.9rem;
   }
   .collection-mosaic-card {
-    padding: 1.1rem 0.6rem;
+    padding: 0.7rem 0.4rem;
   }
   .collection-mosaic-card .mosaic-icon-clean svg {
-    width: 36px;
-    height: 36px;
+    width: 30px;
+    height: 30px;
   }
   .collection-mosaic-card strong {
-    font-size: 0.98rem;
+    font-size: 0.9rem;
   }
   .collection-mosaic-card small {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+  }
+
+  /* Personalización a medida móvil: sofá arriba superpuesto, luego texto y CTA */
+  .catalog-custom-overlap {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .catalog-custom-sofa-wrap {
+    order: -1;
+    margin-right: 0;
+    margin-bottom: -2.2rem;
+    padding: 0 0.5rem;
+  }
+  .catalog-custom-sofa-wrap img {
+    max-width: 380px;
+  }
+  .catalog-custom-card {
+    padding: 3.2rem 1.45rem 1.85rem;
+    border-radius: 18px;
   }
 
   .essence-top-grid > div { text-align: center !important; }
@@ -3515,8 +3627,14 @@ button { cursor: pointer; }
 .is-revealed,
 .mist-prod-card.is-revealed,
 .collection-mosaic-card.is-revealed {
-  opacity: 1 !important;
-  transform: translateY(0) scale(1) !important;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.collection-mosaic-card.is-revealed:hover {
+  transform: translateY(-3px);
+}
+.mist-prod-card.is-revealed:hover {
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
