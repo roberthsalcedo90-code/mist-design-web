@@ -350,18 +350,19 @@
   const mountChrome = () => {
     const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const isHome = (page === 'index.html' || page === '');
-    const hasHeroBanner = isHome || page === 'catalogo.html' || page === 'manifiesto.html' || page === 'diario.html';
+    const hasHeroBanner = isHome || page === 'catalogo.html' || page === 'manifiesto.html' || page === 'diario.html' || page === 'verano-atemporal.html';
     const furnitureSubs = [
       { label: 'Todo el catálogo', col: '' },
       { label: 'Sala', col: 'Sala' },
       { label: 'Comedor', col: 'Comedor' },
       { label: 'Habitación', col: 'Habitación' },
-      { label: 'Un verano atemporal', col: 'Verano Atemporal' },
+      { label: 'Un verano atemporal', href: 'verano-atemporal.html' },
       { label: 'Estudio', col: 'Estudio' },
       { label: 'Mascotas', col: 'Mascotas' },
       { label: 'Decoración y Styling', col: 'Decoración y Styling' },
       { label: 'Iluminación', col: 'Iluminación' }
     ];
+    const subHref = (s) => s.href || ('catalogo.html' + (s.col ? '?col=' + encodeURIComponent(s.col) : ''));
 
     const searchSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>`;
     const bagSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>`;
@@ -378,9 +379,9 @@
           <nav class="mist-nav-pill" aria-label="Menú Principal">
             <div class="nav-item"><a class="nav-link ${isHome ? 'active' : ''}" href="index.html">Inicio</a></div>
             <div class="nav-item">
-              <a class="nav-link ${page === 'catalogo.html' || page === 'producto.html' ? 'active' : ''}" href="catalogo.html">Furniture ▾</a>
+              <a class="nav-link ${page === 'catalogo.html' || page === 'producto.html' || page === 'verano-atemporal.html' ? 'active' : ''}" href="catalogo.html">Furniture ▾</a>
               <div class="nav-dropdown">
-                ${furnitureSubs.map(s => `<a href="catalogo.html${s.col ? '?col=' + encodeURIComponent(s.col) : ''}"><span>${s.label}</span><span>→</span></a>`).join('')}
+                ${furnitureSubs.map(s => `<a href="${subHref(s)}"><span>${s.label}</span><span>→</span></a>`).join('')}
               </div>
             </div>
             <div class="nav-item"><a class="nav-link ${page === 'manifiesto.html' ? 'active' : ''}" href="manifiesto.html">Manifiesto</a></div>
@@ -412,7 +413,7 @@
         <button type="button" onclick="this.parentElement.classList.remove('open')" style="align-self:flex-end; border:1px solid rgba(255,255,255,0.28); background:transparent; color:#fff; padding:0.45rem 0.9rem; border-radius:999px; font-weight:600;">✕ Cerrar</button>
         <a href="index.html" style="font-size:1.25rem; font-weight:700; border-bottom:1px solid rgba(255,255,255,0.14); padding-bottom:0.6rem;">Inicio</a>
         <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--sand); margin-top:0.4rem;">Furniture menú</div>
-        ${furnitureSubs.map(s => `<a href="catalogo.html${s.col ? '?col=' + encodeURIComponent(s.col) : ''}" style="font-size:0.95rem; padding-left:0.6rem; color:rgba(255,255,255,0.88);">${s.label}</a>`).join('')}
+        ${furnitureSubs.map(s => `<a href="${subHref(s)}" style="font-size:0.95rem; padding-left:0.6rem; color:rgba(255,255,255,0.88);">${s.label}</a>`).join('')}
         <a href="manifiesto.html" style="font-size:1.05rem; font-weight:600; border-top:1px solid rgba(255,255,255,0.14); padding-top:0.7rem;">Manifiesto</a>
         <a href="diario.html" style="font-size:1.05rem; font-weight:600;">Blog</a>
         <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--sand); margin-top:0.4rem;">Contacto</div>

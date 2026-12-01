@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130ak') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130al') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1455,7 +1455,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ak') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130al') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1554,7 +1554,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261130ak') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261130al') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1764,7 +1764,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ak') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130al') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3808,5 +3808,298 @@ html.mist-anim-ready :where(
 }
 .legal-doc a:hover {
   color: var(--terra);
+}
+
+/* ========================================================
+   UN VERANO ATEMPORAL — MUEBLES DE EXTERIOR (verano-atemporal.html)
+   ======================================================== */
+.verano-hero-banner {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 500px;
+  max-height: 860px;
+  background: #1B2F26 url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/las-mejores-historias-se-cuentan-en-tu-hogar-4-ewbXlIjbI7yF83bg.png') center / cover no-repeat;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 72px;
+  overflow: hidden;
+}
+.verano-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 32, 24, 0.56) 0%, rgba(8, 32, 24, 0.34) 45%, rgba(8, 32, 24, 0.68) 100%);
+  z-index: 1;
+}
+.verano-hero-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem 2.5rem;
+}
+.verano-hero-title {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 0.65rem 0 0.85rem;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.28);
+}
+.verano-hero-title .font-bimbo {
+  color: var(--sand);
+  font-size: 1.3em;
+  font-weight: 400;
+  margin-left: 0.08em;
+}
+.verano-hero-sub {
+  font-size: clamp(0.95rem, 1.45vw, 1.15rem);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 580px;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.verano-concept-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.8rem);
+}
+.verano-concept-lead {
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 700;
+  color: var(--forest);
+  margin: 0 0 0.85rem;
+}
+.verano-concept-copy {
+  font-size: 0.96rem;
+  line-height: 1.78;
+  color: var(--body);
+  margin: 0;
+  text-align: justify;
+}
+.verano-concept-media img {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.verano-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.4rem;
+}
+.verano-detail-card {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  overflow: hidden;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.035);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+}
+.verano-detail-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(4, 36, 31, 0.09);
+}
+.verano-detail-img-wrap {
+  height: 100%;
+  min-height: 190px;
+  background: #F6F2EB;
+  overflow: hidden;
+}
+.verano-detail-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.verano-detail-body {
+  padding: 1.35rem 1.45rem;
+}
+.verano-detail-num {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--terra);
+  margin-bottom: 0.35rem;
+}
+.verano-detail-body h3 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--forest);
+  margin: 0 0 0.45rem;
+}
+.verano-detail-body p {
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: var(--body);
+  margin: 0;
+  text-align: justify;
+}
+
+.verano-quality-band {
+  position: relative;
+  background: var(--forest) url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/las-mejores-historias-se-cuentan-en-tu-hogar-6-tKms2XzHUO75mueC.png') center / cover no-repeat;
+  padding: clamp(3.6rem, 6vw, 5.2rem) 0;
+  overflow: hidden;
+}
+.verano-quality-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 36, 31, 0.82) 0%, rgba(4, 36, 31, 0.72) 100%);
+  z-index: 1;
+}
+.verano-attr-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+.verano-attr-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 18px;
+  padding: 1.65rem 1.35rem;
+  text-align: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+  transition: transform 0.25s var(--ease);
+}
+.verano-attr-card:hover {
+  transform: translateY(-4px);
+}
+.verano-attr-card img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin: 0 auto 0.9rem;
+  display: block;
+}
+.verano-attr-card h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--forest);
+  margin: 0 0 0.45rem;
+}
+.verano-attr-card p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--body);
+  margin: 0;
+}
+
+.verano-process-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(2rem, 4.5vw, 3.8rem);
+  align-items: start;
+}
+.verano-steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.verano-steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+}
+.verano-step-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--sand);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.verano-steps-list strong {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--forest);
+  margin-bottom: 0.2rem;
+}
+.verano-steps-list span {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--body);
+}
+.verano-dims-box {
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 1.35rem 1.5rem;
+}
+.verano-dims-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+.verano-process-media img {
+  width: 100%;
+  border-radius: 20px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 900px) {
+  .verano-hero-banner {
+    height: auto;
+    min-height: 490px;
+    max-height: none;
+    padding-top: 64px;
+  }
+  .verano-concept-grid,
+  .verano-process-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  /* Regla móvil: imágenes siempre arriba */
+  .verano-concept-media,
+  .verano-process-media {
+    order: -1;
+  }
+  .verano-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .verano-detail-card {
+    grid-template-columns: 1fr;
+  }
+  .verano-detail-img-wrap {
+    min-height: 200px;
+    max-height: 240px;
+  }
+  .verano-attr-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
 }
 

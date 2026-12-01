@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo — MIST DESIGN</title>
   <meta name="description" content="Una colección de 75 piezas únicas en mobiliario Mid-Century artesanal colombiano." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130ak" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130al" />
 </head>
 <body>
 
@@ -13,7 +13,7 @@
   <section class="catalog-hero-banner" aria-label="Catálogo MIST DESIGN — Muebles artesanales y piezas únicas">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="catalog-hero-inner">
-      <img src="assets/img/banner-catalogo-art.png?v=20261130ak" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art">
+      <img src="assets/img/banner-catalogo-art.png?v=20261130al" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
@@ -46,12 +46,13 @@
           <p style="font-size:0.9rem; color:var(--body); margin:0 0 1rem;">
             El exterior es tu nueva sala. Esta colección reinterpreta el espíritu Mid-Century mediante líneas curvas continuas, colores vibrantes, tubería de hierro y soldadura de precisión para terrazas y jardines en Colombia.
           </p>
-          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; font-size:0.74rem; font-weight:700; color:var(--forest);">
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; font-size:0.74rem; font-weight:700; color:var(--forest); margin-bottom:1.1rem;">
             <span class="filter-pill" style="background:#fff; cursor:default;">Uniones discretas</span>
             <span class="filter-pill" style="background:#fff; cursor:default;">Curvas continuas</span>
             <span class="filter-pill" style="background:#fff; cursor:default;">Patas regulables</span>
             <span class="filter-pill" style="background:#fff; cursor:default;">Respaldo estructural</span>
           </div>
+          <a href="verano-atemporal.html" class="btn-mist">Ver experiencia completa · Un verano atemporal &rarr;</a>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
           <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/las-mejores-historias-se-cuentan-en-tu-hogar-4-ewbXlIjbI7yF83bg.png" alt="Verano Atemporal Mist Exterior" style="border-radius:14px; aspect-ratio:4/3; object-fit:cover; width:100%;">
@@ -125,7 +126,7 @@
 
       <div class="catalog-custom-overlap">
         <div class="catalog-custom-sofa-wrap">
-          <img class="mist-reveal-img" src="assets/img/catalogo-sofa-personaliza.png?v=20261130ak" alt="Sofá verde olivo MIST DESIGN personalizable a medida">
+          <img class="mist-reveal-img" src="assets/img/catalogo-sofa-personaliza.png?v=20261130al" alt="Sofá verde olivo MIST DESIGN personalizable a medida">
         </div>
         <div class="catalog-custom-card">
           <span class="mist-kicker" style="color:var(--terra);">¿IMAGINAS OTRO TAMAÑO O TELA?</span>
@@ -139,8 +140,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261130ak"></script>
-  <script src="assets/mist-app.js?v=20261130ak"></script>
+  <script src="data/mist-catalog.js?v=20261130al"></script>
+  <script src="assets/mist-app.js?v=20261130al"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -207,6 +208,10 @@
       `).join('');
 
       window.selectSpaceCol = (col) => {
+        if (col === 'Verano Atemporal') {
+          location.href = 'verano-atemporal.html';
+          return;
+        }
         onlyWish = false;
         activeCol = col;
         renderPills();
