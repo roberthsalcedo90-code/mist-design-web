@@ -6,7 +6,7 @@
   <title>Un Verano Atemporal · Muebles de Exterior Mid-Century | MIST DESIGN</title>
   <meta name="description" content="Muebles de Exterior Estilo Mid-Century: Diseño Atemporal para tu Terraza. Mobiliario moderno para terrazas en Bogotá con pintura electrostática y tubería de hierro." />
   <link rel="icon" type="image/png" href="assets/img/favicon.png" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261201a" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261201b" />
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <section class="verano-hero-banner" aria-label="Un Verano Atemporal — Muebles de exterior MIST DESIGN">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="verano-hero-inner">
-      <img src="assets/img/banner-verano-art.png?v=20261201a" alt="Un verano atemporal — Muebles de exterior Mid-Century MIST DESIGN" class="verano-hero-art">
+      <img src="assets/img/banner-verano-art.png?v=20261201b" alt="Un verano atemporal — Muebles de exterior Mid-Century MIST DESIGN" class="verano-hero-art">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
@@ -170,36 +170,17 @@
     </div>
   </section>
 
-  <!-- ==================== 6. CTA PERSONALIZACIÓN ==================== -->
-  <section class="section-pad" style="background:#FAF7F2; padding-top:2.8rem;">
-    <div class="container">
-      <div class="manifesto-right-terra" style="min-height:auto; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1.5rem; border-radius:20px; padding:clamp(1.8rem, 3.6vw, 2.8rem);">
-        <div>
-          <span class="mist-kicker" style="color:var(--sand);">PERSONALIZACIÓN A MEDIDA · TERRAZAS Y JARDINES</span>
-          <h2 class="mist-h2" style="color:#FFFFFF; margin:0.35rem 0 0.5rem; font-size:clamp(1.45rem, 2.5vw, 2.1rem);">
-            ¿Quieres adaptar esta colección a tu <span class="font-bimbo" style="color:var(--sand); font-size:1.25em;">espacio</span>?
-          </h2>
-          <p style="font-size:0.88rem; color:rgba(255,255,255,0.9); max-width:540px; margin:0;">
-            Personalizamos colores de pintura electrostática, medidas y textiles exteriores en una sesión gratuita de 40 minutos.
-          </p>
-        </div>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <a href="contacto.html#personalizar" class="btn-mist-white">Agendar asesoría (40 min) &rarr;</a>
-          <a href="https://wa.me/573114445233?text=Hola%20Mist%20Design,%20quiero%20informaci%C3%B3n%20sobre%20la%20colecci%C3%B3n%20de%20exterior%20Un%20Verano%20Atemporal." target="_blank" rel="noopener" class="btn-mist-outline" style="color:#fff; border-color:rgba(255,255,255,0.5);">Cotizar por WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <script src="data/mist-catalog.js?v=20261201a"></script>
-  <script src="assets/mist-app.js?v=20261201a"></script>
+  <script src="data/mist-catalog.js?v=20261201b"></script>
+  <script src="assets/mist-app.js?v=20261201b"></script>
   <script>
     (function () {
       const mountProducts = () => {
         const D = window.MIST_DATA;
         const grid = document.getElementById('veranoProductsGrid');
         if (!D || !grid || !window.MistApp) return;
-        const items = D.products.filter(p => (p.collections || []).includes('Verano Atemporal'));
+        const items = D.products
+          .filter(p => (p.collections || []).includes('Verano Atemporal'))
+          .slice(0, 4);
         grid.innerHTML = items.map(MistApp.renderProductCard).join('');
       };
       if (document.readyState === 'loading') {

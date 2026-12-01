@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261201a') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261201b') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1455,7 +1455,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201a') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201b') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1554,7 +1554,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261201a') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261201b') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1764,7 +1764,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201a') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201b') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3820,7 +3820,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261201a') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261201b') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -3985,13 +3985,35 @@ html.mist-anim-ready :where(
   max-width: 240px;
 }
 
-/* Proceso de Fabricación + Plano de Dimensiones enmarcado por textiles exteriores */
+/* Proceso de Fabricación + Plano de Dimensiones con cenefas laterales de cuadritos */
 .verano-specs-band {
   position: relative;
-  background: #FFFFFF url('https://assets.zyrosite.com/xnVtBOd44LiC4fNz/las-mejores-historias-se-cuentan-en-tu-hogar-7-U2SOGaBRyteliZiG.png') center / cover no-repeat;
-  padding: clamp(3.8rem, 6vw, 5.4rem) 0;
+  background-color: #F4EFE7;
+  --strip-w: clamp(56px, 6.8vw, 94px);
+  padding: clamp(3.8rem, 6vw, 5.4rem) calc(var(--strip-w) + clamp(1.5rem, 4vw, 4rem));
+  overflow: hidden;
+}
+.verano-specs-band::before,
+.verano-specs-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--strip-w);
+  background: url('img/cenefa-strip-2col.png?v=20261201b') top left / 100% auto repeat-y;
+  pointer-events: none;
+  z-index: 1;
+}
+.verano-specs-band::before {
+  left: 0;
+}
+.verano-specs-band::after {
+  right: 0;
+  transform: scaleX(-1);
 }
 .verano-specs-inner {
+  position: relative;
+  z-index: 2;
   max-width: 880px;
 }
 .verano-steps-bar {
@@ -4003,7 +4025,7 @@ html.mist-anim-ready :where(
   gap: 0.85rem;
 }
 .verano-steps-bar li {
-  background: rgba(250, 247, 242, 0.94);
+  background: #FFFFFF;
   border: 1px solid var(--hairline);
   border-radius: 14px;
   padding: 1.1rem 0.9rem;
@@ -4042,6 +4064,7 @@ html.mist-anim-ready :where(
   height: auto;
   display: block;
   margin: 0 auto;
+  mix-blend-mode: multiply;
 }
 
 @media (max-width: 900px) {
@@ -4087,8 +4110,12 @@ html.mist-anim-ready :where(
     grid-template-columns: repeat(2, 1fr);
   }
   .verano-specs-band {
-    background-image: none;
-    background-color: #FFFFFF;
+    padding: 3rem 1.25rem;
+    background-color: #F4EFE7;
+  }
+  .verano-specs-band::before,
+  .verano-specs-band::after {
+    display: none;
   }
   .verano-steps-bar {
     grid-template-columns: repeat(2, 1fr);
