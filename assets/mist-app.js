@@ -212,9 +212,27 @@
     }
     let selectedIdx = 0;
     const render = () => {
-      const v = (p.variants && p.variants[selectedIdx]) || { price: p.price, image: '', title: p.title };
+      const v = (p.variants && p.variants[selectedIdx]) || { price: p.price, image: '', title: p.title, options: [] };
       const img = v.image || (p.images && p.images[0]) || '';
-      const optsHtml = (p.variants && p.variants.length > 1) ? `
+      const hasMultiOpts = Array.isArray(p.options) && p.options.length > 1;
+      const optsHtml = hasMultiOpts ? `
+        <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.65rem;">
+          ${p.options.map((opt, optIdx) => {
+            const curVal = (v.options && v.options[optIdx]) || opt.values[0];
+            return `
+              <div>
+                <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">${opt.name}: <strong style="color:var(--forest);">${curVal}</strong></div>
+                <div class="variant-grid">
+                  ${opt.values.map(val => `
+                    <button type="button" class="variant-btn ${val === curVal ? 'active' : ''}" data-qv-group="${optIdx}" data-qv-val="${val.replace(/"/g, '&quot;')}">
+                      ${val}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>` : (p.variants && p.variants.length > 1) ? `
         <div style="margin-top:0.75rem;">
           <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Acabado / Opción</div>
           <div class="variant-grid">
@@ -245,6 +263,16 @@
           </div>
         </div>`;
 
+      modal.querySelectorAll('[data-qv-group]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const gIdx = Number(btn.dataset.qvGroup);
+          const val = btn.dataset.qvVal;
+          const curOpts = (v.options && v.options.length === p.options.length) ? [...v.options] : p.options.map(o => o.values[0]);
+          curOpts[gIdx] = val;
+          const mIdx = p.variants.findIndex(vr => vr.options && curOpts.every((c, i) => vr.options[i] === c));
+          if (mIdx !== -1) { selectedIdx = mIdx; render(); }
+        });
+      });
       modal.querySelectorAll('[data-vidx]').forEach(btn => {
         btn.addEventListener('click', () => { selectedIdx = Number(btn.dataset.vidx); render(); });
       });

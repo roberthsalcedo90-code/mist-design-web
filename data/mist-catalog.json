@@ -856,220 +856,312 @@
       "variants": [
         {
           "id": "variant_01M710HHDT6YVPVR708AVCH09N",
-          "title": "0.20 * 0.65 - Negro Mate/liso",
+          "title": "0.20 × 0.65 m / Negro Mate/liso",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/e7addf0b-f9fd-4ef8-9139-92ccc6fd92ea.png",
           "options": [
-            "0.20 * 0.65 - Negro Mate/liso"
+            "0.20 × 0.65 m",
+            "Negro Mate/liso"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHEBV3GSHSYK11VX1BBW",
-          "title": "0.20 * 0.65 - Blanco liso",
+          "title": "0.20 × 0.65 m / Blanco liso",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/47d1b68e-fbeb-495e-8383-8b445981bf34.png",
           "options": [
-            "0.20 * 0.65 - Blanco liso"
+            "0.20 × 0.65 m",
+            "Blanco liso"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHESWGYJDMWYCZHQSHCJ",
-          "title": "0.20 * 0.65 - Azul Caribe liso",
+          "title": "0.20 × 0.65 m / Azul Caribe liso",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/40946e2a-2cd9-457f-ab77-1a618146e336.png",
           "options": [
-            "0.20 * 0.65 - Azul Caribe liso"
+            "0.20 × 0.65 m",
+            "Azul Caribe liso"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHFEN7V80KRQZCYFJTRB",
-          "title": "0.20 * 0.65 - Rojo Rubi liso",
+          "title": "0.20 × 0.65 m / Rojo Rubi liso",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/e82f2929-632b-47f9-bdc7-601c137e73ac.png",
           "options": [
-            "0.20 * 0.65 - Rojo Rubi liso"
+            "0.20 × 0.65 m",
+            "Rojo Rubi liso"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHFYFR6VB4Z5CJBJYAS8",
-          "title": "0.20 * 0.65 - Naranja liso",
+          "title": "0.20 × 0.65 m / Naranja liso",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/62a798db-6256-42b7-a1cc-fae012851e70.png",
           "options": [
-            "0.20 * 0.65 - Naranja liso"
+            "0.20 × 0.65 m",
+            "Naranja liso"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHGCHVTPGPBXR5EX3ZCC",
-          "title": "0.20 * 0.65 - Vinotinto",
+          "title": "0.20 × 0.65 m / Vinotinto",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/1c814fb2-7bb2-42c6-954f-8f1be1e6b61e.jpg",
           "options": [
-            "0.20 * 0.65 - Vinotinto"
+            "0.20 × 0.65 m",
+            "Vinotinto"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHGTHXYQKCF0E10JPACH",
-          "title": "0.20 * 0.65 - Amarillo liso",
+          "title": "0.20 × 0.65 m / Amarillo liso",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/a9cf7de1-b13e-47ef-af19-0d76119cb867.png",
           "options": [
-            "0.20 * 0.65 - Amarillo liso"
+            "0.20 × 0.65 m",
+            "Amarillo liso"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHHBDA9QZK9RBYDM4T6Z",
-          "title": "0.20 * 0.65 - Verde liso",
+          "title": "0.20 × 0.65 m / Verde liso",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/7aee37bc-4b11-498b-b7d5-4ae4ea82cc3a.png",
           "options": [
-            "0.20 * 0.65 - Verde liso"
+            "0.20 × 0.65 m",
+            "Verde liso"
           ],
           "available": true
         },
         {
-          "id": "variant_01M710HHJ30ZWQ4C8XQPF9B0XX",
-          "title": "0.30 * 0.65 - Negro Mate/liso",
+          "id": "solo_020_morado_liso",
+          "title": "0.20 × 0.65 m / Morado liso",
           "sku": "MS-032",
-          "price": 475000,
-          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/e7addf0b-f9fd-4ef8-9139-92ccc6fd92ea.png",
-          "options": [
-            "0.30 * 0.65 - Negro Mate/liso"
-          ],
-          "available": true
-        },
-        {
-          "id": "variant_01M710HHJGB7N7EPBEE4ZV6SGA",
-          "title": "0.30 * 0.65 - Blanco liso",
-          "sku": "MS-032",
-          "price": 475000,
-          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/47d1b68e-fbeb-495e-8383-8b445981bf34.png",
-          "options": [
-            "0.30 * 0.65 - Blanco liso"
-          ],
-          "available": true
-        },
-        {
-          "id": "variant_01M710HHJY44QSV5GP1535DVMA",
-          "title": "0.30 * 0.65 - Azul Caribe liso",
-          "sku": "MS-032",
-          "price": 475000,
-          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/40946e2a-2cd9-457f-ab77-1a618146e336.png",
-          "options": [
-            "0.30 * 0.65 - Azul Caribe liso"
-          ],
-          "available": true
-        },
-        {
-          "id": "variant_01M710HHM3P0WC5SZ2H36TD808",
-          "title": "0.30 * 0.65 - Rojo Rubi liso",
-          "sku": "MS-032",
-          "price": 475000,
-          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/e82f2929-632b-47f9-bdc7-601c137e73ac.png",
-          "options": [
-            "0.30 * 0.65 - Rojo Rubi liso"
-          ],
-          "available": true
-        },
-        {
-          "id": "variant_01M710HHMJHPMFNYEMWPHYQ0G4",
-          "title": "0.30 * 0.65 - Naranja liso",
-          "sku": "MS-032",
-          "price": 475000,
-          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/62a798db-6256-42b7-a1cc-fae012851e70.png",
-          "options": [
-            "0.30 * 0.65 - Naranja liso"
-          ],
-          "available": true
-        },
-        {
-          "id": "variant_01M710HHNB442SPMAXTQEE784T",
-          "title": "0.30 * 0.65 - Morado liso",
-          "sku": "MS-032",
-          "price": 475000,
+          "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/7ba78303-7b9b-4014-a1cf-af6a059b9a37.png",
           "options": [
-            "0.30 * 0.65 - Morado liso"
-          ],
-          "available": true
-        },
-        {
-          "id": "variant_01M710HHP3ZX2YCQ6D4DV23HET",
-          "title": "0.30 * 0.65 - Amarillo liso",
-          "sku": "MS-032",
-          "price": 475000,
-          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/a9cf7de1-b13e-47ef-af19-0d76119cb867.png",
-          "options": [
-            "0.30 * 0.65 - Amarillo liso"
-          ],
-          "available": true
-        },
-        {
-          "id": "variant_01M710HHPVY51WY2CE8X2QGKYR",
-          "title": "0.30 * 0.65 - Verde liso",
-          "sku": "MS-032",
-          "price": 475000,
-          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/7aee37bc-4b11-498b-b7d5-4ae4ea82cc3a.png",
-          "options": [
-            "0.30 * 0.65 - Verde liso"
+            "0.20 × 0.65 m",
+            "Morado liso"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHQBJD42F2FHT6KK50BV",
-          "title": "Borgoña",
+          "title": "0.20 × 0.65 m / Borgoña",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/6b7fa7b5-3bca-4ad9-9d24-ee278c43bd44.png",
           "options": [
+            "0.20 × 0.65 m",
             "Borgoña"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHQZV255E7D3MAFV8M4G",
-          "title": "Verde Oliva",
+          "title": "0.20 × 0.65 m / Verde Oliva",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/a6c9a072-c452-44e9-8892-77219ee13e61.png",
           "options": [
+            "0.20 × 0.65 m",
             "Verde Oliva"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHRKREHR427F7PWW9JB9",
-          "title": "Terracota",
+          "title": "0.20 × 0.65 m / Terracota",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/1938f1a1-1802-4fde-9718-32550a79c45a.png",
           "options": [
+            "0.20 × 0.65 m",
             "Terracota"
           ],
           "available": true
         },
         {
           "id": "variant_01M710HHSGNK55JGKMJRYWM3C0",
-          "title": "Crema Cálido",
+          "title": "0.20 × 0.65 m / Crema Cálido",
           "sku": "MS-032",
           "price": 355000,
           "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/4623f9dc-c019-4ceb-9d1f-fe9d8133a3b4.png",
           "options": [
+            "0.20 × 0.65 m",
+            "Crema Cálido"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHJ30ZWQ4C8XQPF9B0XX",
+          "title": "0.30 × 0.65 m / Negro Mate/liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/e7addf0b-f9fd-4ef8-9139-92ccc6fd92ea.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Negro Mate/liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHJGB7N7EPBEE4ZV6SGA",
+          "title": "0.30 × 0.65 m / Blanco liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/47d1b68e-fbeb-495e-8383-8b445981bf34.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Blanco liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHJY44QSV5GP1535DVMA",
+          "title": "0.30 × 0.65 m / Azul Caribe liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/40946e2a-2cd9-457f-ab77-1a618146e336.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Azul Caribe liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHM3P0WC5SZ2H36TD808",
+          "title": "0.30 × 0.65 m / Rojo Rubi liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/e82f2929-632b-47f9-bdc7-601c137e73ac.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Rojo Rubi liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHMJHPMFNYEMWPHYQ0G4",
+          "title": "0.30 × 0.65 m / Naranja liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/62a798db-6256-42b7-a1cc-fae012851e70.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Naranja liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "solo_030_vinotinto",
+          "title": "0.30 × 0.65 m / Vinotinto",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/1c814fb2-7bb2-42c6-954f-8f1be1e6b61e.jpg",
+          "options": [
+            "0.30 × 0.65 m",
+            "Vinotinto"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHP3ZX2YCQ6D4DV23HET",
+          "title": "0.30 × 0.65 m / Amarillo liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/a9cf7de1-b13e-47ef-af19-0d76119cb867.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Amarillo liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHPVY51WY2CE8X2QGKYR",
+          "title": "0.30 × 0.65 m / Verde liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/7aee37bc-4b11-498b-b7d5-4ae4ea82cc3a.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Verde liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "variant_01M710HHNB442SPMAXTQEE784T",
+          "title": "0.30 × 0.65 m / Morado liso",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/7ba78303-7b9b-4014-a1cf-af6a059b9a37.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Morado liso"
+          ],
+          "available": true
+        },
+        {
+          "id": "solo_030_borgo_a",
+          "title": "0.30 × 0.65 m / Borgoña",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/6b7fa7b5-3bca-4ad9-9d24-ee278c43bd44.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Borgoña"
+          ],
+          "available": true
+        },
+        {
+          "id": "solo_030_verde_oliva",
+          "title": "0.30 × 0.65 m / Verde Oliva",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/a6c9a072-c452-44e9-8892-77219ee13e61.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Verde Oliva"
+          ],
+          "available": true
+        },
+        {
+          "id": "solo_030_terracota",
+          "title": "0.30 × 0.65 m / Terracota",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/1938f1a1-1802-4fde-9718-32550a79c45a.png",
+          "options": [
+            "0.30 × 0.65 m",
+            "Terracota"
+          ],
+          "available": true
+        },
+        {
+          "id": "solo_030_crema_c_lido",
+          "title": "0.30 × 0.65 m / Crema Cálido",
+          "sku": "MS-032",
+          "price": 475000,
+          "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/4623f9dc-c019-4ceb-9d1f-fe9d8133a3b4.png",
+          "options": [
+            "0.30 × 0.65 m",
             "Crema Cálido"
           ],
           "available": true
@@ -1077,24 +1169,24 @@
       ],
       "options": [
         {
-          "title": "Tamaño | color",
+          "name": "Medida",
           "values": [
-            "0.20 * 0.65 - Negro Mate/liso",
-            "0.20 * 0.65 - Blanco liso",
-            "0.20 * 0.65 - Azul Caribe liso",
-            "0.20 * 0.65 - Rojo Rubi liso",
-            "0.20 * 0.65 - Naranja liso",
-            "0.20 * 0.65 - Vinotinto",
-            "0.20 * 0.65 - Amarillo liso",
-            "0.20 * 0.65 - Verde liso",
-            "0.30 * 0.65 - Negro Mate/liso",
-            "0.30 * 0.65 - Blanco liso",
-            "0.30 * 0.65 - Azul Caribe liso",
-            "0.30 * 0.65 - Rojo Rubi liso",
-            "0.30 * 0.65 - Naranja liso",
-            "0.30 * 0.65 - Morado liso",
-            "0.30 * 0.65 - Amarillo liso",
-            "0.30 * 0.65 - Verde liso",
+            "0.20 × 0.65 m",
+            "0.30 × 0.65 m"
+          ]
+        },
+        {
+          "name": "Color",
+          "values": [
+            "Negro Mate/liso",
+            "Blanco liso",
+            "Azul Caribe liso",
+            "Rojo Rubi liso",
+            "Naranja liso",
+            "Vinotinto",
+            "Amarillo liso",
+            "Verde liso",
+            "Morado liso",
             "Borgoña",
             "Verde Oliva",
             "Terracota",

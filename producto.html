@@ -6,9 +6,9 @@
   <title>Pieza — MIST DESIGN</title>
   <meta name="description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130ah">
-  <script defer src="data/mist-catalog.js?v=20261130ah"></script>
-  <script defer src="assets/mist-app.js?v=20261130ah"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130ai">
+  <script defer src="data/mist-catalog.js?v=20261130ai"></script>
+  <script defer src="assets/mist-app.js?v=20261130ai"></script>
 </head>
 <body style="background:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -146,7 +146,49 @@
         const liked = (window.MistApp && MistApp.getWish) ? MistApp.getWish().includes(product.id) : false;
         const waUrl = `https://wa.me/573114445233?text=${encodeURIComponent(`Hola Mist Design! Quiero consultar o comprar: ${product.title}${variantLabel ? ` — ${variantLabel}` : ''} (${v.sku || product.slug}).`)}`;
 
-        const variantsHtml = (product.variants && product.variants.length > 1) ? `
+        const swatchColors = {
+          'Negro Mate/liso': '#1E1E1E',
+          'Blanco liso': '#F8F7F4',
+          'Azul Caribe liso': '#2D8CA8',
+          'Rojo Rubi liso': '#B32428',
+          'Naranja liso': '#D96B27',
+          'Vinotinto': '#5D1A28',
+          'Morado liso': '#6D4378',
+          'Amarillo liso': '#E2B42D',
+          'Verde liso': '#2E6B46',
+          'Borgoña': '#6A1E2A',
+          'Verde Oliva': '#55633B',
+          'Terracota': '#B55336',
+          'Crema Cálido': '#E9DFCE'
+        };
+
+        const hasMultiOpts = Array.isArray(product.options) && product.options.length > 1;
+
+        const variantsHtml = hasMultiOpts ? `
+          <div style="margin: 0.6rem 0 0.9rem; display:flex; flex-direction:column; gap:0.85rem;">
+            ${product.options.map((opt, optIdx) => {
+              const currentVal = (v.options && v.options[optIdx]) || opt.values[0];
+              return `
+                <div>
+                  <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:0.4rem;">
+                    ${opt.name}: <strong style="color:var(--forest);">${currentVal}</strong>
+                  </div>
+                  <div class="variant-grid">
+                    ${opt.values.map(val => {
+                      const dotColor = opt.name === 'Color' && swatchColors[val];
+                      const dotHtml = dotColor ? `<span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${dotColor}; border:1px solid rgba(0,0,0,0.22); margin-right:6px; vertical-align:middle;"></span>` : '';
+                      return `
+                        <button type="button" class="variant-btn ${val === currentVal ? 'active' : ''}" data-opt-group="${optIdx}" data-opt-val="${val.replace(/"/g, '&quot;')}">
+                          ${dotHtml}${val}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : (product.variants && product.variants.length > 1) ? `
           <div style="margin: 0.6rem 0 0.9rem;">
             <div style="font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:0.35rem;">
               Acabado / Variante: <strong style="color:var(--forest);">${variantLabel}</strong>
@@ -202,20 +244,47 @@
           </div>
         `;
 
-        // Eventos
+        const syncVariantPhoto = (idx) => {
+          const selectedVar = product.variants && product.variants[idx];
+          if (selectedVar && selectedVar.image) {
+            let gIdx = gallery.indexOf(selectedVar.image);
+            if (gIdx === -1) {
+              gallery.push(selectedVar.image);
+              gIdx = gallery.length - 1;
+            }
+            activeImgIdx = gIdx;
+            renderGallery(true);
+          }
+        };
+
+        // Eventos variantes agrupadas (ej. Medida + Color)
+        rightCol.querySelectorAll('[data-opt-group]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const gIdx = Number(btn.dataset.optGroup);
+            const val = btn.dataset.optVal;
+            const currentOpts = (v.options && v.options.length === product.options.length)
+              ? [...v.options]
+              : product.options.map(o => o.values[0]);
+            currentOpts[gIdx] = val;
+            let matchIdx = product.variants.findIndex(vr =>
+              vr.options && currentOpts.every((c, i) => vr.options[i] === c)
+            );
+            if (matchIdx === -1) {
+              matchIdx = product.variants.findIndex(vr => vr.options && vr.options[gIdx] === val);
+            }
+            if (matchIdx !== -1) {
+              activeVariantIdx = matchIdx;
+              syncVariantPhoto(activeVariantIdx);
+              renderRightCol();
+            }
+          });
+        });
+
+        // Eventos variantes simples
         rightCol.querySelectorAll('[data-v]').forEach(btn => {
           btn.addEventListener('click', () => {
             activeVariantIdx = Number(btn.dataset.v);
-            const selectedVar = product.variants && product.variants[activeVariantIdx];
-            if (selectedVar && selectedVar.image) {
-              let idx = gallery.indexOf(selectedVar.image);
-              if (idx === -1) {
-                gallery.push(selectedVar.image);
-                idx = gallery.length - 1;
-              }
-              activeImgIdx = idx;
-              renderGallery(true);
-            }
+            syncVariantPhoto(activeVariantIdx);
             renderRightCol();
           });
         });
