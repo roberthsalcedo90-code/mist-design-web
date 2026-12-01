@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130am') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261201a') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1455,7 +1455,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130am') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201a') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1554,7 +1554,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261130am') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261201a') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1764,7 +1764,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130am') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201a') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3669,6 +3669,7 @@ button { cursor: pointer; }
 .mist-hero-collage,
 .catalog-hero-art,
 .blog-hero-art,
+.verano-hero-art,
 .manifiesto-hero-art img {
   animation: mistHeroEntrance 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
   will-change: opacity, transform;
@@ -3819,35 +3820,37 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #23201B;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261201a') center top / 100% auto repeat-y fixed;
+  color: #FFFFFF;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
+  padding-top: 66px;
   overflow: hidden;
 }
-.verano-hero-top-scrim {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 120px;
-  background: linear-gradient(180deg, rgba(12, 24, 18, 0.58) 0%, rgba(12, 24, 18, 0) 100%);
-  z-index: 2;
-  pointer-events: none;
-}
-.verano-hero-media {
+.verano-hero-inner {
   position: relative;
+  z-index: 2;
   flex: 1;
   width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
   min-height: 0;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.5rem, 1.8vw, 1.8rem) clamp(1.2rem, 8vw, 7rem);
 }
-.verano-hero-media img {
+.verano-hero-art {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
+  max-width: 1240px;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
   display: block;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 18px 34px rgba(24, 5, 6, 0.32));
 }
 
 .verano-section-head {
@@ -4044,12 +4047,19 @@ html.mist-anim-ready :where(
 @media (max-width: 900px) {
   .verano-hero-banner {
     height: auto;
-    min-height: 0;
+    min-height: 460px;
     max-height: none;
-    padding-top: 60px;
+    padding-top: 58px;
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
   }
-  .verano-hero-media {
-    aspect-ratio: 16 / 9;
+  .verano-hero-inner {
+    padding: 1.5rem 0.75rem;
+  }
+  .verano-hero-art {
+    width: 122%;
+    max-width: none;
   }
   .verano-concept-grid {
     grid-template-columns: 1fr;
