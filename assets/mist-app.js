@@ -6,6 +6,63 @@
 
   const formatCOP = (val) => '$' + (Number(val) || 0).toLocaleString('es-CO') + ' COP';
 
+  // Mapeo universal de círculos de color y acabado para todas las variantes de productos
+  const getVariantSwatch = (label) => {
+    if (!label) return '';
+    const s = String(label)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+
+    // No mostrar círculo en medidas puras (ej. "0.20 × 0.65 m")
+    if (/^\d[\d.,\s*×x]+m?$/.test(s)) return '';
+
+    const rules = [
+      [/colores vibrantes|studio 54 color/, 'conic-gradient(#B32428 0deg 90deg, #E2B42D 90deg 180deg, #2D8CA8 180deg 270deg, #2E6B46 270deg 360deg)'],
+      [/cromo/, 'linear-gradient(135deg, #F5F7FA 0%, #AEB6BF 48%, #ECEFF3 72%, #7F8C8D 100%)'],
+      [/gold|dorado/, 'linear-gradient(135deg, #F6E27A 0%, #C89B3C 55%, #F2D377 100%)'],
+      [/wood|madera|nogal|roble/, 'linear-gradient(135deg, #A47148 0%, #6F4518 55%, #8B5A2B 100%)'],
+      [/caramel/, '#A86434'],
+      [/tabaco/, '#6B3E26'],
+      [/hope/, '#8E5B3E'],
+      [/onyx|negro|black/, '#1E1E1E'],
+      [/white boucle/, '#F3EFE6'],
+      [/blanco|white|nube/, '#F8F7F4'],
+      [/crema|cream/, '#E9DFCE'],
+      [/baby blue/, '#A4CBE2'],
+      [/blue navy|navy/, '#1D3557'],
+      [/azul caribe/, '#2D8CA8'],
+      [/turquoise|turquesa/, '#32949C'],
+      [/azul|blue/, '#2B5B84'],
+      [/vinotinto/, '#5D1A28'],
+      [/borgona/, '#6A1E2A'],
+      [/rojo|rubi|red/, '#B32428'],
+      [/terracota|terra/, '#B55336'],
+      [/naranja|orange/, '#D96B27'],
+      [/mostaza|mustard/, '#C99326'],
+      [/amarillo|yellow/, '#E2B42D'],
+      [/verde oliva|olive/, '#55633B'],
+      [/esmeralda|emerald/, '#1B6B4F'],
+      [/verde|green/, '#2E6B46'],
+      [/morado|purple/, '#6D4378'],
+      [/rose pale|rose|rosa/, '#DFB7BC'],
+      [/gray|gris/, '#8C9094'],
+      [/cuero|leather/, '#7D4B2A'],
+      [/tela/, '#D8CEC0']
+    ];
+    for (const [re, bg] of rules) {
+      if (re.test(s)) return bg;
+    }
+    return '';
+  };
+
+  const renderSwatchDot = (label) => {
+    const bg = getVariantSwatch(label);
+    if (!bg) return '';
+    return `<span class="variant-swatch-dot" style="background:${bg};" aria-hidden="true"></span>`;
+  };
+
   const getCart = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } };
   const saveCart = (items) => { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); updateCartUI(); };
 
@@ -225,7 +282,7 @@
                 <div class="variant-grid">
                   ${opt.values.map(val => `
                     <button type="button" class="variant-btn ${val === curVal ? 'active' : ''}" data-qv-group="${optIdx}" data-qv-val="${val.replace(/"/g, '&quot;')}">
-                      ${val}
+                      ${renderSwatchDot(val)}${val}
                     </button>
                   `).join('')}
                 </div>
@@ -236,11 +293,14 @@
         <div style="margin-top:0.75rem;">
           <div style="font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);">Acabado / Opción</div>
           <div class="variant-grid">
-            ${p.variants.map((vr, i) => `
-              <button type="button" class="variant-btn ${i === selectedIdx ? 'active' : ''}" data-vidx="${i}">
-                ${(vr.options && vr.options.length) ? vr.options.join(' / ') : vr.title}
-              </button>
-            `).join('')}
+            ${p.variants.map((vr, i) => {
+              const lbl = (vr.options && vr.options.length) ? vr.options.join(' / ') : vr.title;
+              return `
+                <button type="button" class="variant-btn ${i === selectedIdx ? 'active' : ''}" data-vidx="${i}">
+                  ${renderSwatchDot(lbl)}${lbl}
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>` : '';
 
@@ -565,6 +625,8 @@
   window.MistApp = {
     DATA,
     formatCOP,
+    getVariantSwatch,
+    renderSwatchDot,
     addToCart,
     changeQty,
     openCart,

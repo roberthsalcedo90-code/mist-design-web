@@ -6,9 +6,9 @@
   <title>Pieza — MIST DESIGN</title>
   <meta name="description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130ai">
-  <script defer src="data/mist-catalog.js?v=20261130ai"></script>
-  <script defer src="assets/mist-app.js?v=20261130ai"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261130aj">
+  <script defer src="data/mist-catalog.js?v=20261130aj"></script>
+  <script defer src="assets/mist-app.js?v=20261130aj"></script>
 </head>
 <body style="background:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -146,21 +146,7 @@
         const liked = (window.MistApp && MistApp.getWish) ? MistApp.getWish().includes(product.id) : false;
         const waUrl = `https://wa.me/573114445233?text=${encodeURIComponent(`Hola Mist Design! Quiero consultar o comprar: ${product.title}${variantLabel ? ` — ${variantLabel}` : ''} (${v.sku || product.slug}).`)}`;
 
-        const swatchColors = {
-          'Negro Mate/liso': '#1E1E1E',
-          'Blanco liso': '#F8F7F4',
-          'Azul Caribe liso': '#2D8CA8',
-          'Rojo Rubi liso': '#B32428',
-          'Naranja liso': '#D96B27',
-          'Vinotinto': '#5D1A28',
-          'Morado liso': '#6D4378',
-          'Amarillo liso': '#E2B42D',
-          'Verde liso': '#2E6B46',
-          'Borgoña': '#6A1E2A',
-          'Verde Oliva': '#55633B',
-          'Terracota': '#B55336',
-          'Crema Cálido': '#E9DFCE'
-        };
+        const renderDot = (lbl) => (window.MistApp && MistApp.renderSwatchDot) ? MistApp.renderSwatchDot(lbl) : '';
 
         const hasMultiOpts = Array.isArray(product.options) && product.options.length > 1;
 
@@ -174,15 +160,11 @@
                     ${opt.name}: <strong style="color:var(--forest);">${currentVal}</strong>
                   </div>
                   <div class="variant-grid">
-                    ${opt.values.map(val => {
-                      const dotColor = opt.name === 'Color' && swatchColors[val];
-                      const dotHtml = dotColor ? `<span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${dotColor}; border:1px solid rgba(0,0,0,0.22); margin-right:6px; vertical-align:middle;"></span>` : '';
-                      return `
-                        <button type="button" class="variant-btn ${val === currentVal ? 'active' : ''}" data-opt-group="${optIdx}" data-opt-val="${val.replace(/"/g, '&quot;')}">
-                          ${dotHtml}${val}
-                        </button>
-                      `;
-                    }).join('')}
+                    ${opt.values.map(val => `
+                      <button type="button" class="variant-btn ${val === currentVal ? 'active' : ''}" data-opt-group="${optIdx}" data-opt-val="${val.replace(/"/g, '&quot;')}">
+                        ${renderDot(val)}${val}
+                      </button>
+                    `).join('')}
                   </div>
                 </div>
               `;
@@ -194,11 +176,14 @@
               Acabado / Variante: <strong style="color:var(--forest);">${variantLabel}</strong>
             </div>
             <div class="variant-grid">
-              ${product.variants.map((vr, i) => `
-                <button type="button" class="variant-btn ${i === activeVariantIdx ? 'active' : ''}" data-v="${i}">
-                  ${(vr.options && vr.options.length) ? vr.options.join(' / ') : vr.title}
-                </button>
-              `).join('')}
+              ${product.variants.map((vr, i) => {
+                const lbl = (vr.options && vr.options.length) ? vr.options.join(' / ') : vr.title;
+                return `
+                  <button type="button" class="variant-btn ${i === activeVariantIdx ? 'active' : ''}" data-v="${i}">
+                    ${renderDot(lbl)}${lbl}
+                  </button>
+                `;
+              }).join('')}
             </div>
           </div>
         ` : '';
