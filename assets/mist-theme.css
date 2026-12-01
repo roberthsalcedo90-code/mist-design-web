@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130ac') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261130ad') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1417,7 +1417,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ac') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ad') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1499,66 +1499,90 @@ button { cursor: pointer; }
 }
 
 /* ========================================================
-   CATÁLOGO — AMBIENTES + PERSONALIZACIÓN CON CENEFAS VERTICALES
+   CATÁLOGO — AMBIENTES + PERSONALIZACIÓN CON CENEFAS VERTICALES (2 COLS)
    ======================================================== */
 .catalog-spaces-checkered-band {
   position: relative;
-  background: #ECE4DB url('img/cenefa-cuadros-verticales.png?v=20261130ac') center top / 100% auto repeat-y fixed;
+  background-color: #EBE3DA;
   color: var(--ink);
-  padding: clamp(3.6rem, 6.2vw, 5.4rem) clamp(1.5rem, 10.5vw, 10.5rem);
+  --strip-w: clamp(56px, 6.8vw, 94px);
+  padding: clamp(3.4rem, 5.2vw, 4.8rem) calc(var(--strip-w) + clamp(2rem, 4.8vw, 5.2rem));
   overflow: hidden;
 }
+.catalog-spaces-checkered-band::before,
+.catalog-spaces-checkered-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--strip-w);
+  background: url('img/cenefa-strip-2col.png?v=20261130ad') top left / 100% auto repeat-y;
+  pointer-events: none;
+  z-index: 1;
+}
+.catalog-spaces-checkered-band::before {
+  left: 0;
+}
+.catalog-spaces-checkered-band::after {
+  right: 0;
+  transform: scaleX(-1);
+}
 .catalog-spaces-inner {
+  position: relative;
+  z-index: 2;
   max-width: 1120px;
   margin: 0 auto;
 }
 .catalog-spaces-top {
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-  gap: clamp(2rem, 4.5vw, 4.2rem);
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+  gap: clamp(1.8rem, 4vw, 4rem);
   align-items: center;
-  margin-bottom: clamp(2.4rem, 4.5vw, 3.6rem);
+  margin-bottom: clamp(1.6rem, 3vw, 2.5rem);
 }
 .catalog-spaces-intro {
   text-align: left;
 }
 .catalog-spaces-intro .mist-kicker {
   font-size: 0.78rem;
+  font-weight: 600;
   letter-spacing: 0.14em;
   color: #54534E;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.6rem;
 }
 .catalog-spaces-heading {
-  font-size: clamp(2rem, 3.3vw, 2.95rem);
+  font-size: clamp(1.85rem, 3.05vw, 2.85rem);
   font-weight: 800;
   color: #1A1A18;
   line-height: 1.08;
   letter-spacing: -0.025em;
-  margin: 0 0 1.45rem;
+  margin: 0 0 1.3rem;
 }
 .catalog-spaces-heading .font-bimbo {
   color: #9E3C23;
   font-size: 1.38em;
   font-weight: 400;
   display: inline-block;
-  line-height: 0.85;
+  line-height: 0.84;
   margin-left: 0.08em;
   vertical-align: baseline;
 }
 .catalog-spaces-copy {
-  font-size: clamp(0.98rem, 1.32vw, 1.18rem);
-  line-height: 1.74;
-  color: #4D4C48;
+  font-family: var(--font);
+  font-size: clamp(0.95rem, 1.24vw, 1.15rem);
+  font-weight: 400;
+  line-height: 1.72;
+  color: #52514D;
   margin: 0;
   text-align: justify;
-  max-width: 570px;
+  max-width: 550px;
 }
 
 /* Grilla 2x3 de íconos limpios sin recuadro a la derecha */
 .collection-mosaic-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.55rem 1.85rem;
+  gap: 1.15rem 1.25rem;
   align-items: start;
 }
 .collection-mosaic-card {
@@ -1566,13 +1590,13 @@ button { cursor: pointer; }
   background: transparent;
   border: none;
   box-shadow: none;
-  border-radius: 14px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 0.75rem 0.5rem;
+  padding: 0.55rem 0.35rem;
   color: var(--forest);
   transition: transform 0.25s var(--ease), background 0.25s ease;
   cursor: pointer;
@@ -1587,7 +1611,7 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.48rem;
+  margin-bottom: 0.38rem;
   transition: transform 0.25s var(--ease), color 0.25s ease;
 }
 .collection-mosaic-card:hover .mosaic-icon-clean {
@@ -1596,14 +1620,14 @@ button { cursor: pointer; }
 }
 .collection-mosaic-card strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: #1A1A18;
-  margin-bottom: 0.18rem;
-  line-height: 1.25;
+  margin-bottom: 0.14rem;
+  line-height: 1.2;
 }
 .collection-mosaic-card small {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
   color: #9E3C23;
   transition: color 0.2s ease;
@@ -1612,52 +1636,64 @@ button { cursor: pointer; }
   color: var(--forest);
 }
 
-/* Bloque inferior: Sofá verde recortado superpuesto sobre tarjeta blanca */
+/* Bloque inferior: Sofá verde recortado superpuesto sobre tarjeta blanca compacta */
 .catalog-custom-overlap {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1.08fr 1fr;
   align-items: center;
   position: relative;
 }
 .catalog-custom-sofa-wrap {
   position: relative;
-  z-index: 2;
-  margin-right: -3.2rem;
+  z-index: 3;
+  margin-right: -3.6rem;
+  margin-left: -0.6rem;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
   pointer-events: none;
 }
 .catalog-custom-sofa-wrap img {
   width: 100%;
-  max-width: 560px;
+  max-width: 600px;
   height: auto;
   display: block;
-  filter: drop-shadow(0 18px 24px rgba(24, 28, 16, 0.18));
+  filter: drop-shadow(0 16px 22px rgba(24, 28, 16, 0.16));
 }
 .catalog-custom-card {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   background: #FFFFFF;
-  border-radius: 20px;
-  padding: clamp(2rem, 3.2vw, 2.65rem) clamp(1.9rem, 3vw, 2.7rem) clamp(2rem, 3.2vw, 2.65rem) clamp(3.8rem, 5.4vw, 5.1rem);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.045);
+  border-radius: 18px;
+  padding: clamp(1.5rem, 2.3vw, 2.05rem) clamp(1.6rem, 2.6vw, 2.3rem) clamp(1.55rem, 2.3vw, 2.1rem) clamp(3.6rem, 5vw, 4.6rem);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
   text-align: left;
+  align-self: center;
+}
+.catalog-custom-card .mist-kicker {
+  font-size: 0.64rem;
+  letter-spacing: 0.09em;
+  margin-bottom: 0.2rem;
 }
 .catalog-custom-title {
-  font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  font-size: clamp(1.38rem, 2.2vw, 2rem);
   font-weight: 800;
   color: #1A1A18;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  margin: 0.35rem 0 0.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 0.15rem 0 0.55rem;
 }
 .catalog-custom-copy {
-  font-size: 0.88rem;
-  line-height: 1.65;
-  color: #54534E;
-  margin: 0 0 1.45rem;
-  text-align: justify;
+  font-size: clamp(0.76rem, 0.9vw, 0.84rem);
+  line-height: 1.56;
+  color: #5A5954;
+  margin: 0 0 1.15rem;
+  text-align: left;
+}
+.catalog-custom-card .btn-mist {
+  padding: 0.72rem 1.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
 }
 
 .ext-banner-panel {
@@ -1690,7 +1726,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ac') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261130ad') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3106,9 +3142,11 @@ button { cursor: pointer; }
   }
 
   .catalog-spaces-checkered-band {
-    background-image: none;
-    background-attachment: scroll;
     padding: 3rem 1.25rem;
+  }
+  .catalog-spaces-checkered-band::before,
+  .catalog-spaces-checkered-band::after {
+    display: none;
   }
   .catalog-spaces-top {
     grid-template-columns: 1fr;
@@ -3145,9 +3183,9 @@ button { cursor: pointer; }
   }
   .catalog-custom-sofa-wrap {
     order: -1;
-    margin-right: 0;
-    margin-bottom: -2.2rem;
+    margin: 0 auto -2.2rem;
     padding: 0 0.5rem;
+    justify-content: center;
   }
   .catalog-custom-sofa-wrap img {
     max-width: 380px;
