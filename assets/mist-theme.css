@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228d') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228e') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1502,7 +1502,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228d') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228e') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1601,7 +1601,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228d') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228e') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228d') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228e') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3903,7 +3903,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228d') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228e') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4083,7 +4083,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228d') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228e') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -4219,14 +4219,14 @@ html.mist-anim-ready :where(
   --mist-radius: 18px;
 }
 
-/* 1. BENTO GRID + GRADIENT MESH VERDE MIST + GLASS CÁLIDO (Furniture menú) */
+/* 1. BENTO GRID + GRADIENT MESH VERDE MIST + CRISTAL CÁLIDO (Furniture menú) */
 .mist-bento-section {
   padding: clamp(3.6rem, 6vw, 5.6rem) 1.25rem;
   background:
-    radial-gradient(circle at 12% 16%, rgba(45, 108, 76, 0.34), transparent 46%),
-    radial-gradient(circle at 86% 80%, rgba(217, 198, 178, 0.12), transparent 48%),
-    radial-gradient(circle at 60% 10%, rgba(207, 213, 220, 0.08), transparent 42%),
-    linear-gradient(160deg, #103A29 0%, #04241F 100%);
+    radial-gradient(circle at 18% 28%, rgba(217, 190, 156, 0.22), transparent 44%),
+    radial-gradient(circle at 82% 72%, rgba(196, 152, 108, 0.18), transparent 46%),
+    radial-gradient(circle at 52% 46%, rgba(42, 104, 74, 0.36), transparent 52%),
+    linear-gradient(155deg, #103A29 0%, #04241F 100%);
   color: #FFFFFF;
 }
 .mist-bento-wrap {
@@ -4360,7 +4360,7 @@ html.mist-anim-ready :where(
     inset -2px -2px 5px rgba(255, 255, 255, 0.75);
 }
 
-/* Celdas asimétricas del Bento Grid */
+/* Celdas asimétricas del Bento Grid con Glassmorphism de cristal cálido */
 .mist-bento-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -4374,22 +4374,37 @@ html.mist-anim-ready :where(
   gap: 14px;
   padding: 16px;
   border-radius: var(--mist-radius);
-  background: var(--mist-surface);
-  border: 1px solid rgba(27, 25, 23, 0.09);
-  box-shadow: 0 8px 24px rgba(27, 25, 23, 0.04);
-  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.25s ease;
+  background: linear-gradient(
+    145deg,
+    rgba(250, 244, 235, 0.17) 0%,
+    rgba(235, 223, 206, 0.09) 100%
+  );
+  border: 1px solid rgba(250, 242, 230, 0.28);
+  box-shadow:
+    0 18px 40px rgba(0, 12, 9, 0.28),
+    inset 0 1px 0 rgba(255, 250, 242, 0.34);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.25s ease, background 0.25s ease;
 }
 .mist-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(4, 36, 31, 0.22);
-  box-shadow: 0 16px 36px rgba(4, 36, 31, 0.09);
+  background: linear-gradient(
+    145deg,
+    rgba(250, 244, 235, 0.23) 0%,
+    rgba(235, 223, 206, 0.14) 100%
+  );
+  border-color: rgba(250, 242, 230, 0.46);
+  box-shadow:
+    0 24px 48px rgba(0, 12, 9, 0.36),
+    inset 0 1px 0 rgba(255, 250, 242, 0.48);
 }
 .mist-bento-media {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  background: var(--mist-paper);
+  background: rgba(10, 32, 24, 0.35);
 }
 .mist-bento-media--hero {
   aspect-ratio: 16 / 11;
@@ -4410,76 +4425,12 @@ html.mist-anim-ready :where(
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 4px 6px 6px;
+  padding: 6px 6px 6px;
 }
 .mist-card-hero {
   grid-column: span 2;
   grid-row: span 2;
-  background: linear-gradient(155deg, #174633 0%, #0C2E21 100%);
-  border: 1px solid rgba(218, 232, 220, 0.22);
-  box-shadow: 0 18px 40px rgba(0, 14, 10, 0.28);
 }
-.mist-card-hero:hover {
-  border-color: rgba(231, 223, 212, 0.42);
-  box-shadow: 0 22px 46px rgba(0, 14, 10, 0.36);
-}
-.mist-card-hero h3 {
-  color: #FFFFFF;
-}
-.mist-card-hero p {
-  color: rgba(235, 243, 236, 0.84);
-}
-.mist-card-hero .mist-link {
-  color: var(--sand);
-}
-.mist-card-hero .mist-link:hover {
-  color: #FFFFFF;
-}
-
-/* Tono verde salvia claro (Poltronas) */
-.mist-card--sage {
-  background: linear-gradient(160deg, #E3ECE2 0%, #D2E0D1 100%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 14px 32px rgba(0, 14, 10, 0.22);
-}
-.mist-card--sage:hover {
-  border-color: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 20px 38px rgba(0, 14, 10, 0.30);
-}
-.mist-card--sage h3 {
-  color: var(--forest);
-}
-.mist-card--sage p {
-  color: #344B3F;
-}
-.mist-card--sage .mist-link {
-  color: var(--forest);
-}
-
-/* Tono verde oliva musgo (Comedor) */
-.mist-card--olive {
-  background: linear-gradient(160deg, #4E6046 0%, #394933 100%);
-  border: 1px solid rgba(231, 223, 212, 0.22);
-  box-shadow: 0 14px 32px rgba(0, 14, 10, 0.24);
-}
-.mist-card--olive:hover {
-  border-color: rgba(231, 223, 212, 0.42);
-  box-shadow: 0 20px 40px rgba(0, 14, 10, 0.34);
-}
-.mist-card--olive h3 {
-  color: #FFFFFF;
-}
-.mist-card--olive p {
-  color: rgba(246, 243, 238, 0.86);
-}
-.mist-card--olive .mist-link {
-  color: var(--sand);
-}
-.mist-card--olive .mist-link:hover {
-  color: #FFFFFF;
-}
-
-/* Tono verde botella translúcido (Mascotas) */
 .mist-card-wide {
   grid-column: span 2;
   flex-direction: row;
@@ -4487,30 +4438,16 @@ html.mist-anim-ready :where(
   justify-content: space-between;
   padding: 24px 26px;
   gap: 20px;
-  background: linear-gradient(125deg, rgba(28, 79, 57, 0.88), rgba(13, 47, 34, 0.94));
-  border: 1px solid rgba(231, 223, 212, 0.24);
-  box-shadow: 0 16px 36px rgba(0, 14, 10, 0.26);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-.mist-card-wide:hover {
-  border-color: rgba(231, 223, 212, 0.44);
-  box-shadow: 0 20px 42px rgba(0, 14, 10, 0.34);
-}
-.mist-card-wide h3 {
-  color: #FFFFFF;
-}
-.mist-card-wide p {
-  color: rgba(235, 243, 236, 0.84);
 }
 .mist-card-wide .mist-glass-tag {
-  color: var(--sand);
-  background: rgba(231, 223, 212, 0.14);
-  border-color: rgba(231, 223, 212, 0.26);
+  color: #FFF8EE;
+  background: rgba(250, 242, 230, 0.16);
+  border-color: rgba(250, 242, 230, 0.32);
 }
 .mist-card-wide .mist-btn {
-  background: var(--sand);
+  background: #F4ECE1;
   color: var(--forest);
+  box-shadow: 0 8px 20px rgba(0, 12, 9, 0.22);
 }
 .mist-card-wide .mist-btn:hover {
   background: #FFFFFF;
@@ -4579,7 +4516,7 @@ html.mist-anim-ready :where(
   margin: 0;
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--forest);
+  color: #FFFFFF;
   line-height: 1.22;
 }
 .mist-card-hero h3 {
@@ -4587,12 +4524,12 @@ html.mist-anim-ready :where(
 }
 .mist-card p {
   margin: 0;
-  color: var(--mist-muted);
+  color: rgba(248, 243, 235, 0.90);
   font-size: 0.88rem;
   line-height: 1.55;
 }
 .mist-link {
-  color: var(--forest);
+  color: #F0DFC8;
   font-weight: 700;
   font-size: 0.84rem;
   text-decoration: none;
@@ -4600,7 +4537,7 @@ html.mist-anim-ready :where(
 }
 .mist-link:hover,
 .mist-link:focus-visible {
-  color: var(--terra);
+  color: #FFFFFF;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
@@ -4627,8 +4564,9 @@ html.mist-anim-ready :where(
   .mist-glass-best-pill {
     background: var(--mist-paper);
   }
-  .mist-glass-chip {
-    background: #14402E;
+  .mist-glass-chip,
+  .mist-card {
+    background: #173E2F;
   }
 }
 
