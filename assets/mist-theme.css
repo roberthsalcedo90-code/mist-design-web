@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228c') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228d') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1502,7 +1502,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228c') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228d') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1601,7 +1601,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228c') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228d') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228c') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228d') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3903,7 +3903,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228c') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228d') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4083,7 +4083,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228c') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228d') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -4415,10 +4415,71 @@ html.mist-anim-ready :where(
 .mist-card-hero {
   grid-column: span 2;
   grid-row: span 2;
-  background:
-    linear-gradient(160deg, rgba(27, 25, 23, 0.03), rgba(207, 213, 220, 0.26)),
-    var(--mist-surface);
+  background: linear-gradient(155deg, #174633 0%, #0C2E21 100%);
+  border: 1px solid rgba(218, 232, 220, 0.22);
+  box-shadow: 0 18px 40px rgba(0, 14, 10, 0.28);
 }
+.mist-card-hero:hover {
+  border-color: rgba(231, 223, 212, 0.42);
+  box-shadow: 0 22px 46px rgba(0, 14, 10, 0.36);
+}
+.mist-card-hero h3 {
+  color: #FFFFFF;
+}
+.mist-card-hero p {
+  color: rgba(235, 243, 236, 0.84);
+}
+.mist-card-hero .mist-link {
+  color: var(--sand);
+}
+.mist-card-hero .mist-link:hover {
+  color: #FFFFFF;
+}
+
+/* Tono verde salvia claro (Poltronas) */
+.mist-card--sage {
+  background: linear-gradient(160deg, #E3ECE2 0%, #D2E0D1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 14, 10, 0.22);
+}
+.mist-card--sage:hover {
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 20px 38px rgba(0, 14, 10, 0.30);
+}
+.mist-card--sage h3 {
+  color: var(--forest);
+}
+.mist-card--sage p {
+  color: #344B3F;
+}
+.mist-card--sage .mist-link {
+  color: var(--forest);
+}
+
+/* Tono verde oliva musgo (Comedor) */
+.mist-card--olive {
+  background: linear-gradient(160deg, #4E6046 0%, #394933 100%);
+  border: 1px solid rgba(231, 223, 212, 0.22);
+  box-shadow: 0 14px 32px rgba(0, 14, 10, 0.24);
+}
+.mist-card--olive:hover {
+  border-color: rgba(231, 223, 212, 0.42);
+  box-shadow: 0 20px 40px rgba(0, 14, 10, 0.34);
+}
+.mist-card--olive h3 {
+  color: #FFFFFF;
+}
+.mist-card--olive p {
+  color: rgba(246, 243, 238, 0.86);
+}
+.mist-card--olive .mist-link {
+  color: var(--sand);
+}
+.mist-card--olive .mist-link:hover {
+  color: #FFFFFF;
+}
+
+/* Tono verde botella translúcido (Mascotas) */
 .mist-card-wide {
   grid-column: span 2;
   flex-direction: row;
@@ -4426,9 +4487,34 @@ html.mist-anim-ready :where(
   justify-content: space-between;
   padding: 24px 26px;
   gap: 20px;
-  background:
-    linear-gradient(120deg, rgba(246, 243, 238, 0.85), rgba(255, 255, 255, 0.98)),
-    var(--mist-surface);
+  background: linear-gradient(125deg, rgba(28, 79, 57, 0.88), rgba(13, 47, 34, 0.94));
+  border: 1px solid rgba(231, 223, 212, 0.24);
+  box-shadow: 0 16px 36px rgba(0, 14, 10, 0.26);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mist-card-wide:hover {
+  border-color: rgba(231, 223, 212, 0.44);
+  box-shadow: 0 20px 42px rgba(0, 14, 10, 0.34);
+}
+.mist-card-wide h3 {
+  color: #FFFFFF;
+}
+.mist-card-wide p {
+  color: rgba(235, 243, 236, 0.84);
+}
+.mist-card-wide .mist-glass-tag {
+  color: var(--sand);
+  background: rgba(231, 223, 212, 0.14);
+  border-color: rgba(231, 223, 212, 0.26);
+}
+.mist-card-wide .mist-btn {
+  background: var(--sand);
+  color: var(--forest);
+}
+.mist-card-wide .mist-btn:hover {
+  background: #FFFFFF;
+  color: var(--forest);
 }
 
 /* 2. GLASSMORPHISM CÁLIDO (Pills sobre foto en Bento, Lo Cromos y Lo más vendido) */
@@ -4570,7 +4656,7 @@ html.mist-anim-ready :where(
     radial-gradient(circle at 50% 90%, rgba(250, 247, 242, 0.65), transparent 52%);
 }
 
-/* 5. PARALLAX 2 CAPAS (Transición Tendencia · Acero Cromado -> Nuestros servicios) */
+/* 5. PARALLAX DE PROFUNDIDAD INTERNA (Marcos alineados + desplazamiento interno suave) */
 .chrome-parallax-section {
   overflow: clip;
 }
@@ -4579,16 +4665,26 @@ html.mist-anim-ready :where(
   aspect-ratio: 4 / 5;
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid rgba(27, 25, 23, 0.09);
-  box-shadow: 0 12px 30px rgba(4, 36, 31, 0.07);
+  border: 1px solid rgba(4, 36, 31, 0.12);
+  box-shadow: 0 14px 34px rgba(4, 36, 31, 0.08);
+}
+.chrome-parallax-inner {
+  position: absolute;
+  inset: -8% 0;
+  width: 100%;
+  height: 116%;
   will-change: transform;
 }
 .chrome-photo-frame--studio {
-  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EFEAE2 100%);
+  background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #E7E0D5 100%);
+}
+.chrome-photo-frame--studio .chrome-parallax-inner {
+  inset: -4% 0;
+  height: 108%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 1.2rem 3.5rem;
+  padding: 0.9rem 0.75rem 2.6rem;
 }
 .chrome-photo-frame--studio img {
   display: block;
@@ -4602,7 +4698,7 @@ html.mist-anim-ready :where(
 .chrome-photo-frame--editorial img {
   display: block;
   width: 100%;
-  height: 112%;
+  height: 108%;
   object-fit: cover;
   object-position: center top;
 }
@@ -5065,8 +5161,8 @@ body.pdp-body-mesh {
     grid-template-columns: 1fr 1fr;
     gap: 0.75rem;
   }
-  .chrome-photo-frame--studio {
-    padding: 0.9rem 0.75rem 2.6rem;
+  .chrome-photo-frame--studio .chrome-parallax-inner {
+    padding: 0.65rem 0.55rem 2.2rem;
   }
   .mist-photo-glass-pill {
     font-size: 0.62rem;
