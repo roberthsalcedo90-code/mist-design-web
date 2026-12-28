@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog e Inspiración para transformar tus espacios | MIST DESIGN</title>
   <meta name="description" content="Vive Mist: guías de diseño mid-century, tendencia cromo, iluminación cálida, proyectos Wild Chair y Walnut Table en Colombia." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228e" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228f" />
 </head>
 <body>
 
@@ -13,7 +13,7 @@
   <section class="blog-vive-hero" aria-label="MIST — Tu espacio para inspirarte y crear">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="blog-hero-inner">
-      <img src="assets/img/banner-blog-art.png?v=20261228e" alt="MIST — Tu espacio para inspirarte y crear" class="blog-hero-art">
+      <img src="assets/img/banner-blog-art.png?v=20261228f" alt="MIST — Tu espacio para inspirarte y crear" class="blog-hero-art">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
@@ -120,12 +120,66 @@
             <span style="font-size:1.35rem; font-weight:700; color:var(--forest);">agenda tu</span>
             <span class="font-bimbo" style="font-size:3rem; color:var(--forest); margin-left:0.25rem; line-height:0.9;">Cita</span>
           </div>
-          <form class="cita-blob-form" id="blogCitaForm">
-            <input class="mist-input" type="text" required id="bcNombre" placeholder="Nombre *">
-            <input class="mist-input" type="email" required id="bcEmail" placeholder="Correo *">
-            <input class="mist-input" type="tel" required id="bcTel" placeholder="Celular *">
-            <textarea class="mist-input" rows="3" required id="bcMsg" placeholder="Mensaje *"></textarea>
-            <button type="submit" class="btn-mist" style="background:#3E563F; border-color:#3E563F; width:140px; margin:0.3rem auto 0;">Enviar</button>
+          <form class="cita-blob-form oqps-form oqps-theme-forest" id="blogCitaForm" data-mist-oqps="true" novalidate aria-label="Agenda tu cita paso a paso">
+            <div class="oqps-header">
+              <div class="oqps-meta-row">
+                <span class="oqps-step-badge">Pregunta 1 de 4</span>
+                <div class="oqps-dots" role="navigation" aria-label="Progreso de reserva"></div>
+              </div>
+              <progress class="oqps-native-progress visually-hidden" value="1" max="4"></progress>
+              <div class="oqps-progress-track" aria-hidden="true"><div class="oqps-progress-fill"></div></div>
+            </div>
+
+            <div class="oqps-stage">
+              <div class="oqps-step">
+                <span class="oqps-q-num">01 · Bienvenida</span>
+                <label class="oqps-question" for="bcNombre">¿Cómo te llamas? <span style="color:var(--sand);" aria-hidden="true">*</span></label>
+                <span class="oqps-hint" id="bcNombreHint">Para personalizar tu sesión de 40 minutos.</span>
+                <input class="oqps-input" type="text" required id="bcNombre" name="nombre" autocomplete="name" enterkeyhint="next" aria-describedby="bcNombreHint" data-error="bcNombreErr" placeholder="Tu nombre">
+                <div class="oqps-error" id="bcNombreErr"><span role="img" aria-label="Error">⚠</span> Por favor escribe tu nombre.</div>
+              </div>
+
+              <div class="oqps-step" hidden>
+                <span class="oqps-q-num">02 · Confirmación</span>
+                <label class="oqps-question" for="bcEmail">¿A qué correo te escribimos? <span style="color:var(--sand);" aria-hidden="true">*</span></label>
+                <span class="oqps-hint" id="bcEmailHint">Enviaremos allí tus opciones de acabados y medidas.</span>
+                <input class="oqps-input" type="email" required id="bcEmail" name="correo" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="bcEmailHint" data-error="bcEmailErr" placeholder="correo@ejemplo.com">
+                <div class="oqps-error" id="bcEmailErr"><span role="img" aria-label="Error">⚠</span> Ingresa un correo electrónico válido.</div>
+              </div>
+
+              <div class="oqps-step" hidden>
+                <span class="oqps-q-num">03 · WhatsApp</span>
+                <label class="oqps-question" for="bcTel">¿Cuál es tu número de celular? <span style="color:var(--sand);" aria-hidden="true">*</span></label>
+                <span class="oqps-hint" id="bcTelHint">Para confirmar fecha y hora de tu cita.</span>
+                <input class="oqps-input" type="tel" required id="bcTel" name="celular" autocomplete="tel" inputmode="tel" enterkeyhint="next" aria-describedby="bcTelHint" data-error="bcTelErr" placeholder="+57 300 000 0000">
+                <div class="oqps-error" id="bcTelErr"><span role="img" aria-label="Error">⚠</span> Ingresa tu número de celular.</div>
+              </div>
+
+              <div class="oqps-step" hidden>
+                <span class="oqps-q-num">04 · Tu espacio</span>
+                <div class="oqps-recap" aria-hidden="true"></div>
+                <label class="oqps-question" for="bcMsg">¿Qué pieza o espacio quieres diseñar? <span style="color:var(--sand);" aria-hidden="true">*</span></label>
+                <span class="oqps-hint" id="bcMsgHint">Cuéntanos si prefieres cita virtual o presencial en Bogotá.</span>
+                <textarea class="oqps-input" rows="3" required id="bcMsg" name="mensaje" enterkeyhint="done" aria-describedby="bcMsgHint" data-error="bcMsgErr" placeholder="Ej. Comedor en Flor Morado para 6 puestos..."></textarea>
+                <div class="oqps-error" id="bcMsgErr"><span role="img" aria-label="Error">⚠</span> Cuéntanos brevemente sobre tu espacio antes de agendar.</div>
+              </div>
+            </div>
+
+            <div class="oqps-actions">
+              <button type="button" class="oqps-btn-back" hidden>&larr; Anterior</button>
+              <div class="oqps-actions-right">
+                <span class="oqps-kbd-hint">Pulsa <kbd>Enter ↵</kbd></span>
+                <button type="button" class="oqps-btn-next">Continuar &rarr;</button>
+                <button type="submit" class="oqps-btn-submit" hidden>Agendar por WhatsApp &rarr;</button>
+              </div>
+            </div>
+
+            <div class="oqps-done" hidden>
+              <div class="oqps-done-icon" aria-hidden="true">&#10003;</div>
+              <h3>¡Cita lista en WhatsApp!</h3>
+              <p>Nuestro equipo ya recibió el detalle de tu proyecto para coordinar tu sesión.</p>
+              <button type="button" class="oqps-btn-back oqps-btn-reset">Agendar otra cita</button>
+            </div>
           </form>
           <div class="cita-pebble-dots" aria-hidden="true"><span></span><span></span></div>
         </div>
@@ -159,8 +213,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261228e"></script>
-  <script src="assets/mist-app.js?v=20261228e"></script>
+  <script src="data/mist-catalog.js?v=20261228f"></script>
+  <script src="assets/mist-app.js?v=20261228f"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -232,11 +286,10 @@
         </a>
       `).join('');
 
-      // 5. Formulario Agenda tu Cita -> WhatsApp
-      document.getElementById('blogCitaForm').addEventListener('submit', function (e) {
-        e.preventDefault();
+      // 5. Formulario Agenda tu Cita -> WhatsApp (One Question Per Screen)
+      document.getElementById('blogCitaForm').addEventListener('mist:oqps-submit', function () {
         const msg = `Hola Mist Design! Agenda cita desde Blog:%0A• Nombre: ${encodeURIComponent(document.getElementById('bcNombre').value)}%0A• Correo: ${encodeURIComponent(document.getElementById('bcEmail').value)}%0A• Celular: ${encodeURIComponent(document.getElementById('bcTel').value)}%0A• Mensaje: ${encodeURIComponent(document.getElementById('bcMsg').value)}`;
-        window.open(`https://wa.me/573114445233?text=${msg}`, '_blank');
+        window.open(`https://wa.me/573114445233?text=${msg}`, '_blank', 'noopener');
         MistApp.toast('Abriendo WhatsApp para agendar tu cita');
       });
     })();

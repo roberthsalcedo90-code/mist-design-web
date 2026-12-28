@@ -6,9 +6,11 @@
   <title>Contacto &amp; Showrooms | MIST DESIGN</title>
   <meta name="description" content="Contáctanos hoy mismo en MIST DESIGN. Agenda tu cita previa en Bogotá, explora piezas disponibles, reseñas y preguntas frecuentes.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228e">
-  <script defer src="data/mist-catalog.js?v=20261228e"></script>
-  <script defer src="assets/mist-app.js?v=20261228e"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228f">
+  <script defer src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+  <script defer src="data/mist-catalog.js?v=20261228f"></script>
+  <script defer src="assets/mist-app.js?v=20261228f"></script>
 </head>
 <body data-page="contacto">
   <div id="mistHeader"></div>
@@ -24,20 +26,58 @@
 
         <div class="contacto-hero-grid mist-parallax-stage">
           <div class="contacto-form-card">
-            <form id="contactoMainForm" onsubmit="return submitContactoForm(event)">
-              <div class="contacto-field">
-                <label for="cNombre">Nombre completo <span style="color:#882407;">*</span></label>
-                <input id="cNombre" type="text" required placeholder="Tu nombre o empresa">
+            <form id="contactoMainForm" class="oqps-form" data-mist-oqps="true" novalidate aria-label="Formulario de contacto paso a paso">
+              <div class="oqps-header">
+                <div class="oqps-meta-row">
+                  <span class="oqps-step-badge">Pregunta 1 de 3</span>
+                  <div class="oqps-dots" role="navigation" aria-label="Progreso del formulario"></div>
+                </div>
+                <progress class="oqps-native-progress visually-hidden" value="1" max="3"></progress>
+                <div class="oqps-progress-track" aria-hidden="true"><div class="oqps-progress-fill"></div></div>
               </div>
-              <div class="contacto-field">
-                <label for="cCorreo">Correo electrónico <span style="color:#882407;">*</span></label>
-                <input id="cCorreo" type="email" required placeholder="correo@ejemplo.com">
+
+              <div class="oqps-stage">
+                <div class="oqps-step">
+                  <span class="oqps-q-num">01 · Empecemos</span>
+                  <label class="oqps-question" for="cNombre">¿Cómo te llamas? <span style="color:#882407;" aria-hidden="true">*</span></label>
+                  <span class="oqps-hint" id="cNombreHint">Tu nombre o el de tu estudio / empresa.</span>
+                  <input class="oqps-input" id="cNombre" name="nombre" type="text" required autocomplete="name" enterkeyhint="next" aria-describedby="cNombreHint" data-error="cNombreErr" placeholder="Ej. Laura Gómez">
+                  <div class="oqps-error" id="cNombreErr"><span role="img" aria-label="Error">⚠</span> Por favor escribe tu nombre para continuar.</div>
+                </div>
+
+                <div class="oqps-step" hidden>
+                  <span class="oqps-q-num">02 · Contacto</span>
+                  <label class="oqps-question" for="cCorreo">¿Cuál es tu correo electrónico? <span style="color:#882407;" aria-hidden="true">*</span></label>
+                  <span class="oqps-hint" id="cCorreoHint">Te enviaremos propuestas y seguimiento a esta dirección.</span>
+                  <input class="oqps-input" id="cCorreo" name="correo" type="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="cCorreoHint" data-error="cCorreoErr" placeholder="correo@ejemplo.com">
+                  <div class="oqps-error" id="cCorreoErr"><span role="img" aria-label="Error">⚠</span> Ingresa un correo electrónico válido (ejemplo@dominio.com).</div>
+                </div>
+
+                <div class="oqps-step" hidden>
+                  <span class="oqps-q-num">03 · Tu espacio</span>
+                  <div class="oqps-recap" aria-hidden="true"></div>
+                  <label class="oqps-question" for="cMensaje">Cuéntanos sobre tu mueble o proyecto ideal <span style="color:#882407;" aria-hidden="true">*</span></label>
+                  <span class="oqps-hint" id="cMensajeHint">Comparte pieza de interés, medidas aproximadas o colores que imaginas.</span>
+                  <textarea class="oqps-input" id="cMensaje" name="mensaje" required enterkeyhint="done" aria-describedby="cMensajeHint" data-error="cMensajeErr" placeholder="Ej. Busco un sofá Bellini en tela verde oliva de 2.40 m..."></textarea>
+                  <div class="oqps-error" id="cMensajeErr"><span role="img" aria-label="Error">⚠</span> Cuéntanos brevemente qué tienes en mente antes de enviar.</div>
+                </div>
               </div>
-              <div class="contacto-field">
-                <label for="cMensaje">Mensaje <span style="color:#882407;">*</span></label>
-                <textarea id="cMensaje" required placeholder="Cuéntanos sobre el mueble, medidas o proyecto que tienes en mente..."></textarea>
+
+              <div class="oqps-actions">
+                <button type="button" class="oqps-btn-back" hidden>&larr; Anterior</button>
+                <div class="oqps-actions-right">
+                  <span class="oqps-kbd-hint">Pulsa <kbd>Enter ↵</kbd></span>
+                  <button type="button" class="oqps-btn-next">Continuar &rarr;</button>
+                  <button type="submit" class="oqps-btn-submit" hidden>Enviar por WhatsApp &rarr;</button>
+                </div>
               </div>
-              <button type="submit" class="contacto-submit-btn">Enviar</button>
+
+              <div class="oqps-done" hidden>
+                <div class="oqps-done-icon" aria-hidden="true">&#10003;</div>
+                <h3>¡Listo! Abrimos WhatsApp</h3>
+                <p>Tu consulta ya está preparada para Paola y nuestro equipo de diseño en Bogotá.</p>
+                <button type="button" class="oqps-btn-back oqps-btn-reset">Enviar otra consulta</button>
+              </div>
             </form>
           </div>
 
@@ -173,13 +213,31 @@
           </div>
         </div>
 
-        <iframe
-          class="ubicacion-map-frame"
-          title="Mapa de ubicación MIST DESIGN Bogotá"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=Carrera%2023%20%2372A-61%2C%20Bogot%C3%A1%2C%20Colombia&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
-        </iframe>
+        <div class="mist-map-shell" aria-label="Mapa interactivo con estilo personalizado MIST DESIGN Bogotá">
+          <div class="mist-map-theme-bar" role="group" aria-label="Estilo visual del mapa">
+            <button type="button" class="mist-map-theme-btn is-active" data-map-theme="editorial">Editorial Mist</button>
+            <button type="button" class="mist-map-theme-btn" data-map-theme="forest">Verde Bosque</button>
+          </div>
+
+          <div id="mistCustomMap" class="mist-map-canvas" role="region" aria-label="Ubicación MIST DESIGN: Carrera 23 #72A-61, Bogotá"></div>
+
+          <iframe
+            id="mistMapFallback"
+            class="mist-map-fallback"
+            hidden
+            title="Mapa de ubicación MIST DESIGN Bogotá"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Carrera%2023%20%2372A-61%2C%20Bogot%C3%A1%2C%20Colombia&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
+          </iframe>
+
+          <div class="mist-map-card">
+            <span class="mist-map-card-kicker">TALLER &amp; SHOWROOM · BOGOTÁ</span>
+            <h3>Carrera 23 #72A-61</h3>
+            <p>Atención con cita previa · Lunes a sábados de 8:00 am a 6:00 pm.</p>
+            <a class="mist-map-card-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+23+%2372A-61%2C+Bogot%C3%A1%2C+Colombia" target="_blank" rel="noopener">Cómo llegar en Google Maps &rarr;</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -269,20 +327,177 @@
   <div id="mistFooter"></div>
 
   <script>
-    function submitContactoForm(e) {
-      e.preventDefault();
-      const nombre = document.getElementById('cNombre').value.trim();
-      const correo = document.getElementById('cCorreo').value.trim();
-      const msg = document.getElementById('cMensaje').value.trim();
-      const txt = `Hola Mist Design, soy ${nombre} (${correo}). Consulta desde web: ${msg}`;
-      if (window.MistApp && typeof MistApp.toast === 'function') {
-        MistApp.toast('Abriendo WhatsApp con tu mensaje para Paola...');
+    function initMistBrandMap() {
+      const container = document.getElementById('mistCustomMap');
+      const fallback = document.getElementById('mistMapFallback');
+      const themeBtns = document.querySelectorAll('.mist-map-theme-btn');
+      if (!container) return;
+
+      const showFallback = () => {
+        container.hidden = true;
+        if (fallback) fallback.hidden = false;
+        const bar = document.querySelector('.mist-map-theme-bar');
+        if (bar) bar.hidden = true;
+      };
+
+      if (typeof window.maplibregl === 'undefined') {
+        showFallback();
+        return;
       }
-      window.open('https://wa.me/573114445233?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-      return false;
+
+      const MIST_LNG_LAT = [-74.065897, 4.663679];
+      let currentTheme = 'editorial';
+
+      const PALETTES = {
+        editorial: {
+          bg: '#F4EFE7',
+          land: '#EFE9DE',
+          park: '#BFD0BC',
+          wood: '#AEC3AB',
+          water: '#7EA8B1',
+          building: '#E5DCCF',
+          buildingOutline: '#D6C8B6',
+          roadMinor: '#FFFFFF',
+          roadCasing: '#E2D8C8',
+          roadSecondary: '#E7D8C5',
+          roadPrimary: '#C67B59',
+          roadMotorway: '#882407',
+          text: '#04241F',
+          halo: '#F6F3EE'
+        },
+        forest: {
+          bg: '#09241C',
+          land: '#0D2F24',
+          park: '#164632',
+          wood: '#1C543C',
+          water: '#214D58',
+          building: '#133C2E',
+          buildingOutline: '#1E523F',
+          roadMinor: '#1C4E3C',
+          roadCasing: '#0A281F',
+          roadSecondary: '#2A634C',
+          roadPrimary: '#A34828',
+          roadMotorway: '#C86D4A',
+          text: '#F2EAE0',
+          halo: '#04241F'
+        }
+      };
+
+      const applyBrandPalette = (map, themeKey) => {
+        const P = PALETTES[themeKey] || PALETTES.editorial;
+        const style = map.getStyle();
+        if (!style || !Array.isArray(style.layers)) return;
+
+        const safeSet = (id, prop, val) => {
+          try { map.setPaintProperty(id, prop, val); } catch (_) {}
+        };
+
+        style.layers.forEach(layer => {
+          const id = (layer.id || '').toLowerCase();
+          const type = layer.type;
+
+          if (type === 'background') {
+            safeSet(layer.id, 'background-color', P.bg);
+          } else if (type === 'fill') {
+            if (/water|river|lake|ocean/.test(id)) {
+              safeSet(layer.id, 'fill-color', P.water);
+            } else if (/park|grass|green|garden|recreation|cemetery/.test(id)) {
+              safeSet(layer.id, 'fill-color', P.park);
+            } else if (/wood|forest/.test(id)) {
+              safeSet(layer.id, 'fill-color', P.wood);
+            } else if (/building/.test(id)) {
+              safeSet(layer.id, 'fill-color', P.building);
+              safeSet(layer.id, 'fill-outline-color', P.buildingOutline);
+            } else if (/land|residential|industrial|commercial|aerodrome|glacier/.test(id)) {
+              safeSet(layer.id, 'fill-color', P.land);
+            }
+          } else if (type === 'fill-extrusion' && /building/.test(id)) {
+            safeSet(layer.id, 'fill-extrusion-color', P.building);
+          } else if (type === 'line') {
+            if (/water|river|stream/.test(id)) {
+              safeSet(layer.id, 'line-color', P.water);
+            } else if (/casing/.test(id)) {
+              safeSet(layer.id, 'line-color', P.roadCasing);
+            } else if (/motorway|trunk/.test(id)) {
+              safeSet(layer.id, 'line-color', P.roadMotorway);
+            } else if (/primary/.test(id)) {
+              safeSet(layer.id, 'line-color', P.roadPrimary);
+            } else if (/secondary|tertiary/.test(id)) {
+              safeSet(layer.id, 'line-color', P.roadSecondary);
+            } else if (/road|street|highway|service|path|track|minor|link|bridge|tunnel/.test(id)) {
+              safeSet(layer.id, 'line-color', P.roadMinor);
+            } else if (/boundary|border/.test(id)) {
+              safeSet(layer.id, 'line-color', P.roadPrimary);
+            }
+          } else if (type === 'symbol') {
+            safeSet(layer.id, 'text-color', P.text);
+            safeSet(layer.id, 'text-halo-color', P.halo);
+            safeSet(layer.id, 'text-halo-width', 1.4);
+          }
+        });
+      };
+
+      try {
+        const map = new maplibregl.Map({
+          container,
+          style: 'https://tiles.openfreemap.org/styles/positron',
+          center: MIST_LNG_LAT,
+          zoom: 15.2,
+          pitch: 24,
+          attributionControl: false
+        });
+
+        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+
+        map.on('style.load', () => {
+          applyBrandPalette(map, currentTheme);
+        });
+
+        map.on('error', () => {
+          if (!map.isStyleLoaded()) showFallback();
+        });
+
+        // Pin personalizado con colores de la marca MIST
+        const pinEl = document.createElement('div');
+        pinEl.className = 'mist-map-pin';
+        pinEl.setAttribute('role', 'img');
+        pinEl.setAttribute('aria-label', 'MIST DESIGN Bogotá — Carrera 23 #72A-61');
+        pinEl.innerHTML = '<span class="mist-map-pin-pulse"></span><span class="mist-map-pin-core"><span>M</span></span>';
+
+        new maplibregl.Marker({ element: pinEl, anchor: 'bottom' })
+          .setLngLat(MIST_LNG_LAT)
+          .addTo(map);
+
+        pinEl.addEventListener('click', () => {
+          map.flyTo({ center: MIST_LNG_LAT, zoom: 16, speed: 0.9 });
+        });
+
+        themeBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentTheme = btn.dataset.mapTheme || 'editorial';
+            themeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+            applyBrandPalette(map, currentTheme);
+          });
+        });
+      } catch (_) {
+        showFallback();
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+      initMistBrandMap();
+
+      document.getElementById('contactoMainForm')?.addEventListener('mist:oqps-submit', () => {
+        const nombre = document.getElementById('cNombre').value.trim();
+        const correo = document.getElementById('cCorreo').value.trim();
+        const msg = document.getElementById('cMensaje').value.trim();
+        const txt = `Hola Mist Design, soy ${nombre} (${correo}). Consulta desde web: ${msg}`;
+        if (window.MistApp && typeof MistApp.toast === 'function') {
+          MistApp.toast('Abriendo WhatsApp con tu mensaje para Paola...');
+        }
+        window.open('https://wa.me/573114445233?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+      });
       const DATA = window.MIST_DATA;
       const prodsEl = document.getElementById('contactoProdsGrid');
       const pagerEl = document.getElementById('contactoPager');

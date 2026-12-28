@@ -665,10 +665,261 @@
     stages.forEach(stage => io.observe(stage));
   }
 
+  // Formularios One Question Per Screen (accesibles, validación tras interacción y soporte Enter/IME)
+  function initOneQuestionForms() {
+    const forms = document.querySelectorAll('form[data-mist-oqps="true"]');
+    if (!forms.length) return;
+
+    let announcer = document.getElementById('mistFormAnnouncer');
+    if (!announcer) {
+      announcer = document.createElement('div');
+      announcer.id = 'mistFormAnnouncer';
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.className = 'visually-hidden';
+      document.body.appendChild(announcer);
+    }
+
+    const announce = (text) => {
+      announcer.textContent = '';
+      setTimeout(() => { announcer.textContent = text; }, 80);
+    };
+
+    const linkError = (el, shown) => {
+      const errorId = el.dataset.error;
+      if (!errorId) return;
+      const errEl = document.getElementById(errorId);
+      if (errEl) errEl.classList.toggle('is-visible', shown);
+      const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    };
+
+    const validateField = (el, forceShow = false) => {
+      if (!el || typeof el.checkValidity !== 'function') return true;
+      const valid = el.validity.valid && (el.value.trim().length > 0 || !el.required);
+      if (!valid && forceShow) {
+        el.classList.add('user-invalid-fallback');
+        el.setAttribute('aria-invalid', 'true');
+        linkError(el, true);
+        const errEl = el.dataset.error ? document.getElementById(el.dataset.error) : null;
+        if (errEl) announce(errEl.textContent.trim());
+      } else if (valid) {
+        el.classList.remove('user-invalid-fallback');
+        el.setAttribute('aria-invalid', 'false');
+        linkError(el, false);
+      }
+      return valid;
+    };
+
+    forms.forEach(form => {
+      const steps = Array.from(form.querySelectorAll('.oqps-step'));
+      if (!steps.length) return;
+
+      const total = steps.length;
+      let idx = 0;
+      let highestReached = 0;
+
+      const badge = form.querySelector('.oqps-step-badge');
+      const fill = form.querySelector('.oqps-progress-fill');
+      const nativeProgress = form.querySelector('progress.oqps-native-progress');
+      const dotsWrap = form.querySelector('.oqps-dots');
+      const backBtn = form.querySelector('.oqps-btn-back');
+      const nextBtn = form.querySelector('.oqps-btn-next');
+      const submitBtn = form.querySelector('.oqps-btn-submit');
+      const kbdHint = form.querySelector('.oqps-kbd-hint');
+      const donePanel = form.querySelector('.oqps-done');
+      const stage = form.querySelector('.oqps-stage');
+      const actions = form.querySelector('.oqps-actions');
+      const header = form.querySelector('.oqps-header');
+      const recapBox = form.querySelector('.oqps-recap');
+
+      // Inicializar aria-invalid="false" en todos los controles
+      form.querySelectorAll('input, select, textarea').forEach(el => {
+        el.setAttribute('aria-invalid', 'false');
+        el.addEventListener('input', () => {
+          if (el.getAttribute('aria-invalid') === 'true' || el.classList.contains('user-invalid-fallback')) {
+            validateField(el, false);
+          }
+        });
+        el.addEventListener('blur', () => {
+          if (el.value.trim().length > 0) {
+            validateField(el, true);
+          }
+        });
+      });
+
+      const updateRecap = () => {
+        if (!recapBox) return;
+        const chips = [];
+        steps.slice(0, -1).forEach(st => {
+          const inp = st.querySelector('input, select, textarea');
+          if (inp && inp.value.trim()) {
+            const val = inp.value.trim();
+            chips.push(`<span class="oqps-recap-chip">${val.length > 26 ? val.slice(0, 26) + '…' : val}</span>`);
+          }
+        });
+        recapBox.innerHTML = chips.join('');
+      };
+
+      const renderDots = () => {
+        if (!dotsWrap) return;
+        dotsWrap.innerHTML = steps.map((_, i) => {
+          const cls = i === idx ? 'is-current' : (i < idx ? 'is-done' : '');
+          const disabled = i > highestReached ? 'disabled' : '';
+          const ariaCur = i === idx ? 'aria-current="step"' : '';
+          return `<button type="button" class="oqps-dot ${cls}" data-step="${i}" ${disabled} ${ariaCur} aria-label="Ir a pregunta ${i + 1} de ${total}"></button>`;
+        }).join('');
+      };
+
+      const showStep = (newIdx, shouldFocus = false) => {
+        idx = Math.max(0, Math.min(total - 1, newIdx));
+        if (idx > highestReached) highestReached = idx;
+
+        steps.forEach((step, i) => {
+          step.hidden = i !== idx;
+        });
+
+        const pct = Math.round(((idx + 1) / total) * 100);
+        if (fill) fill.style.width = `${pct}%`;
+        if (nativeProgress) {
+          nativeProgress.max = total;
+          nativeProgress.value = idx + 1;
+        }
+        if (badge) badge.textContent = `Pregunta ${idx + 1} de ${total}`;
+        if (backBtn) backBtn.hidden = idx === 0;
+        const isLast = idx === total - 1;
+        if (nextBtn) nextBtn.hidden = isLast;
+        if (submitBtn) submitBtn.hidden = !isLast;
+
+        const activeInput = steps[idx].querySelector('input, select, textarea');
+        if (kbdHint) {
+          const isTa = activeInput && activeInput.tagName === 'TEXTAREA';
+          kbdHint.innerHTML = isTa
+            ? 'Pulsa <kbd>Ctrl</kbd> + <kbd>Enter</kbd>'
+            : 'Pulsa <kbd>Enter ↵</kbd>';
+        }
+        if (isLast) updateRecap();
+        renderDots();
+
+        if (shouldFocus && activeInput) {
+          setTimeout(() => {
+            try { activeInput.focus({ preventScroll: true }); } catch (_) { activeInput.focus(); }
+          }, 40);
+        }
+      };
+
+      const tryAdvance = () => {
+        const activeInput = steps[idx].querySelector('input, select, textarea');
+        if (activeInput && !validateField(activeInput, true)) {
+          activeInput.focus();
+          return false;
+        }
+        if (idx < total - 1) {
+          showStep(idx + 1, true);
+          return true;
+        }
+        return true;
+      };
+
+      if (dotsWrap) {
+        dotsWrap.addEventListener('click', (e) => {
+          const dot = e.target.closest('.oqps-dot');
+          if (!dot || dot.disabled) return;
+          const targetIdx = Number(dot.dataset.step);
+          if (targetIdx > idx) {
+            const activeInput = steps[idx].querySelector('input, select, textarea');
+            if (activeInput && !validateField(activeInput, true)) {
+              activeInput.focus();
+              return;
+            }
+          }
+          showStep(targetIdx, true);
+        });
+      }
+
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          if (idx > 0) showStep(idx - 1, true);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          tryAdvance();
+        });
+      }
+
+      // Manejo seguro de Enter (respetando composición IME y saltos de línea en textarea)
+      form.addEventListener('keydown', (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key !== 'Enter') return;
+        const target = e.target;
+        if (!target || !target.matches('input, select, textarea')) return;
+
+        if (target.tagName === 'TEXTAREA') {
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            if (idx < total - 1) tryAdvance();
+            else form.requestSubmit();
+          }
+          return;
+        }
+
+        e.preventDefault();
+        if (idx < total - 1) tryAdvance();
+        else form.requestSubmit();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Validar todos los pasos antes de enviar
+        for (let i = 0; i < total; i++) {
+          const inp = steps[i].querySelector('input, select, textarea');
+          if (inp && !validateField(inp, true)) {
+            showStep(i, true);
+            return;
+          }
+        }
+        // Disparar evento personalizado para el envío a WhatsApp
+        form.dispatchEvent(new CustomEvent('mist:oqps-submit', { bubbles: true }));
+
+        if (donePanel && stage && actions) {
+          stage.hidden = true;
+          actions.hidden = true;
+          if (header) header.hidden = true;
+          donePanel.hidden = false;
+          announce('Formulario enviado correctamente.');
+        }
+      });
+
+      const resetBtn = form.querySelector('.oqps-btn-reset');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          form.querySelectorAll('input, select, textarea').forEach(el => {
+            el.classList.remove('user-invalid-fallback');
+            el.setAttribute('aria-invalid', 'false');
+            linkError(el, false);
+          });
+          highestReached = 0;
+          if (donePanel) donePanel.hidden = true;
+          if (stage) stage.hidden = false;
+          if (actions) actions.hidden = false;
+          if (header) header.hidden = false;
+          showStep(0, true);
+        });
+      }
+
+      showStep(0, false);
+    });
+  }
+
   const startApp = () => {
     mountChrome();
     initImageReveal();
     initGlobalParallax();
+    initOneQuestionForms();
   };
 
   if (document.readyState === 'loading') {

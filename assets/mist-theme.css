@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228e') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228f') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1502,7 +1502,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228e') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228f') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1601,7 +1601,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228e') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228f') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228e') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228f') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3903,7 +3903,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228e') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228f') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4083,7 +4083,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228e') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228f') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -5109,4 +5109,582 @@ body.pdp-body-mesh {
     left: 8px;
   }
 }
+
+/* ========================================================
+   UTILIDAD ACCESIBLE (.visually-hidden)
+   ======================================================== */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ========================================================
+   FORMULARIOS ONE QUESTION PER SCREEN (.oqps-*)
+   ======================================================== */
+.oqps-form {
+  --oqps-accent: var(--forest);
+  --oqps-accent-hover: #0B3A2C;
+  --oqps-ink: var(--ink);
+  --oqps-muted: var(--muted);
+  --oqps-track: rgba(4, 36, 31, 0.12);
+  --oqps-input-bg: #FFFFFF;
+  --oqps-input-border: rgba(4, 36, 31, 0.22);
+  --oqps-input-text: var(--ink);
+  --oqps-err: #A6260A;
+  --oqps-err-bg: rgba(166, 38, 10, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-height: 295px;
+  justify-content: space-between;
+  scroll-padding-bottom: 120px;
+}
+
+/* Tema Terracota (Alianzas) */
+.oqps-theme-terra {
+  --oqps-accent: #882407;
+  --oqps-accent-hover: #6B1A04;
+  --oqps-track: rgba(136, 36, 7, 0.14);
+  --oqps-input-border: rgba(136, 36, 7, 0.24);
+  background: #FAF7F2;
+  border: 1px solid rgba(91, 58, 41, 0.14);
+  border-radius: 20px;
+  padding: clamp(1.45rem, 2.8vw, 2rem);
+  box-shadow: 0 12px 30px rgba(91, 58, 41, 0.06);
+}
+
+/* Tema Verde Bosque (Diario / Blog Agenda tu Cita) */
+.oqps-theme-forest {
+  --oqps-accent: var(--sand);
+  --oqps-accent-hover: #FFFFFF;
+  --oqps-ink: #FFFFFF;
+  --oqps-muted: rgba(246, 243, 238, 0.78);
+  --oqps-track: rgba(255, 255, 255, 0.18);
+  --oqps-input-bg: rgba(255, 255, 255, 0.12);
+  --oqps-input-border: rgba(255, 255, 255, 0.34);
+  --oqps-input-text: #FFFFFF;
+  --oqps-err: #FFD6C9;
+  --oqps-err-bg: rgba(255, 190, 170, 0.14);
+  border-radius: 28px !important;
+  padding: clamp(1.85rem, 3.2vw, 2.45rem) clamp(1.5rem, 3vw, 2.2rem) !important;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(45, 108, 76, 0.35), transparent 52%),
+    linear-gradient(155deg, #103A29 0%, #04241F 100%) !important;
+  box-shadow: 0 18px 38px rgba(4, 36, 31, 0.22);
+}
+
+.oqps-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.oqps-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.oqps-step-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oqps-muted);
+}
+.oqps-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+.oqps-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--oqps-track);
+  cursor: pointer;
+  transition: width 0.25s var(--ease), background 0.25s ease;
+}
+.oqps-dot.is-done {
+  background: var(--oqps-accent);
+  opacity: 0.55;
+}
+.oqps-dot.is-current {
+  width: 22px;
+  background: var(--oqps-accent);
+  opacity: 1;
+}
+.oqps-dot:disabled {
+  cursor: default;
+}
+
+.oqps-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--oqps-track);
+  overflow: hidden;
+}
+.oqps-progress-fill {
+  height: 100%;
+  width: 25%;
+  border-radius: 999px;
+  background: var(--oqps-accent);
+  transition: width 0.35s var(--ease);
+}
+
+.oqps-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@keyframes oqpsStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.oqps-step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  animation: oqpsStepIn 0.32s var(--ease) both;
+}
+.oqps-step[hidden] {
+  display: none !important;
+}
+
+.oqps-q-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oqps-accent);
+}
+.oqps-question {
+  display: block;
+  font-size: clamp(1.12rem, 1.9vw, 1.36rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--oqps-ink);
+  margin: 0;
+}
+.oqps-hint {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--oqps-muted);
+  margin: -0.15rem 0 0.25rem;
+}
+
+.oqps-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.82rem 1.05rem;
+  font-family: inherit;
+  font-size: max(1rem, 1em);
+  line-height: 1.45;
+  color: var(--oqps-input-text);
+  background: var(--oqps-input-bg);
+  border: 1.5px solid var(--oqps-input-border);
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.oqps-input::placeholder {
+  color: var(--oqps-muted);
+  opacity: 0.72;
+}
+textarea.oqps-input {
+  min-height: 112px;
+  resize: vertical;
+  border-radius: 14px;
+}
+.oqps-input:focus-visible {
+  outline: none;
+  border-color: var(--oqps-accent);
+  box-shadow: 0 0 0 3px rgba(4, 36, 31, 0.14);
+}
+.oqps-theme-terra .oqps-input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(136, 36, 7, 0.16);
+}
+.oqps-theme-forest .oqps-input:focus-visible {
+  background: rgba(255, 255, 255, 0.17);
+  box-shadow: 0 0 0 3px rgba(231, 223, 212, 0.28);
+}
+
+.oqps-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--oqps-err);
+  background: var(--oqps-err-bg);
+}
+
+.oqps-error {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--oqps-err);
+  margin-top: 0.1rem;
+}
+.oqps-error.is-visible,
+.oqps-input:is(:user-invalid, .user-invalid-fallback) + .oqps-error {
+  display: flex;
+}
+
+.oqps-recap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.2rem;
+}
+.oqps-recap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--oqps-muted);
+  background: var(--oqps-track);
+}
+
+.oqps-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--oqps-track);
+  flex-wrap: wrap;
+}
+.oqps-btn-back {
+  min-height: 46px;
+  padding: 0.62rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--oqps-input-border);
+  background: transparent;
+  color: var(--oqps-ink);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+.oqps-btn-back:hover {
+  background: var(--oqps-track);
+}
+.oqps-btn-back[hidden] {
+  display: none !important;
+}
+
+.oqps-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline-start: auto;
+}
+.oqps-kbd-hint {
+  font-size: 0.7rem;
+  color: var(--oqps-muted);
+  white-space: nowrap;
+}
+.oqps-kbd-hint kbd {
+  font-family: inherit;
+  font-weight: 700;
+  padding: 0.1rem 0.38rem;
+  border-radius: 5px;
+  border: 1px solid var(--oqps-input-border);
+  font-size: 0.68rem;
+}
+
+.oqps-btn-next,
+.oqps-btn-submit {
+  min-height: 48px;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--oqps-accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), background 0.2s ease, box-shadow 0.2s ease;
+}
+.oqps-theme-forest .oqps-btn-next,
+.oqps-theme-forest .oqps-btn-submit {
+  color: var(--forest);
+}
+.oqps-btn-next:hover,
+.oqps-btn-submit:hover {
+  background: var(--oqps-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+}
+.oqps-btn-next[hidden],
+.oqps-btn-submit[hidden] {
+  display: none !important;
+}
+
+.oqps-done {
+  text-align: center;
+  padding: 1.4rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  animation: oqpsStepIn 0.35s var(--ease) both;
+}
+.oqps-done[hidden] {
+  display: none !important;
+}
+.oqps-done-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--oqps-accent);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.oqps-theme-forest .oqps-done-icon {
+  color: var(--forest);
+}
+.oqps-done h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--oqps-ink);
+}
+.oqps-done p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--oqps-muted);
+  max-width: 360px;
+}
+
+@media (max-width: 640px) {
+  .oqps-kbd-hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oqps-step,
+  .oqps-done {
+    animation: none !important;
+  }
+}
+
+/* ========================================================
+   CUSTOM MAP STYLE CON COLORES DE MARCA MIST (contacto.html)
+   ======================================================== */
+.mist-map-shell {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #F4EFE7;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 44px rgba(4, 24, 19, 0.28);
+}
+.mist-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+.mist-map-fallback {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: sepia(0.28) hue-rotate(82deg) saturate(0.82) contrast(0.98);
+}
+.mist-map-fallback[hidden] {
+  display: none !important;
+}
+
+/* Selector de tema de mapa (Editorial Mist / Verde Bosque) */
+.mist-map-theme-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 5;
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(250, 247, 242, 0.86);
+  border: 1px solid rgba(4, 36, 31, 0.14);
+  box-shadow: 0 8px 22px rgba(4, 36, 31, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mist-map-theme-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--forest);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.mist-map-theme-btn.is-active {
+  background: var(--forest);
+  color: #FFFFFF;
+}
+
+/* Tarjeta flotante Glassmorphism de dirección */
+.mist-map-card {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 5;
+  max-width: 315px;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  background: rgba(4, 36, 31, 0.90);
+  color: #FFFFFF;
+  border: 1px solid rgba(231, 223, 212, 0.24);
+  box-shadow: 0 14px 32px rgba(0, 14, 10, 0.30);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.mist-map-card-kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-bottom: 0.25rem;
+}
+.mist-map-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.mist-map-card p {
+  margin: 0 0 0.8rem;
+  font-size: 0.76rem;
+  line-height: 1.48;
+  color: rgba(246, 243, 238, 0.86);
+}
+.mist-map-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--forest);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.mist-map-card-cta:hover {
+  background: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Pin animado con identidad MIST */
+.mist-map-pin {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.mist-map-pin-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(136, 36, 7, 0.32);
+  animation: mistPinPulse 2.4s ease-out infinite;
+}
+.mist-map-pin-core {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: linear-gradient(145deg, #0D3525 0%, #04241F 100%);
+  border: 2.5px solid #F6F3EE;
+  box-shadow: 0 8px 18px rgba(4, 36, 31, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mist-map-pin-core span {
+  transform: rotate(45deg);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--sand);
+  line-height: 1;
+}
+@keyframes mistPinPulse {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  70% { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.mist-map-shell .maplibregl-ctrl-group {
+  border-radius: 12px !important;
+  overflow: hidden;
+  border: 1px solid rgba(4, 36, 31, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(4, 36, 31, 0.14) !important;
+  background: rgba(250, 247, 242, 0.92) !important;
+}
+.mist-map-shell .maplibregl-ctrl-group button {
+  color: var(--forest) !important;
+}
+
+@media (max-width: 640px) {
+  .mist-map-shell {
+    height: 360px;
+  }
+  .mist-map-card {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    max-width: none;
+    padding: 0.85rem 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mist-map-pin-pulse {
+    animation: none !important;
+  }
+}
+
 
