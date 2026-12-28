@@ -6,11 +6,11 @@
   <title>Pieza — MIST DESIGN</title>
   <meta name="description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228a">
-  <script defer src="data/mist-catalog.js?v=20261228a"></script>
-  <script defer src="assets/mist-app.js?v=20261228a"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228b">
+  <script defer src="data/mist-catalog.js?v=20261228b"></script>
+  <script defer src="assets/mist-app.js?v=20261228b"></script>
 </head>
-<body style="background:#F6F3EE;">
+<body class="pdp-body-mesh" style="background-color:#F6F3EE;">
   <div id="mistHeader"></div>
 
   <main class="container" style="padding-top:1.5rem; padding-bottom:2.5rem;">
@@ -116,7 +116,12 @@
         `).join('');
 
         const currentImg = gallery[activeImgIdx] || gallery[0];
-        mainImgBox.innerHTML = `<img src="${currentImg}" alt="${product.title}" class="${animateSwap ? 'pdp-img-swap' : ''}">`;
+        const curV = (product.variants && product.variants[activeVariantIdx]) || {};
+        const badgeLabel = (curV.options && curV.options.length) ? curV.options.join(' · ') : primaryCol;
+        mainImgBox.innerHTML = `
+          <img src="${currentImg}" alt="${product.title}" class="${animateSwap ? 'pdp-img-swap' : ''}">
+          <span class="pdp-main-glass-pill">${badgeLabel}</span>
+        `;
 
         // Mantener la miniatura activa visible dentro de la columna de miniaturas
         const activeThumb = thumbCol.querySelector('.pdp-thumb.active');

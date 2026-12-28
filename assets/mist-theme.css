@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228a') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228b') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1508,7 +1508,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228a') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228b') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1607,7 +1607,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228a') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228b') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1817,7 +1817,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228a') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228b') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3873,7 +3873,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228a') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228b') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4053,7 +4053,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261228a') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228b') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -4564,26 +4564,359 @@ html.mist-anim-ready :where(
 }
 
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
-  .chrome-parallax-stage {
-    view-timeline: --chrome-stage;
+  .chrome-parallax-stage,
+  .mist-parallax-stage {
+    view-timeline: --mist-pstage;
   }
-  .chrome-parallax-layer--slow {
+  .chrome-parallax-layer--slow,
+  .mist-parallax-slow {
     animation: mistParallaxSlow linear both;
-    animation-timeline: --chrome-stage;
+    animation-timeline: --mist-pstage;
     animation-range: entry 10% exit 90%;
   }
-  .chrome-parallax-layer--fast {
+  .chrome-parallax-layer--fast,
+  .mist-parallax-fast {
     animation: mistParallaxFast linear both;
-    animation-timeline: --chrome-stage;
+    animation-timeline: --mist-pstage;
     animation-range: entry 10% exit 90%;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .chrome-parallax-layer--slow,
-  .chrome-parallax-layer--fast {
+  .chrome-parallax-layer--fast,
+  .mist-parallax-slow,
+  .mist-parallax-fast {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* ========================================================
+   EXPANSIÓN GLOBAL DE LOS 5 EFECTOS A TODAS LAS PÁGINAS
+   ======================================================== */
+
+/* --- A. GRADIENT MESH GLOBAL (Marfil · Flor Morado · Plata tenue) --- */
+.catalog-header,
+.blog-script-banner,
+.blog-editorial-band,
+.article-page-wrap,
+.contacto-hero-band,
+.conoce-mist-band,
+.alianzas-hero-band,
+#piezas-verano,
+body.pdp-body-mesh {
+  background-image:
+    radial-gradient(circle at 12% 16%, rgba(91, 58, 41, 0.08), transparent 44%),
+    radial-gradient(circle at 88% 82%, rgba(207, 213, 220, 0.30), transparent 48%),
+    radial-gradient(circle at 52% 6%, rgba(217, 198, 178, 0.22), transparent 46%) !important;
+}
+.page-hero-band,
+.alianzas-beneficios-band {
+  position: relative;
+  overflow: hidden;
+}
+.page-hero-band::after,
+.alianzas-beneficios-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 14% 20%, rgba(217, 198, 178, 0.14), transparent 44%),
+    radial-gradient(circle at 85% 78%, rgba(136, 36, 7, 0.18), transparent 46%),
+    radial-gradient(circle at 58% 12%, rgba(207, 213, 220, 0.10), transparent 40%);
+}
+.page-hero-band > .container,
+.alianzas-beneficios-band > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- B. NEUMORPHISM SUAVE GLOBAL (Controles en crema/arena) --- */
+.filter-pill,
+.select-sort,
+.blog-page-btn,
+.contacto-pager button,
+.article-share-btn {
+  background: #F6F3EE;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    3px 3px 8px rgba(91, 58, 41, 0.09),
+    -3px -3px 8px rgba(255, 255, 255, 0.88);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.filter-pill:hover,
+.blog-page-btn:hover,
+.contacto-pager button:hover,
+.article-share-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    5px 5px 12px rgba(91, 58, 41, 0.13),
+    -4px -4px 10px rgba(255, 255, 255, 0.94);
+}
+.filter-pill.active,
+.blog-page-btn.active,
+.contacto-pager button.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #FFFFFF;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.22),
+    0 4px 12px rgba(4, 36, 31, 0.18);
+}
+
+.search-pill {
+  background: #F9F6F1;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 2px 2px 6px rgba(91, 58, 41, 0.08),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.92),
+    0 4px 14px rgba(91, 58, 41, 0.05);
+}
+
+.variant-btn,
+.pdp-qty-pill,
+.pdp-wish-btn {
+  background: #F6F3EE;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    3px 3px 7px rgba(91, 58, 41, 0.09),
+    -3px -3px 7px rgba(255, 255, 255, 0.90);
+}
+.variant-btn.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #FFFFFF;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.20),
+    0 4px 10px rgba(4, 36, 31, 0.18);
+}
+.acc-pill {
+  box-shadow:
+    4px 4px 10px rgba(91, 58, 41, 0.06),
+    -4px -4px 10px rgba(255, 255, 255, 0.85);
+}
+
+/* --- C. GLASSMORPHISM CÁLIDO GLOBAL (Pills sobre foto y tarjetas translúcidas) --- */
+.pdp-main-img {
+  position: relative;
+}
+.pdp-main-glass-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mist-ink);
+  background: rgba(250, 247, 242, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 18px rgba(27, 25, 23, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.blog-card-clean-img {
+  position: relative;
+}
+.blog-card-glass-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mist-wood);
+  background: rgba(250, 247, 242, 0.78);
+  border: 1px solid rgba(91, 58, 41, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.verano-detail-photo {
+  position: relative;
+}
+.verano-detail-glass-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--mist-wood);
+  background: rgba(250, 247, 242, 0.78);
+  border: 1px solid rgba(91, 58, 41, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.alianzas-kit-card {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 1.5rem 1.35rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.25s var(--ease), background 0.25s ease;
+}
+.alianzas-kit-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.alianzas-beneficios-col {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 1.65rem 1.55rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.conoce-stats-card {
+  background: rgba(250, 247, 242, 0.80);
+  border: 1px solid rgba(91, 58, 41, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.verano-steps-bar li {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(91, 58, 41, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(91, 58, 41, 0.05);
+}
+
+.catalog-custom-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.article-hero-media {
+  position: relative;
+}
+
+.article-quote-box,
+.article-takeaway-box {
+  background: rgba(250, 247, 242, 0.78);
+  border: 1px solid rgba(91, 58, 41, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.page-hero-band .btn-mist-outline {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.page-hero-band .btn-mist-outline:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.legal-doc {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(27, 25, 23, 0.09);
+  border-radius: 20px;
+  box-shadow: 0 8px 26px rgba(27, 25, 23, 0.04);
+}
+
+/* --- D. BENTO GRID GLOBAL (Blog · Manifiesto Comunidad · Verano Atemporal) --- */
+.blog-card-clean {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 25, 23, 0.09);
+  border-radius: 18px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 6px 20px rgba(27, 25, 23, 0.035);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+.blog-card-clean:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(4, 36, 31, 0.08);
+}
+@media (min-width: 901px) {
+  .blog-grid-2 .blog-card-clean:first-child {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.6rem;
+    align-items: center;
+    padding: 18px 24px 18px 18px;
+  }
+  .blog-grid-2 .blog-card-clean:first-child .blog-card-clean-img {
+    height: 100%;
+    min-height: 290px;
+  }
+  .blog-grid-2 .blog-card-clean:first-child .blog-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .blog-grid-2 .blog-card-clean:first-child h3 {
+    font-size: 1.45rem !important;
+  }
+
+  /* Mosaico Comunidad en Manifiesto en formato Bento asimétrico */
+  .community-grid-12 {
+    grid-auto-rows: 220px;
+    grid-auto-flow: dense;
+  }
+  .community-tile {
+    aspect-ratio: auto;
+    height: 100%;
+    border-radius: 14px;
+    border: 1px solid rgba(27, 25, 23, 0.08);
+  }
+  .community-tile:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .community-tile:nth-child(6),
+  .community-tile:nth-child(9) {
+    grid-column: span 2;
+  }
+}
+
+.verano-detail-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(27, 25, 23, 0.09);
+  border-radius: 18px;
+  padding: 14px 18px 14px 14px;
+  box-shadow: 0 6px 20px rgba(27, 25, 23, 0.035);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.verano-detail-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(4, 36, 31, 0.08);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pdp-main-glass-pill,
+  .blog-card-glass-tag,
+  .verano-detail-glass-badge,
+  .conoce-stats-card,
+  .verano-steps-bar li,
+  .article-quote-box,
+  .article-takeaway-box {
+    background: var(--mist-paper);
+  }
+  .catalog-custom-card {
+    background: #FFFFFF;
   }
 }
 

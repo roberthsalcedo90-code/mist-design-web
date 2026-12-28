@@ -614,9 +614,61 @@
     }, 900);
   }
 
+  // Parallax ligero en 2 capas para todas las páginas (fallback si el navegador no soporta Scroll-Driven Animations)
+  function initGlobalParallax() {
+    if (CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const stages = document.querySelectorAll('.chrome-parallax-stage, .mist-parallax-stage');
+    if (!stages.length || !('IntersectionObserver' in window)) return;
+
+    const activeStages = new Set();
+    let ticking = false;
+
+    const updateAll = () => {
+      ticking = false;
+      const vh = window.innerHeight || 800;
+      activeStages.forEach(stage => {
+        const rect = stage.getBoundingClientRect();
+        if (rect.bottom < -40 || rect.top > vh + 40) return;
+        const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        const centered = progress - 0.5;
+        stage.querySelectorAll('.chrome-parallax-layer--slow, .mist-parallax-slow').forEach(el => {
+          el.style.transform = `translate3d(0, ${(centered * -24).toFixed(1)}px, 0)`;
+        });
+        stage.querySelectorAll('.chrome-parallax-layer--fast, .mist-parallax-fast').forEach(el => {
+          el.style.transform = `translate3d(0, ${(centered * 28).toFixed(1)}px, 0)`;
+        });
+      });
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateAll);
+      }
+    };
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) activeStages.add(entry.target);
+        else activeStages.delete(entry.target);
+      });
+      if (activeStages.size > 0) {
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateAll();
+      } else {
+        window.removeEventListener('scroll', onScroll);
+      }
+    }, { threshold: 0 });
+
+    stages.forEach(stage => io.observe(stage));
+  }
+
   const startApp = () => {
     mountChrome();
     initImageReveal();
+    initGlobalParallax();
   };
 
   if (document.readyState === 'loading') {

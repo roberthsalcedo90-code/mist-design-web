@@ -6,10 +6,10 @@
   <title>Artículo de Inspiración | MIST DESIGN</title>
   <meta name="description" content="Artículos de interiorismo, diseño de muebles Mid-Century, guías de color, iluminación y cuidado de materiales en Colombia.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228a">
-  <script defer src="data/mist-catalog.js?v=20261228a"></script>
-  <script defer src="data/mist-articles-content.js?v=20261228a"></script>
-  <script defer src="assets/mist-app.js?v=20261228a"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228b">
+  <script defer src="data/mist-catalog.js?v=20261228b"></script>
+  <script defer src="data/mist-articles-content.js?v=20261228b"></script>
+  <script defer src="assets/mist-app.js?v=20261228b"></script>
 </head>
 <body style="background:#FDFBF7;">
   <div id="mistHeader"></div>
@@ -60,9 +60,12 @@
       </header>
 
       <!-- Fotografía Hero Principal -->
-      <figure class="article-hero-media" id="articleHeroBox">
-        <img class="article-hero-img" id="articleHeroImg" src="" alt="">
-      </figure>
+      <div class="mist-parallax-stage">
+        <figure class="article-hero-media mist-parallax-slow" id="articleHeroBox">
+          <span class="blog-card-glass-tag" id="articleHeroGlassTag">Inspiración · MIST</span>
+          <img class="article-hero-img" id="articleHeroImg" src="" alt="">
+        </figure>
+      </div>
 
       <!-- Cuerpo del Artículo -->
       <article class="article-body-wrapper" id="articleContent">
@@ -184,6 +187,8 @@
       document.getElementById('articleTitle').textContent = blog.title;
       document.getElementById('bcCategory').textContent = editorial.category || 'Inspiración';
       document.getElementById('articleCatBadge').textContent = editorial.category || 'Diseño de Interiores';
+      const heroGlassTag = document.getElementById('articleHeroGlassTag');
+      if (heroGlassTag) heroGlassTag.textContent = `${editorial.category || 'Diseño de Interiores'} · MIST`;
       document.getElementById('articleDate').textContent = editorial.date || '2026';
       document.getElementById('articleReadTime').textContent = editorial.readTime || '4 min de lectura';
 

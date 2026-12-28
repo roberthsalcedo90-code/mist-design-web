@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228a" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228b" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -385,8 +385,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261228a"></script>
-  <script src="assets/mist-app.js?v=20261228a"></script>
+  <script src="data/mist-catalog.js?v=20261228b"></script>
+  <script src="assets/mist-app.js?v=20261228b"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -427,44 +427,6 @@
           media.appendChild(pill);
         }
       });
-
-      // Fallback ligero de Parallax 2 capas para navegadores sin Scroll-Driven Animations nativo
-      if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
-          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const stage = document.getElementById('chromeParallaxStage');
-        if (stage) {
-          const slowLayer = stage.querySelector('.chrome-parallax-layer--slow');
-          const fastLayer = stage.querySelector('.chrome-parallax-layer--fast');
-          let ticking = false;
-          const updateParallax = () => {
-            ticking = false;
-            const rect = stage.getBoundingClientRect();
-            const vh = window.innerHeight || 800;
-            if (rect.bottom < 0 || rect.top > vh) return;
-            const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
-            const centered = progress - 0.5;
-            if (slowLayer) slowLayer.style.transform = `translate3d(0, ${(centered * -26).toFixed(1)}px, 0)`;
-            if (fastLayer) fastLayer.style.transform = `translate3d(0, ${(centered * 32).toFixed(1)}px, 0)`;
-          };
-          const onScroll = () => {
-            if (!ticking) {
-              ticking = true;
-              requestAnimationFrame(updateParallax);
-            }
-          };
-          const io = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                window.addEventListener('scroll', onScroll, { passive: true });
-                updateParallax();
-              } else {
-                window.removeEventListener('scroll', onScroll);
-              }
-            });
-          }, { threshold: 0 });
-          io.observe(stage);
-        }
-      }
 
       // Slider Mascotas (3 imágenes exactas)
       const petImgs = [
