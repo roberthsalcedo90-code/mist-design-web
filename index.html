@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261201c" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228a" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -112,9 +112,9 @@
         <div style="display:flex; flex-direction:column; gap:0.75rem; height:100%;">
           <div style="position:relative; border-radius:20px; overflow:hidden; background:#FFFFFF; border:1px solid var(--hairline); flex:1; min-height:290px;">
             <img id="petShowcaseImg" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mesa-perro-mueble-diseno-bogota-BbjGc8Jvvp1quWFy.png" alt="Mobiliario Pet-Friendly Mist" style="width:100%; height:100%; object-fit:cover;">
-            <div style="position:absolute; bottom:0.75rem; right:0.75rem; display:flex; gap:0.4rem;">
-              <button type="button" class="mist-circle-btn" style="background:rgba(255,255,255,0.92); color:var(--ink); border-color:var(--hairline);" onclick="cyclePet(-1)" aria-label="Pieza anterior">&#8249;</button>
-              <button type="button" class="mist-circle-btn" style="background:rgba(255,255,255,0.92); color:var(--ink); border-color:var(--hairline);" onclick="cyclePet(1)" aria-label="Pieza siguiente">&#8250;</button>
+            <div style="position:absolute; bottom:0.75rem; right:0.75rem; display:flex; gap:0.5rem;">
+              <button type="button" class="pets-neu-arrow" onclick="cyclePet(-1)" aria-label="Pieza anterior">&#8249;</button>
+              <button type="button" class="pets-neu-arrow" onclick="cyclePet(1)" aria-label="Pieza siguiente">&#8250;</button>
             </div>
           </div>
           <div class="pets-slider-thumbs" id="petThumbs" style="margin-top:0;">
@@ -154,52 +154,73 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 6: CATEGORÍAS · FURNITURE MENÚ (TRÍPTICO UNIFICADO FULL-WIDTH) -->
-  <section class="band-sand" aria-label="Categorías Furniture menú">
-    <div class="container furniture-menu-bar" style="align-items:center;">
-      <div>
-        <span class="mist-kicker" style="margin-bottom:0.2rem;">CATEGORÍAS</span>
-        <h2 class="mist-h2" style="font-size:clamp(1.45rem, 2.4vw, 2rem);">Furniture menú</h2>
+  <!-- DIVISIÓN 6: CATEGORÍAS · FURNITURE MENÚ EN FORMATO BENTO (BENTO + GLASS CÁLIDO + NEUMORPHISM + GRADIENT MESH) -->
+  <section class="mist-bento-section" aria-label="Colecciones y mobiliario Mist Design">
+    <div class="mist-bento-wrap">
+      <div class="mist-bento-top-row">
+        <div class="mist-bento-head">
+          <span class="mist-glass-chip">Bogotá · Madera Flor Morado &amp; Acero Cromado</span>
+          <h2>Furniture <span class="font-bimbo" style="color:var(--terra); font-size:1.22em;">menu</span> en formato Bento</h2>
+          <p>Piezas artesanales de catálogo (75 referencias · 20 días hábiles de fabricación).</p>
+        </div>
+        <div class="mist-neu-selector-row" aria-label="Accesos rápidos de colección">
+          <a href="catalogo.html?col=Poltronas" class="mist-neu-pill">Poltronas</a>
+          <a href="catalogo.html?col=Comedor" class="mist-neu-pill">Comedor</a>
+          <a href="catalogo.html?col=Sof%C3%A1s" class="mist-neu-pill">Sofás</a>
+          <a href="catalogo.html" class="mist-neu-pill mist-neu-pill--accent">Ver todo &rarr;</a>
+        </div>
       </div>
-      <a href="catalogo.html" class="btn-mist-outline">Ver más &rarr;</a>
-    </div>
 
-    <div class="rooms-triptych">
-      <a href="catalogo.html?col=Poltronas" class="room-slice">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/12-XHBPdq9f4tTsC4LT.png" alt="Poltronas MIST Design">
-        <div class="room-slice-overlay">
-          <div>
-            <span class="room-slice-kicker">01 · COLECCIÓN</span>
-            <h3 class="room-slice-title">Poltronas</h3>
-            <p class="room-slice-sub">El arte de los detalles que importan.</p>
+      <div class="mist-bento-grid">
+        <!-- Celda principal: Colección Cromo / Tendencia -->
+        <article class="mist-card mist-card-hero">
+          <div class="mist-bento-media mist-bento-media--hero">
+            <img class="mist-reveal-img" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/10-H9w3ISHCe9R4eD2K.png" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy">
+            <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
-          <span class="room-slice-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-      </a>
+          <div class="mist-card-body">
+            <h3>El Cromo y maderas nobles</h3>
+            <p>Superficies reflectantes equilibradas con Flor Morado, textiles cálidos y presencia editorial.</p>
+            <a href="catalogo.html?col=Cromos" class="mist-link">Ver toda la colección Cromos &rarr;</a>
+          </div>
+        </article>
 
-      <a href="catalogo.html?col=Comedor" class="room-slice">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/11-ZJKPTkyNbWU7Gz0m.png" alt="Comedor MIST Design">
-        <div class="room-slice-overlay">
-          <div>
-            <span class="room-slice-kicker">02 · COLECCIÓN</span>
-            <h3 class="room-slice-title">Comedor</h3>
-            <p class="room-slice-sub">Donde la eficiencia encuentra su lugar.</p>
+        <!-- Poltronas -->
+        <article class="mist-card">
+          <div class="mist-bento-media">
+            <img class="mist-reveal-img" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/12-XHBPdq9f4tTsC4LT.png" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy">
+            <div class="mist-glass-tag mist-glass-tag--float">01 · Colección</div>
           </div>
-          <span class="room-slice-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-      </a>
+          <div class="mist-card-body">
+            <h3>Poltronas</h3>
+            <p>Respaldos de línea recta y proporción Mid-Century.</p>
+            <a href="catalogo.html?col=Poltronas" class="mist-link">Explorar &rarr;</a>
+          </div>
+        </article>
 
-      <a href="catalogo.html?col=Sof%C3%A1s" class="room-slice">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/10-H9w3ISHCe9R4eD2K.png" alt="Sofás MIST Design">
-        <div class="room-slice-overlay">
-          <div>
-            <span class="room-slice-kicker">03 · COLECCIÓN</span>
-            <h3 class="room-slice-title">Sofás</h3>
-            <p class="room-slice-sub">Elegancia y versatilidad para tu sala.</p>
+        <!-- Comedor -->
+        <article class="mist-card">
+          <div class="mist-bento-media">
+            <img class="mist-reveal-img" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/11-ZJKPTkyNbWU7Gz0m.png" alt="Comedor MIST DESIGN" loading="lazy">
+            <div class="mist-glass-tag mist-glass-tag--float">02 · Colección</div>
           </div>
-          <span class="room-slice-arrow" aria-hidden="true">&#8599;</span>
-        </div>
-      </a>
+          <div class="mist-card-body">
+            <h3>Comedor</h3>
+            <p>Mesas y sillas pensadas para reunión y permanencia.</p>
+            <a href="catalogo.html?col=Comedor" class="mist-link">Explorar &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Mascotas (span ancho inferior) -->
+        <article class="mist-card mist-card-wide">
+          <div>
+            <div class="mist-glass-tag" style="margin-bottom:0.65rem;">Pet-Friendly · Antifluido</div>
+            <h3>Mesa Perro · Nido Perro · Mesa Gato</h3>
+            <p>Tapizado resistente a manchas y estructura en Madera Flor Morado hecha en Colombia.</p>
+          </div>
+          <a href="catalogo.html?col=Mascotas" class="mist-btn">Ver línea Mascotas</a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -219,8 +240,8 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 8: DESCUBRE MIST DESIGN (#04241F + FONDO NAVIDAD + FOTO C0MiZAZxxQk1PLmT) -->
-  <section class="descubre-mist-band">
+  <!-- DIVISIÓN 8: DESCUBRE MIST DESIGN (#04241F + GRADIENT MESH + FOTO C0MiZAZxxQk1PLmT) -->
+  <section class="descubre-mist-band mist-mesh-manifesto">
     <img class="descubre-mist-bg" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/fondo-navidad-6lONweHzi1uY34S9.jpg" alt="" aria-hidden="true">
     <div class="container" style="position:relative; z-index:2;">
       <div class="split-band" style="margin-bottom:2.8rem;">
@@ -279,8 +300,8 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 10: LO CROMOS, LA NUEVA TENDENCIA (BIMBO FINETIP #367684 + 18-UnqjXZ & 12-doHlf) -->
-  <section class="section-pad">
+  <!-- DIVISIÓN 10: LO CROMOS, LA NUEVA TENDENCIA (GLASSMORPHISM + PARALLAX 2 CAPAS) -->
+  <section class="section-pad chrome-parallax-section">
     <div class="container chrome-editorial-grid">
       <div>
         <span class="mist-kicker" style="color:var(--chrome-blue);">TENDENCIA · ACERO CROMADO</span>
@@ -296,9 +317,15 @@
         </div>
       </div>
 
-      <div class="chrome-duet-photos">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/18-UnqjXZ2utOyM97qd.png" alt="Tendencia Cromos Mist">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/12-doHlfZhMkHdyiTM8.JPG" alt="Detalles en acero cromado MIST">
+      <div class="chrome-duet-photos chrome-parallax-stage" id="chromeParallaxStage">
+        <div class="chrome-photo-frame chrome-parallax-layer chrome-parallax-layer--slow">
+          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/18-UnqjXZ2utOyM97qd.png" alt="Tendencia Cromos Mist">
+          <span class="mist-photo-glass-pill">Acero Cromado · Reflejo editorial</span>
+        </div>
+        <div class="chrome-photo-frame chrome-parallax-layer chrome-parallax-layer--fast">
+          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/12-doHlfZhMkHdyiTM8.JPG" alt="Detalles en acero cromado MIST">
+          <span class="mist-photo-glass-pill">Cromo &amp; Flor Morado</span>
+        </div>
       </div>
     </div>
   </section>
@@ -335,8 +362,8 @@
     <p class="services-footer-caption">Contamos Historias a través de piezas únicas</p>
   </section>
 
-  <!-- DIVISIÓN 12: SUSCRÍBETE YA (10 % OFF) -->
-  <section class="subscribe-band" id="descuento10off">
+  <!-- DIVISIÓN 12: SUSCRÍBETE YA (10 % OFF + GRADIENT MESH) -->
+  <section class="subscribe-band mist-mesh-subscribe" id="descuento10off">
     <img class="subscribe-band-bg" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/8e179ae364e60f2378d391e3ffea70a6-WxLn0qmpciHlN51s.jpg" alt="Suscríbete a MIST DESIGN">
     <div class="container" style="position:relative; z-index:2;">
       <h2 class="subscribe-title">
@@ -358,8 +385,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261201c"></script>
-  <script src="assets/mist-app.js?v=20261201c"></script>
+  <script src="data/mist-catalog.js?v=20261228a"></script>
+  <script src="assets/mist-app.js?v=20261228a"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -390,6 +417,54 @@
       renderColGrid('homeBestGrid', '✨ Los que aman los detalles', ['bellini-sofa-2-modulos-', 'concha-chair', 'litmus-table', 'cantilever-chair1']);
       renderColGrid('homeMesasGrid', 'Mesas');
       renderColGrid('homePoltronasGrid', 'Poltronas');
+
+      // Etiquetas flotantes Glassmorphism cálido en "Lo más vendido"
+      document.querySelectorAll('#homeBestGrid .mist-prod-media').forEach((media, idx) => {
+        if (!media.querySelector('.prod-badge')) {
+          const pill = document.createElement('span');
+          pill.className = 'mist-glass-best-pill';
+          pill.textContent = idx === 0 ? '★ Más vendido' : 'Top MIST';
+          media.appendChild(pill);
+        }
+      });
+
+      // Fallback ligero de Parallax 2 capas para navegadores sin Scroll-Driven Animations nativo
+      if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)') &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const stage = document.getElementById('chromeParallaxStage');
+        if (stage) {
+          const slowLayer = stage.querySelector('.chrome-parallax-layer--slow');
+          const fastLayer = stage.querySelector('.chrome-parallax-layer--fast');
+          let ticking = false;
+          const updateParallax = () => {
+            ticking = false;
+            const rect = stage.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            if (rect.bottom < 0 || rect.top > vh) return;
+            const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+            const centered = progress - 0.5;
+            if (slowLayer) slowLayer.style.transform = `translate3d(0, ${(centered * -26).toFixed(1)}px, 0)`;
+            if (fastLayer) fastLayer.style.transform = `translate3d(0, ${(centered * 32).toFixed(1)}px, 0)`;
+          };
+          const onScroll = () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(updateParallax);
+            }
+          };
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                window.addEventListener('scroll', onScroll, { passive: true });
+                updateParallax();
+              } else {
+                window.removeEventListener('scroll', onScroll);
+              }
+            });
+          }, { threshold: 0 });
+          io.observe(stage);
+        }
+      }
 
       // Slider Mascotas (3 imágenes exactas)
       const petImgs = [

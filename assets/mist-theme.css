@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261201c') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261228a') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1508,7 +1508,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201c') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228a') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1607,7 +1607,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261201c') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228a') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1817,7 +1817,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261201c') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261228a') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3873,7 +3873,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261201c') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261228a') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4053,7 +4053,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261201c') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261228a') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -4172,6 +4172,448 @@ html.mist-anim-ready :where(
   }
   .verano-steps-bar {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ========================================================
+   5 EFECTOS MODERNOS ADAPTADOS A LA IDENTIDAD MIST DESIGN
+   (Bento Grid · Glassmorphism Cálido · Neumorphism · Gradient Mesh · Parallax 2 capas)
+   ======================================================== */
+:root {
+  --mist-paper: #F6F3EE;
+  --mist-surface: #FFFFFF;
+  --mist-ink: #1B1917;
+  --mist-muted: #5C564F;
+  --mist-wood: #5B3A29;
+  --mist-chrome: #CFD5DC;
+  --mist-radius: 18px;
+}
+
+/* 1. BENTO GRID + GRADIENT MESH + GLASS CÁLIDO (Furniture menú) */
+.mist-bento-section {
+  padding: clamp(3.4rem, 6vw, 5.4rem) 1.25rem;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(91, 58, 41, 0.11), transparent 44%),
+    radial-gradient(circle at 86% 78%, rgba(207, 213, 220, 0.36), transparent 50%),
+    radial-gradient(circle at 52% 4%, rgba(217, 198, 178, 0.28), transparent 48%),
+    var(--mist-paper);
+  color: var(--mist-ink);
+}
+.mist-bento-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.mist-bento-top-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.4rem 2rem;
+  margin-bottom: 1.9rem;
+}
+.mist-bento-head {
+  max-width: 620px;
+}
+.mist-glass-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mist-wood);
+  background: rgba(250, 247, 242, 0.74);
+  border: 1px solid rgba(27, 25, 23, 0.11);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mist-bento-head h2 {
+  margin: 0.75rem 0 0.4rem;
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--forest);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+.mist-bento-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--mist-muted);
+}
+
+/* 3. NEUMORPHISM SUAVE EN CREMA/ARENA (Selectores de colección y flechas Mascotas) */
+.mist-neu-selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+.mist-neu-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--mist-ink);
+  background: #F4EFE8;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    4px 4px 10px rgba(91, 58, 41, 0.10),
+    -4px -4px 10px rgba(255, 255, 255, 0.90);
+  text-decoration: none;
+  transition: box-shadow 0.22s var(--ease), transform 0.22s var(--ease), color 0.2s ease;
+}
+.mist-neu-pill:hover {
+  color: var(--forest);
+  transform: translateY(-1px);
+  box-shadow:
+    6px 6px 14px rgba(91, 58, 41, 0.13),
+    -5px -5px 12px rgba(255, 255, 255, 0.95);
+}
+.mist-neu-pill:active {
+  transform: translateY(0);
+  box-shadow:
+    inset 2px 2px 6px rgba(91, 58, 41, 0.14),
+    inset -2px -2px 6px rgba(255, 255, 255, 0.88);
+}
+.mist-neu-pill--accent {
+  color: var(--forest);
+}
+
+.pets-neu-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  background: rgba(246, 243, 238, 0.92);
+  color: var(--mist-ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    4px 4px 10px rgba(91, 58, 41, 0.16),
+    -3px -3px 8px rgba(255, 255, 255, 0.75);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.pets-neu-arrow:hover {
+  background: var(--forest);
+  color: #FFFFFF;
+  border-color: var(--forest);
+  transform: scale(1.06);
+}
+.pets-neu-arrow:active {
+  transform: scale(0.96);
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+.pets-slide-btn {
+  box-shadow:
+    3px 3px 8px rgba(91, 58, 41, 0.08),
+    -3px -3px 8px rgba(255, 255, 255, 0.85);
+}
+.pets-slide-btn.active {
+  box-shadow:
+    inset 2px 2px 5px rgba(4, 36, 31, 0.12),
+    inset -2px -2px 5px rgba(255, 255, 255, 0.75);
+}
+
+/* Celdas asimétricas del Bento Grid */
+.mist-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.mist-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--mist-radius);
+  background: var(--mist-surface);
+  border: 1px solid rgba(27, 25, 23, 0.09);
+  box-shadow: 0 8px 24px rgba(27, 25, 23, 0.04);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.25s ease;
+}
+.mist-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(4, 36, 31, 0.22);
+  box-shadow: 0 16px 36px rgba(4, 36, 31, 0.09);
+}
+.mist-bento-media {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--mist-paper);
+}
+.mist-bento-media--hero {
+  aspect-ratio: 16 / 11;
+  flex: 1;
+  min-height: 250px;
+}
+.mist-bento-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease);
+}
+.mist-card:hover .mist-bento-media img {
+  transform: scale(1.045);
+}
+.mist-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 6px 6px;
+}
+.mist-card-hero {
+  grid-column: span 2;
+  grid-row: span 2;
+  background:
+    linear-gradient(160deg, rgba(27, 25, 23, 0.03), rgba(207, 213, 220, 0.26)),
+    var(--mist-surface);
+}
+.mist-card-wide {
+  grid-column: span 2;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 26px;
+  gap: 20px;
+  background:
+    linear-gradient(120deg, rgba(246, 243, 238, 0.85), rgba(255, 255, 255, 0.98)),
+    var(--mist-surface);
+}
+
+/* 2. GLASSMORPHISM CÁLIDO (Pills sobre foto en Bento, Lo Cromos y Lo más vendido) */
+.mist-glass-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mist-wood);
+  background: rgba(250, 247, 242, 0.76);
+  border: 1px solid rgba(91, 58, 41, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mist-glass-tag--float {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+}
+.mist-photo-glass-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mist-ink);
+  background: rgba(250, 247, 242, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 6px 18px rgba(27, 25, 23, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.mist-glass-best-pill {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 2;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mist-wood);
+  background: rgba(250, 247, 242, 0.78);
+  border: 1px solid rgba(91, 58, 41, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.mist-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.22;
+}
+.mist-card-hero h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.85rem);
+}
+.mist-card p {
+  margin: 0;
+  color: var(--mist-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.mist-link {
+  color: var(--forest);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-decoration: none;
+  margin-top: 2px;
+}
+.mist-link:hover,
+.mist-link:focus-visible {
+  color: var(--terra);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mist-btn {
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--mist-paper);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.mist-btn:hover {
+  background: var(--terra);
+  transform: translateY(-1px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mist-glass-chip,
+  .mist-glass-tag,
+  .mist-photo-glass-pill,
+  .mist-glass-best-pill {
+    background: var(--mist-paper);
+  }
+}
+
+/* 4. GRADIENT MESH (Manifiesto de marca y Suscríbete ya — marfil, Flor Morado y plata tenue) */
+.mist-mesh-manifesto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(217, 198, 178, 0.16), transparent 44%),
+    radial-gradient(circle at 84% 76%, rgba(136, 36, 7, 0.22), transparent 48%),
+    radial-gradient(circle at 60% 18%, rgba(207, 213, 220, 0.12), transparent 40%);
+}
+.mist-mesh-subscribe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 24%, rgba(91, 58, 41, 0.13), transparent 45%),
+    radial-gradient(circle at 86% 28%, rgba(207, 213, 220, 0.34), transparent 48%),
+    radial-gradient(circle at 50% 90%, rgba(250, 247, 242, 0.65), transparent 52%);
+}
+
+/* 5. PARALLAX 2 CAPAS (Transición Tendencia · Acero Cromado -> Nuestros servicios) */
+.chrome-parallax-section {
+  overflow: clip;
+}
+.chrome-photo-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  will-change: transform;
+}
+.chrome-photo-frame:first-child {
+  border-radius: 12px;
+  background: transparent;
+}
+.chrome-photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+@keyframes mistParallaxSlow {
+  from { transform: translate3d(0, 18px, 0); }
+  to { transform: translate3d(0, -18px, 0); }
+}
+@keyframes mistParallaxFast {
+  from { transform: translate3d(0, -24px, 0); }
+  to { transform: translate3d(0, 24px, 0); }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .chrome-parallax-stage {
+    view-timeline: --chrome-stage;
+  }
+  .chrome-parallax-layer--slow {
+    animation: mistParallaxSlow linear both;
+    animation-timeline: --chrome-stage;
+    animation-range: entry 10% exit 90%;
+  }
+  .chrome-parallax-layer--fast {
+    animation: mistParallaxFast linear both;
+    animation-timeline: --chrome-stage;
+    animation-range: entry 10% exit 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chrome-parallax-layer--slow,
+  .chrome-parallax-layer--fast {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .mist-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mist-card-hero {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .mist-bento-grid {
+    grid-template-columns: 1fr;
+  }
+  .mist-card-hero,
+  .mist-card-wide {
+    grid-column: span 1;
+  }
+  .mist-card-wide {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mist-photo-glass-pill {
+    font-size: 0.62rem;
+    padding: 4px 9px;
+    bottom: 8px;
+    left: 8px;
   }
 }
 
