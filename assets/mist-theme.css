@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229e') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229f') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1502,7 +1502,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229e') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229f') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1601,7 +1601,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229e') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229f') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229e') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229f') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3903,7 +3903,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229e') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229f') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4083,7 +4083,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229e') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229f') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -5921,113 +5921,62 @@ textarea.oqps-input {
 }
 
 /* ========================================================
-   SECCIÓN MASCOTAS — BANNER PANORÁMICO DE ESQUINA A ESQUINA + PRODUCTOS
+   SECCIÓN MASCOTAS — EXPANDING GALLERY INTERACTIVA DE PRODUCTOS
    ======================================================== */
-.pets-gallery-band {
-  background: #F1F2EC;
-  padding: 0 0 clamp(3.6rem, 6vw, 5.2rem);
+.pets-expanding-band {
+  padding: clamp(3.4rem, 6vw, 5.2rem) 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(91, 58, 41, 0.08), transparent 44%),
+    radial-gradient(circle at 88% 82%, rgba(207, 213, 220, 0.28), transparent 46%),
+    #F5F2EC;
   overflow: clip;
 }
 
-.pets-cinema-bleed {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  position: relative;
-}
-
-.pets-clean-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1080 / 399;
-  min-height: 220px;
-  overflow: hidden;
-  background: #F1F2EC;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 88%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 88%,
-    transparent 100%
-  );
-}
-
-.pets-clean-slide {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #F1F2EC;
-  opacity: 0;
-  visibility: hidden;
-  will-change: opacity, clip-path;
-}
-.pets-clean-slide.is-first {
-  opacity: 1;
-  visibility: visible;
-}
-
-.pets-clean-frame-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  will-change: transform, opacity;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-.pets-clean-products-wrap {
-  position: relative;
-  z-index: 2;
-  margin-top: clamp(0.4rem, 1.5vw, 1.25rem);
-}
-
-.pets-clean-products-head {
+.pets-expanding-head {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
+  gap: 1.2rem 2rem;
+  margin-bottom: clamp(1.8rem, 3vw, 2.4rem);
 }
 .pets-clean-heading {
   margin: 0;
-  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
   font-weight: 800;
-  color: #1D1C1A;
+  color: var(--forest);
   letter-spacing: -0.025em;
   line-height: 1.05;
 }
 .pets-clean-heading .font-bimbo {
   font-size: 1.28em;
   font-weight: 400;
-  color: #1D1C1A;
+  color: var(--forest);
   margin-left: 0.14em;
+}
+.pets-expanding-sub {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 540px;
 }
 
 .pets-clean-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.65rem 1.25rem;
+  padding: 0.68rem 1.3rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(29, 28, 26, 0.16);
-  color: #1D1C1A;
+  background: rgba(255, 255, 255, 0.80);
+  border: 1px solid rgba(4, 36, 31, 0.16);
+  color: var(--forest);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .pets-clean-cta:hover {
   background: var(--forest);
@@ -6036,13 +5985,323 @@ textarea.oqps-input {
   transform: translateY(-1px);
 }
 
-@media (max-width: 760px) {
-  .pets-clean-stage {
-    aspect-ratio: 1080 / 399;
-    min-height: 200px;
+/* Galería horizontal expandible (Desktop) */
+.pets-expanding-gallery {
+  display: flex;
+  gap: 14px;
+  height: clamp(430px, 42vw, 530px);
+  width: 100%;
+}
+
+.pet-exp-panel {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 68px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(4, 36, 31, 0.10);
+  box-shadow: 0 12px 28px rgba(4, 36, 31, 0.06);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition:
+    flex 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  outline: none;
+}
+.pet-exp-panel:focus-visible {
+  box-shadow: 0 0 0 3px var(--forest);
+}
+.pet-exp-panel.is-active {
+  flex: 4.4 1 0%;
+  border-color: rgba(4, 36, 31, 0.22);
+  box-shadow: 0 22px 46px rgba(4, 36, 31, 0.12);
+}
+
+/* Paleta curada de fondos de estudio para los recortes transparentes */
+.pet-exp-tone--stone { background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EAE4DA 100%); }
+.pet-exp-tone--sage  { background: radial-gradient(circle at 50% 42%, #F9FBF8 0%, #DCE5DC 100%); }
+.pet-exp-tone--sand  { background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EDE4D5 100%); }
+.pet-exp-tone--linen { background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #ECE9E2 100%); }
+.pet-exp-tone--olive { background: radial-gradient(circle at 50% 42%, #FAFBF8 0%, #DFE5DA 100%); }
+.pet-exp-tone--ivory { background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #EAE5DC 100%); }
+
+/* Etiqueta vertical visible cuando el panel está contraído */
+.pet-exp-collapsed-label {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0.5rem;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.28s ease;
+}
+.pet-exp-panel.is-active .pet-exp-collapsed-label {
+  opacity: 0;
+}
+.pet-exp-idx {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--forest);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(4, 36, 31, 0.12);
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.pet-exp-vtitle {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+  white-space: nowrap;
+  background: rgba(250, 247, 242, 0.78);
+  padding: 0.65rem 0.35rem;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Área de fotografía del producto */
+.pet-exp-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2rem 1.25rem 1.25rem;
+  overflow: hidden;
+}
+.pet-exp-media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 20px 28px rgba(4, 36, 31, 0.13));
+  transform: scale(0.92);
+  opacity: 0.62;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+.pet-exp-panel.is-active .pet-exp-media img {
+  transform: scale(1.02);
+  opacity: 1;
+}
+
+.pet-exp-top-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--mist-wood);
+  background: rgba(250, 247, 242, 0.84);
+  border: 1px solid rgba(91, 58, 41, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s ease 0.12s, transform 0.35s ease 0.12s;
+  white-space: nowrap;
+}
+.pet-exp-panel.is-active .pet-exp-top-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Barra inferior Glassmorphism cálido con precio y acciones de compra */
+.pet-exp-glass-bar {
+  position: relative;
+  z-index: 3;
+  margin: 0 14px 14px;
+  padding: 0.95rem 1.15rem;
+  border-radius: 16px;
+  background: rgba(250, 247, 242, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 26px rgba(4, 36, 31, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pet-exp-panel.is-active .pet-exp-glass-bar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0.14s;
+}
+
+.pet-exp-info {
+  min-width: 0;
+  flex: 1;
+}
+.pet-exp-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+.pet-exp-info h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.2;
+}
+.pet-exp-price {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--terra);
+  white-space: nowrap;
+}
+.pet-exp-info p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--body);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pet-exp-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+.pet-exp-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.56rem 1.05rem;
+  border-radius: 999px;
+  background: var(--forest);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.pet-exp-link:hover {
+  background: var(--terra);
+  transform: translateY(-1px);
+}
+.pet-exp-bag-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(4, 36, 31, 0.16);
+  background: #FFFFFF;
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.pet-exp-bag-btn:hover {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .pet-exp-glass-bar,
+  .pet-exp-top-pill,
+  .pet-exp-vtitle,
+  .pet-exp-idx {
+    background: #FAF7F2;
   }
-  .pets-clean-products-wrap {
-    margin-top: 1rem;
+}
+
+/* Móvil y tablet: Acordeón vertical expandible (imagen siempre arriba) */
+@media (max-width: 860px) {
+  .pets-expanding-gallery {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+  .pet-exp-panel {
+    flex: none !important;
+    min-width: 0;
+    height: 70px;
+    transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  }
+  .pet-exp-panel.is-active {
+    height: auto;
+    min-height: 385px;
+  }
+  .pet-exp-collapsed-label {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0 1.1rem;
+  }
+  .pet-exp-vtitle {
+    writing-mode: horizontal-tb;
+    transform: none;
+    background: transparent;
+    padding: 0;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  .pet-exp-panel:not(.is-active) .pet-exp-media,
+  .pet-exp-panel:not(.is-active) .pet-exp-glass-bar {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pet-exp-panel.is-active .pet-exp-media {
+    min-height: 220px;
+    padding: 2.8rem 1rem 0.75rem;
+  }
+  .pet-exp-panel.is-active .pet-exp-media img {
+    max-height: 195px;
+  }
+  .pet-exp-glass-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 12px 12px;
+  }
+  .pet-exp-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-exp-panel,
+  .pet-exp-media img,
+  .pet-exp-glass-bar,
+  .pet-exp-top-pill {
+    transition: none !important;
   }
 }
 

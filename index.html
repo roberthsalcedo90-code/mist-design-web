@@ -5,11 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229e" />
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229f" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -77,39 +73,22 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (BANNER PANORÁMICO DE ESQUINA A ESQUINA + PRODUCTOS) -->
-  <section class="pets-gallery-band" id="mascotas" aria-label="Línea Mascotas — Mist Design Co.">
-    <!-- Banner panorámico 100% de esquina a esquina (1080×399) sin bordes ni controles -->
-    <div class="pets-cinema-bleed">
-      <div id="petFilmStage" class="pets-clean-stage" aria-label="Colección Mascotas — Mist Design Co.">
-        <article class="pets-clean-slide is-first" id="pf-scene-1" style="z-index: 1;">
-          <img class="pets-clean-frame-img" id="pf-img-1" src="assets/img/pet-banner-mesa.jpg?v=20261229e" alt="Mesa Auxiliar Mascotas — MIST DESIGN" />
-        </article>
-
-        <article class="pets-clean-slide" id="pf-scene-2" style="z-index: 2;">
-          <img class="pets-clean-frame-img" id="pf-img-2" src="assets/img/pet-banner-nido.jpg?v=20261229e" alt="Modelo Nido Tradicional — MIST DESIGN" />
-        </article>
-
-        <article class="pets-clean-slide" id="pf-scene-3" style="z-index: 3;">
-          <img class="pets-clean-frame-img" id="pf-img-3" src="assets/img/pet-banner-cama.jpg?v=20261229e" alt="Cama Circular — MIST DESIGN" />
-        </article>
-
-        <article class="pets-clean-slide" id="pf-scene-4" style="z-index: 4;">
-          <img class="pets-clean-frame-img" id="pf-img-4" src="assets/img/pet-banner-brand.jpg?v=20261229e" alt="MIST DESIGN — www.mistdesignco.com" />
-        </article>
-      </div>
-    </div>
-
-    <!-- Cabecera y productos de la línea Mascotas en la misma superficie -->
-    <div class="container pets-clean-products-wrap">
-      <div class="pets-clean-products-head">
-        <h2 class="pets-clean-heading">
-          Línea <span class="font-bimbo">mascotas</span>
-        </h2>
+  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (EXPANDING GALLERY INTERACTIVA DE PRODUCTOS) -->
+  <section class="pets-expanding-band" id="mascotas" aria-label="Línea Mascotas — Expanding Gallery MIST DESIGN">
+    <div class="container">
+      <div class="pets-expanding-head">
+        <div>
+          <h2 class="pets-clean-heading">
+            Línea <span class="font-bimbo">mascotas</span>
+          </h2>
+          <p class="pets-expanding-sub">
+            Mobiliario pet-friendly en madera natural y telas antifluido. Explora cada pieza pasando el cursor o haciendo clic.
+          </p>
+        </div>
         <a href="catalogo.html?col=Mascotas" class="pets-clean-cta">Ver toda la línea mascotas &rarr;</a>
       </div>
 
-      <div class="product-grid" id="homePetsGrid"></div>
+      <div class="pets-expanding-gallery" id="petsExpandingGallery" role="region" aria-label="Galería expandible de productos para mascotas"></div>
     </div>
   </section>
 
@@ -149,7 +128,7 @@
         <!-- Celda principal: Colección Cromo / Tendencia -->
         <article class="mist-card mist-card-hero">
           <div class="mist-bento-media mist-bento-media--hero">
-            <img class="mist-reveal-img" src="assets/img/5-6HG304T51ZvgqKnZ.png?v=20261229e" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy">
+            <img class="mist-reveal-img" src="assets/img/5-6HG304T51ZvgqKnZ.png?v=20261229f" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy">
             <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
           <div class="mist-card-body">
@@ -361,8 +340,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229e"></script>
-  <script src="assets/mist-app.js?v=20261229e"></script>
+  <script src="data/mist-catalog.js?v=20261229f"></script>
+  <script src="assets/mist-app.js?v=20261229f"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -389,7 +368,6 @@
       };
 
       renderColGrid('homeCromosGrid', 'Cromos');
-      renderColGrid('homePetsGrid', 'Mascotas');
       renderColGrid('homeBestGrid', '✨ Los que aman los detalles', ['bellini-sofa-2-modulos-', 'concha-chair', 'litmus-table', 'cantilever-chair1']);
       renderColGrid('homeMesasGrid', 'Mesas');
       renderColGrid('homePoltronasGrid', 'Poltronas');
@@ -404,62 +382,98 @@
         }
       });
 
-      // Banner panorámico edge-to-edge (GSAP · 4 cuadros en bucle fluido)
-      const initPetsEditorialGallery = () => {
-        const stage = document.getElementById('petFilmStage');
-        if (!stage) return;
-        const slides = Array.from(stage.querySelectorAll('.pets-clean-slide'));
-        if (!slides.length) return;
+      // Expanding Gallery interactiva para todos los productos de la línea Mascotas
+      const petsGalleryEl = document.getElementById('petsExpandingGallery');
+      if (petsGalleryEl) {
+        const orderSlugs = [
+          'cama-circular',
+          'mesa-auxiliar-mascotas',
+          'modelo-nido-tradicional',
+          'cama-tipo-nube',
+          'estacion-de-alimentacion-elevada-totem-balance',
+          'sistema-de-descanso-para-gatos-modular-mini'
+        ];
+        const allPets = D.products.filter(p => p.collections && p.collections.includes('Mascotas'));
+        const petsOrdered = [];
+        orderSlugs.forEach(s => {
+          const found = allPets.find(p => p.slug === s);
+          if (found) petsOrdered.push(found);
+        });
+        allPets.forEach(p => { if (!petsOrdered.includes(p)) petsOrdered.push(p); });
 
-        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion || typeof window.gsap === 'undefined') {
-          slides.forEach((s, i) => {
-            s.style.opacity = i === 0 ? '1' : '0';
-            s.style.visibility = i === 0 ? 'visible' : 'hidden';
+        const tones = ['stone', 'sage', 'sand', 'linen', 'olive', 'ivory'];
+        const shortTag = (p) => {
+          if (p.slug === 'cama-circular') return 'Cama Circular · Antifluido';
+          if (p.slug === 'mesa-auxiliar-mascotas') return 'Mesa & Refugio · Madera';
+          if (p.slug === 'modelo-nido-tradicional') return 'Torre Nido · Gatos';
+          if (p.slug === 'cama-tipo-nube') return 'Soporte Ortopédico';
+          if (p.slug === 'estacion-de-alimentacion-elevada-totem-balance') return 'Comedero Elevado';
+          return 'Modular Pet-Friendly';
+        };
+
+        petsGalleryEl.innerHTML = petsOrdered.map((p, i) => {
+          const img = (p.images && p.images[0]) || '';
+          const num = String(i + 1).padStart(2, '0');
+          const priceTxt = MistApp.formatCOP(p.price);
+          const hasVars = p.variants && p.variants.length > 1;
+          const addAct = hasVars ? `MistApp.openQuickView('${p.id}')` : `MistApp.addToCart('${p.id}', 0)`;
+          const cleanDesc = (p.excerpt || '').replace(/\.\.\.$/, '').slice(0, 108).trim() + '…';
+
+          return `
+            <article class="pet-exp-panel pet-exp-tone--${tones[i % tones.length]} ${i === 0 ? 'is-active' : ''}" data-pet-idx="${i}" tabindex="0" aria-expanded="${i === 0 ? 'true' : 'false'}">
+              <div class="pet-exp-collapsed-label" aria-hidden="true">
+                <span class="pet-exp-idx">${num}</span>
+                <span class="pet-exp-vtitle">${p.title}</span>
+              </div>
+
+              <div class="pet-exp-media">
+                <span class="pet-exp-top-pill">${num} &middot; ${shortTag(p)}</span>
+                <img src="${img}" alt="${p.title} — MIST DESIGN" loading="lazy" />
+              </div>
+
+              <div class="pet-exp-glass-bar">
+                <div class="pet-exp-info">
+                  <div class="pet-exp-title-row">
+                    <h3>${p.title}</h3>
+                    <span class="pet-exp-price">${priceTxt}</span>
+                  </div>
+                  <p>${cleanDesc}</p>
+                </div>
+                <div class="pet-exp-actions">
+                  <a href="producto.html?slug=${encodeURIComponent(p.slug)}" class="pet-exp-link" onclick="event.stopPropagation()">Ver pieza &rarr;</a>
+                  <button type="button" class="pet-exp-bag-btn" onclick="event.stopPropagation(); ${addAct}" aria-label="Agregar ${p.title} al carrito" title="Agregar al carrito">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1"/><path d="M12.5 20H7a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><line x1="17.5" y1="14.5" x2="17.5" y2="20.5"/><line x1="14.5" y1="17.5" x2="20.5" y2="17.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const panels = Array.from(petsGalleryEl.querySelectorAll('.pet-exp-panel'));
+        const activatePanel = (target) => {
+          panels.forEach(panel => {
+            const active = panel === target;
+            panel.classList.toggle('is-active', active);
+            panel.setAttribute('aria-expanded', active ? 'true' : 'false');
           });
-          return;
-        }
+        };
 
-        gsap.set(slides, { autoAlpha: 0 });
-        gsap.set('#pf-scene-1', { autoAlpha: 1 });
-        gsap.set('#pf-scene-2', { clipPath: 'inset(0% 0% 100% 0%)' });
-
-        const tl = gsap.timeline({ repeat: -1, paused: false });
-
-        // SCENE 1 (0.0s - 5.4s): MESA AUXILIAR MASCOTAS
-        tl.fromTo('#pf-img-1', { scale: 1.0, xPercent: 0 }, { scale: 1.045, xPercent: -0.7, duration: 5.8, ease: 'sine.inOut' }, 0.0);
-        tl.to('#pf-scene-1', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 5.0);
-
-        // SCENE 2 (4.9s - 10.6s): MODELO NIDO TRADICIONAL (cortina vertical suave)
-        tl.set('#pf-scene-2', { autoAlpha: 1 }, 4.9);
-        tl.fromTo('#pf-scene-2', { clipPath: 'inset(100% 0% 0% 0%)', autoAlpha: 0.5 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1.0, ease: 'power3.inOut' }, 4.9);
-        tl.fromTo('#pf-img-2', { scale: 1.04, yPercent: 1.5 }, { scale: 1.0, yPercent: -1.0, duration: 5.9, ease: 'sine.inOut' }, 4.95);
-        tl.to('#pf-scene-2', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 10.2);
-
-        // SCENE 3 (10.2s - 15.9s): CAMA CIRCULAR
-        tl.fromTo('#pf-scene-3', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 10.2);
-        tl.fromTo('#pf-img-3', { scale: 1.0, xPercent: 0 }, { scale: 1.05, xPercent: -0.5, duration: 6.0, ease: 'sine.inOut' }, 10.2);
-        tl.to('#pf-scene-3', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 15.6);
-
-        // SCENE 4 (15.6s - 19.6s): MIST DESIGN + bucle suave hacia Scene 1
-        tl.fromTo('#pf-scene-4', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 15.6);
-        tl.fromTo('#pf-img-4', { scale: 1.03 }, { scale: 1.0, duration: 2.8, ease: 'power2.inOut' }, 15.7);
-        tl.to('#pf-scene-4', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 18.8);
-        tl.fromTo('#pf-scene-1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 18.8);
-
-        if ('IntersectionObserver' in window) {
-          const io = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) tl.play();
-              else tl.pause();
-            });
-          }, { threshold: 0.15 });
-          io.observe(stage);
-        }
-      };
-
-      if (document.readyState === 'complete') initPetsEditorialGallery();
-      else window.addEventListener('load', initPetsEditorialGallery);
+        panels.forEach(panel => {
+          panel.addEventListener('mouseenter', () => {
+            if (window.matchMedia('(hover: hover) and (min-width: 861px)').matches) {
+              activatePanel(panel);
+            }
+          });
+          panel.addEventListener('click', () => activatePanel(panel));
+          panel.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              activatePanel(panel);
+            }
+          });
+        });
+      }
     })();
   </script>
 </body>
