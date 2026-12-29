@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229c" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229d" />
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script type="application/ld+json">
   {
@@ -77,32 +77,25 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (MOTION GRAPHIC EDITORIAL SIN BORDES + PRODUCTOS) -->
+  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (BANNER PANORÁMICO DE ESQUINA A ESQUINA + PRODUCTOS) -->
   <section class="pets-gallery-band" id="mascotas" aria-label="Línea Mascotas — Mist Design Co.">
-    <!-- Escenario 16:9 limpio, sin bordes ni barra de reproductor, integrado al fondo -->
+    <!-- Banner panorámico 100% de esquina a esquina (1080×399) sin bordes ni controles -->
     <div class="pets-cinema-bleed">
       <div id="petFilmStage" class="pets-clean-stage" aria-label="Colección Mascotas — Mist Design Co.">
         <article class="pets-clean-slide is-first" id="pf-scene-1" style="z-index: 1;">
-          <img class="pets-clean-frame-img" id="pf-img-1" src="assets/img/pet-film-intro.jpg?v=20261229c" alt="Mist Design Co. — Mobiliario mid-century moderno · Hecho en Colombia" />
-          <div class="pf-intro-hairline" aria-hidden="true">
-            <div class="pf-intro-hairline-fill" id="pf-intro-line"></div>
-          </div>
+          <img class="pets-clean-frame-img" id="pf-img-1" src="assets/img/pet-banner-mesa.jpg?v=20261229d" alt="Mesa Auxiliar Mascotas — MIST DESIGN" />
         </article>
 
         <article class="pets-clean-slide" id="pf-scene-2" style="z-index: 2;">
-          <img class="pets-clean-frame-img" id="pf-img-2" src="assets/img/pet-film-mesa.jpg?v=20261229c" alt="Mesa Auxiliar Mascotas — MIST DESIGN" />
+          <img class="pets-clean-frame-img" id="pf-img-2" src="assets/img/pet-banner-nido.jpg?v=20261229d" alt="Modelo Nido Tradicional — MIST DESIGN" />
         </article>
 
         <article class="pets-clean-slide" id="pf-scene-3" style="z-index: 3;">
-          <img class="pets-clean-frame-img" id="pf-img-3" src="assets/img/pet-film-nido.jpg?v=20261229c" alt="Modelo Nido Tradicional — MIST DESIGN" />
+          <img class="pets-clean-frame-img" id="pf-img-3" src="assets/img/pet-banner-cama.jpg?v=20261229d" alt="Cama Circular — MIST DESIGN" />
         </article>
 
         <article class="pets-clean-slide" id="pf-scene-4" style="z-index: 4;">
-          <img class="pets-clean-frame-img" id="pf-img-4" src="assets/img/pet-film-cama.jpg?v=20261229c" alt="Cama Circular — MIST DESIGN" />
-        </article>
-
-        <article class="pets-clean-slide" id="pf-scene-5" style="z-index: 5;">
-          <img class="pets-clean-frame-img" id="pf-img-5" src="assets/img/pet-film-outro.jpg?v=20261229c" alt="Mist Design Co. — mistdesignco.com" />
+          <img class="pets-clean-frame-img" id="pf-img-4" src="assets/img/pet-banner-brand.jpg?v=20261229d" alt="MIST DESIGN — www.mistdesignco.com" />
         </article>
       </div>
     </div>
@@ -157,7 +150,7 @@
         <!-- Celda principal: Colección Cromo / Tendencia -->
         <article class="mist-card mist-card-hero">
           <div class="mist-bento-media mist-bento-media--hero">
-            <img class="mist-reveal-img" src="assets/img/5-6HG304T51ZvgqKnZ.png?v=20261229c" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy">
+            <img class="mist-reveal-img" src="assets/img/5-6HG304T51ZvgqKnZ.png?v=20261229d" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy">
             <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
           <div class="mist-card-body">
@@ -371,8 +364,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229c"></script>
-  <script src="assets/mist-app.js?v=20261229c"></script>
+  <script src="data/mist-catalog.js?v=20261229d"></script>
+  <script src="assets/mist-app.js?v=20261229d"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -414,7 +407,7 @@
         }
       });
 
-      // Motion Graphic Editorial sin bordes (GSAP · 5 cuadros 16:9 en bucle fluido)
+      // Banner panorámico edge-to-edge (GSAP · 4 cuadros en bucle fluido)
       const initPetsEditorialGallery = () => {
         const stage = document.getElementById('petFilmStage');
         if (!stage) return;
@@ -424,50 +417,38 @@
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduceMotion || typeof window.gsap === 'undefined') {
           slides.forEach((s, i) => {
-            // En modo sin movimiento, mostrar directamente Cama Circular
-            const show = i === 3;
-            s.style.opacity = show ? '1' : '0';
-            s.style.visibility = show ? 'visible' : 'hidden';
+            s.style.opacity = i === 0 ? '1' : '0';
+            s.style.visibility = i === 0 ? 'visible' : 'hidden';
           });
           return;
         }
 
         gsap.set(slides, { autoAlpha: 0 });
         gsap.set('#pf-scene-1', { autoAlpha: 1 });
-        gsap.set('#pf-img-1', { scale: 1.03 });
-        gsap.set('#pf-intro-line', { scaleX: 0 });
-        gsap.set('#pf-scene-3', { clipPath: 'inset(0% 0% 100% 0%)' });
+        gsap.set('#pf-scene-2', { clipPath: 'inset(0% 0% 100% 0%)' });
 
         const tl = gsap.timeline({ repeat: -1, paused: false });
 
-        // SCENE 1 (0.0s - 3.6s): INTRO
-        tl.fromTo('#pf-img-1', { opacity: 0.4, scale: 1.03 }, { opacity: 1, scale: 1.0, duration: 1.3, ease: 'power2.inOut' }, 0.0);
-        tl.to('#pf-img-1', { scale: 1.012, duration: 2.3, ease: 'sine.inOut' }, 1.3);
-        tl.to('#pf-intro-line', { scaleX: 1, duration: 2.8, ease: 'power2.inOut' }, 0.3);
-        tl.to('#pf-scene-1', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 3.2);
+        // SCENE 1 (0.0s - 5.4s): MESA AUXILIAR MASCOTAS
+        tl.fromTo('#pf-img-1', { scale: 1.0, xPercent: 0 }, { scale: 1.045, xPercent: -0.7, duration: 5.8, ease: 'sine.inOut' }, 0.0);
+        tl.to('#pf-scene-1', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 5.0);
 
-        // SCENE 2 (3.3s - 9.0s): MESA AUXILIAR MASCOTAS
-        tl.fromTo('#pf-scene-2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 3.3);
-        tl.fromTo('#pf-img-2', { scale: 1.0, xPercent: 0, yPercent: 0 }, { scale: 1.045, xPercent: -0.9, yPercent: -0.4, duration: 5.9, ease: 'sine.inOut' }, 3.3);
-        tl.to('#pf-scene-2', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 8.7);
+        // SCENE 2 (4.9s - 10.6s): MODELO NIDO TRADICIONAL (cortina vertical suave)
+        tl.set('#pf-scene-2', { autoAlpha: 1 }, 4.9);
+        tl.fromTo('#pf-scene-2', { clipPath: 'inset(100% 0% 0% 0%)', autoAlpha: 0.5 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1.0, ease: 'power3.inOut' }, 4.9);
+        tl.fromTo('#pf-img-2', { scale: 1.04, yPercent: 1.5 }, { scale: 1.0, yPercent: -1.0, duration: 5.9, ease: 'sine.inOut' }, 4.95);
+        tl.to('#pf-scene-2', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 10.2);
 
-        // SCENE 3 (8.6s - 14.3s): MODELO NIDO TRADICIONAL (cortina vertical suave)
-        tl.set('#pf-scene-3', { autoAlpha: 1 }, 8.6);
-        tl.fromTo('#pf-scene-3', { clipPath: 'inset(100% 0% 0% 0%)', autoAlpha: 0.5 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1.05, ease: 'power3.inOut' }, 8.6);
-        tl.fromTo('#pf-img-3', { scale: 1.04, yPercent: 1.8 }, { scale: 1.0, yPercent: -1.2, duration: 5.9, ease: 'sine.inOut' }, 8.65);
-        tl.to('#pf-scene-3', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 14.1);
+        // SCENE 3 (10.2s - 15.9s): CAMA CIRCULAR
+        tl.fromTo('#pf-scene-3', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 10.2);
+        tl.fromTo('#pf-img-3', { scale: 1.0, xPercent: 0 }, { scale: 1.05, xPercent: -0.5, duration: 6.0, ease: 'sine.inOut' }, 10.2);
+        tl.to('#pf-scene-3', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 15.6);
 
-        // SCENE 4 (14.1s - 19.9s): CAMA CIRCULAR
-        tl.fromTo('#pf-scene-4', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 14.1);
-        tl.fromTo('#pf-img-4', { scale: 1.0, xPercent: 0, yPercent: 0 }, { scale: 1.05, xPercent: -0.5, yPercent: 0.2, duration: 6.0, ease: 'sine.inOut' }, 14.1);
-        tl.to('#pf-scene-4', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 19.6);
-
-        // SCENE 5 (19.6s - 23.4s): OUTRO + bucle suave hacia Intro
-        tl.fromTo('#pf-scene-5', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.0, ease: 'power2.inOut' }, 19.6);
-        tl.fromTo('#pf-img-5', { scale: 1.03 }, { scale: 1.0, duration: 2.5, ease: 'power2.inOut' }, 19.7);
-        tl.to('#pf-scene-5', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 22.8);
-        tl.set('#pf-intro-line', { scaleX: 0 }, 22.8);
-        tl.fromTo('#pf-scene-1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9, ease: 'power2.inOut' }, 22.8);
+        // SCENE 4 (15.6s - 19.6s): MIST DESIGN + bucle suave hacia Scene 1
+        tl.fromTo('#pf-scene-4', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 15.6);
+        tl.fromTo('#pf-img-4', { scale: 1.03 }, { scale: 1.0, duration: 2.8, ease: 'power2.inOut' }, 15.7);
+        tl.to('#pf-scene-4', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 18.8);
+        tl.fromTo('#pf-scene-1', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 18.8);
 
         if ('IntersectionObserver' in window) {
           const io = new IntersectionObserver((entries) => {
