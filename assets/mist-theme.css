@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229o') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229p') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1502,7 +1502,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229o') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229p') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1601,7 +1601,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229o') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229p') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229o') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229p') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3903,7 +3903,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229o') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229p') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4083,7 +4083,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229o') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229p') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -6382,6 +6382,643 @@ textarea.oqps-input {
   .pet-exp-media img,
   .pet-exp-glass-bar,
   .pet-exp-expanded-content {
+    transition: none !important;
+  }
+}
+
+/* ========================================================
+   EDITORIAL BLOG: NUESTROS PROYECTOS + WALNUT TABLE + AGENDA TU CITA
+   (Hotspots interactivos · 3 bandas Marfil / Arena / Verde Bosque)
+   ======================================================== */
+.mist-editorial-wrap {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.mist-ed-section {
+  padding: clamp(3.4rem, 5.5vw, 5.2rem) 0;
+}
+.mist-ed-section--ivory {
+  background: #FAF9F6;
+  border-top: 1px solid rgba(20, 34, 27, 0.06);
+}
+.mist-ed-section--sand {
+  background: #F3EFE7;
+  border-top: 1px solid rgba(91, 58, 41, 0.08);
+}
+.mist-ed-section--forest {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(42, 92, 68, 0.28), transparent 46%),
+    radial-gradient(circle at 86% 78%, rgba(28, 72, 54, 0.24), transparent 48%),
+    linear-gradient(155deg, #132F25 0%, #0D241C 58%, #091B15 100%);
+  color: #FFFFFF;
+}
+
+/* Header Nuestros proyectos */
+.mist-projects-header {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: clamp(1.4rem, 3.2vw, 2.8rem);
+  align-items: center;
+  margin-bottom: clamp(1.6rem, 2.8vw, 2.4rem);
+}
+.mist-ed-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+  font-weight: 700;
+  color: #14221B;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.mist-ed-title--md {
+  font-size: clamp(1.55rem, 2.55vw, 2.15rem);
+  line-height: 1.16;
+  margin-bottom: 1.1rem;
+}
+.mist-ed-script {
+  font-weight: 400;
+  font-size: 1.32em;
+  line-height: 0.95;
+}
+.mist-ed-script--chrome {
+  color: #3A6E7A;
+}
+.mist-ed-script--forest {
+  color: #14362B;
+}
+.mist-ed-script--sm {
+  font-size: 1.38em;
+  margin-left: 0.25rem;
+}
+.mist-ed-script--block {
+  display: block;
+  margin-top: 0.2rem;
+}
+.mist-ed-lead {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #555954;
+  line-height: 1.62;
+  max-width: 490px;
+}
+
+/* Grid principal Nuestros proyectos */
+.mist-projects-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: clamp(1.5rem, 3.2vw, 2.8rem);
+  align-items: stretch;
+}
+.mist-projects-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+}
+.mist-copy-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.mist-ed-accent-rule {
+  display: block;
+  width: 24px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--terra);
+  margin-bottom: 0.15rem;
+}
+.mist-ed-subtitle {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #14221B;
+  line-height: 1.25;
+}
+.mist-ed-subtitle--script {
+  line-height: 1.3;
+}
+.mist-ed-text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: #525651;
+  line-height: 1.64;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+}
+.mist-ed-text--strong {
+  color: #14221B;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* Botones editoriales (evita colisión con .mist-btn del Bento Home) */
+.mist-ed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: 999px;
+  border: 0;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease-out, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+.mist-ed-btn:active {
+  transform: scale(0.97);
+}
+.mist-ed-btn:focus-visible {
+  outline: 2px solid #14362B;
+  outline-offset: 3px;
+}
+.mist-ed-btn--dark {
+  background: #0F2B23;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(15, 43, 35, 0.18);
+}
+.mist-ed-btn--dark:hover {
+  background: #174034;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(15, 43, 35, 0.24);
+}
+.mist-ed-btn--light {
+  background: #FFFFFF;
+  color: #0D241C;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+.mist-ed-btn--light:hover {
+  background: var(--sand);
+  color: #0D241C;
+  transform: translateY(-1px);
+}
+.mist-ed-btn--light:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+/* Tarjetas fotográficas + Hotspots interactivos */
+.mist-hotspot-card {
+  position: relative;
+  margin: 0;
+  border-radius: 16px;
+  overflow: visible;
+  background: #EAE5DC;
+  box-shadow: 0 14px 34px rgba(20, 34, 27, 0.08);
+}
+.mist-hotspot-card > img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+}
+.mist-hotspot-card--hero {
+  height: 100%;
+  min-height: 520px;
+}
+.mist-hotspot-card--hero > img {
+  object-position: center 20%;
+}
+.mist-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+.mist-hotspot-card--mini {
+  aspect-ratio: 4 / 3.85;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.mist-hotspot-card--mini > img {
+  object-position: center top;
+  transition: transform 0.45s var(--ease);
+}
+.mist-hotspot-card--mini:hover > img {
+  transform: scale(1.03);
+}
+
+.mist-ed-photo-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #1B1917;
+  background: rgba(250, 247, 242, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  pointer-events: none;
+}
+
+@keyframes mistHotspotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.65), 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  70% {
+    box-shadow: 0 0 0 11px rgba(255, 255, 255, 0), 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0), 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.mist-hotspot {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+}
+.mist-hotspot:hover,
+.mist-hotspot:focus-visible {
+  z-index: 8;
+}
+.mist-hotspot:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(15, 43, 35, 0.72);
+}
+
+.mist-hotspot__dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: transform 0.2s ease-out, background 0.2s ease;
+}
+.mist-hotspot__dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mist-hotspot__dot {
+    animation: mistHotspotPulse 2.6s ease-out infinite;
+  }
+}
+.mist-hotspot:hover .mist-hotspot__dot,
+.mist-hotspot:focus-visible .mist-hotspot__dot {
+  transform: scale(1.16);
+  background: rgba(255, 255, 255, 0.56);
+}
+.mist-hotspot:active .mist-hotspot__dot {
+  transform: scale(0.95);
+}
+
+.mist-hotspot__tooltip {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.48rem 0.78rem;
+  border-radius: 10px;
+  background: rgba(252, 250, 246, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 26px rgba(15, 28, 22, 0.18);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #14221B;
+  white-space: nowrap;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease-out, transform 0.24s ease-out, visibility 0.18s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mist-hotspot__tooltip {
+    transition:
+      opacity 0.18s ease-out,
+      transform 0.28s linear(0, 0.45 15%, 1.06 38%, 0.98 62%, 1),
+      visibility 0.18s ease;
+  }
+}
+.mist-hotspot__tooltip strong {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #14221B;
+  line-height: 1.2;
+}
+.mist-hotspot__tooltip small {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #5C564F;
+  line-height: 1.2;
+}
+
+.mist-hotspot__tooltip--left {
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translate(6px, -50%) scale(0.95);
+  transform-origin: right center;
+}
+.mist-hotspot__tooltip--right {
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translate(-6px, -50%) scale(0.95);
+  transform-origin: left center;
+}
+.mist-hotspot__tooltip--top {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, 6px) scale(0.95);
+  transform-origin: bottom center;
+}
+
+/* Tooltips fijos en fotos hero + apertura en hover / focus-visible */
+.mist-hotspot--pinned .mist-hotspot__tooltip,
+.mist-hotspot:hover .mist-hotspot__tooltip,
+.mist-hotspot:focus-visible .mist-hotspot__tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+.mist-hotspot--pinned .mist-hotspot__tooltip--left,
+.mist-hotspot:hover .mist-hotspot__tooltip--left,
+.mist-hotspot:focus-visible .mist-hotspot__tooltip--left {
+  transform: translate(0, -50%) scale(1);
+}
+.mist-hotspot--pinned .mist-hotspot__tooltip--right,
+.mist-hotspot:hover .mist-hotspot__tooltip--right,
+.mist-hotspot:focus-visible .mist-hotspot__tooltip--right {
+  transform: translate(0, -50%) scale(1);
+}
+.mist-hotspot--pinned .mist-hotspot__tooltip--top,
+.mist-hotspot:hover .mist-hotspot__tooltip--top,
+.mist-hotspot:focus-visible .mist-hotspot__tooltip--top {
+  transform: translate(-50%, 0) scale(1);
+}
+.mist-hotspot--pinned:hover .mist-hotspot__tooltip,
+.mist-hotspot--pinned:focus-visible .mist-hotspot__tooltip {
+  background: #FFFFFF;
+  box-shadow: 0 14px 30px rgba(15, 28, 22, 0.24);
+}
+@media (hover: none) {
+  .mist-hotspot .mist-hotspot__tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+  .mist-hotspot .mist-hotspot__tooltip--left { transform: translate(0, -50%) scale(1); }
+  .mist-hotspot .mist-hotspot__tooltip--right { transform: translate(0, -50%) scale(1); }
+  .mist-hotspot .mist-hotspot__tooltip--top { transform: translate(-50%, 0) scale(1); }
+}
+
+/* 2. WALNUT TABLE GRID */
+.mist-walnut-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: clamp(1.8rem, 4vw, 3.6rem);
+  align-items: center;
+}
+.mist-walnut-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+.mist-walnut-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mist-hotspot-card--walnut {
+  aspect-ratio: 4 / 3.2;
+}
+.mist-walnut-hotspots[hidden] {
+  display: none !important;
+}
+.mist-walnut-reset {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+  padding: 0.44rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(250, 247, 242, 0.92);
+  color: #14221B;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.mist-walnut-reset:hover {
+  background: #FFFFFF;
+}
+.mist-walnut-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.mist-walnut-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #E7E2D8;
+  aspect-ratio: 4 / 3.1;
+  cursor: pointer;
+  transition: transform 0.22s ease-out, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mist-walnut-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease);
+}
+.mist-walnut-thumb:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(20, 34, 27, 0.12);
+}
+.mist-walnut-thumb:hover img {
+  transform: scale(1.04);
+}
+.mist-walnut-thumb.is-active {
+  border-color: #0F2B23;
+  box-shadow: 0 10px 22px rgba(15, 43, 35, 0.18);
+}
+.mist-walnut-thumb:focus-visible {
+  outline: 2px solid #0F2B23;
+  outline-offset: 2px;
+}
+
+/* 3. AGENDA TU CITA (FRANJA VERDE BOSQUE PROFUNDO) */
+.mist-cita-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+.mist-cita-form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.mist-cita-kicker {
+  text-align: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+}
+.mist-cita-kicker-sans {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: rgba(246, 243, 238, 0.92);
+  letter-spacing: -0.01em;
+}
+.mist-cita-kicker-script {
+  font-size: 2.45rem;
+  color: #FFFFFF;
+  line-height: 0.88;
+}
+.mist-cita-glass-card.oqps-theme-forest {
+  border-radius: 22px !important;
+  padding: clamp(1.6rem, 2.8vw, 2.15rem) clamp(1.4rem, 2.6vw, 2rem) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.06) 0%, rgba(12, 34, 26, 0.65) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    0 24px 50px rgba(0, 8, 5, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.mist-cita-glass-card .oqps-input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.mist-cita-glass-card .oqps-btn-next,
+.mist-cita-glass-card .oqps-btn-submit {
+  background: #FFFFFF;
+  color: #0D241C;
+}
+.mist-cita-glass-card .oqps-btn-next:hover,
+.mist-cita-glass-card .oqps-btn-submit:hover {
+  background: var(--sand);
+  color: #0D241C;
+}
+
+.mist-cita-copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 1.4rem;
+}
+.mist-cita-heading {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+.mist-cita-script {
+  font-size: clamp(2.25rem, 3.6vw, 3rem);
+  color: #E7DFD4;
+  line-height: 1.05;
+  margin: 0.15rem 0 1rem;
+}
+.mist-cita-text {
+  margin: 0 0 0.85rem;
+  font-size: 0.86rem;
+  color: rgba(235, 240, 236, 0.78);
+  line-height: 1.66;
+  max-width: 440px;
+}
+
+/* Responsive Tablet & Mobile (imágenes siempre arriba) */
+@media (max-width: 900px) {
+  .mist-projects-header,
+  .mist-projects-grid,
+  .mist-walnut-grid,
+  .mist-cita-grid {
+    grid-template-columns: 1fr;
+  }
+  .mist-projects-header {
+    gap: 0.75rem;
+  }
+  .mist-hotspot-card--hero {
+    min-height: 400px;
+    aspect-ratio: 4 / 4.7;
+  }
+  .mist-walnut-gallery {
+    order: -1;
+    margin-bottom: 0.5rem;
+  }
+  .mist-cita-copy-col {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .mist-hotspot__tooltip {
+    padding: 0.36rem 0.58rem;
+  }
+  .mist-hotspot__tooltip strong {
+    font-size: 0.66rem;
+  }
+  .mist-hotspot__tooltip small {
+    font-size: 0.58rem;
+  }
+  .mist-hotspot-card--hero .mist-hotspot--pinned .mist-hotspot__tooltip--left {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 8px);
+    transform: translate(-50%, 0) scale(1);
+  }
+  .mist-hotspot-card--hero .mist-hotspot--pinned .mist-hotspot__tooltip--right {
+    left: auto;
+    right: 0;
+    top: calc(100% + 8px);
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-hotspot__dot {
+    animation: none !important;
+  }
+  .mist-hotspot__tooltip,
+  .mist-ed-btn,
+  .mist-walnut-thumb,
+  .mist-walnut-thumb img {
     transition: none !important;
   }
 }
