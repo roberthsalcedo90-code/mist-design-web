@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229v" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229w" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -129,7 +129,7 @@
         <!-- Celda principal: Colección Cromo / Tendencia -->
         <article class="mist-card mist-card-hero">
           <div class="mist-bento-media mist-bento-media--hero">
-            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261229v" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 55%;">
+            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261229w" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 55%;">
             <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
           <div class="mist-card-body">
@@ -142,7 +142,7 @@
         <!-- Poltronas -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261229v" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 74%;">
+            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261229w" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 74%;">
             <div class="mist-glass-tag mist-glass-tag--float">01 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -155,7 +155,7 @@
         <!-- Comedor -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261229v" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 62%;">
+            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261229w" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 62%;">
             <div class="mist-glass-tag mist-glass-tag--float">02 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -256,34 +256,53 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 10: LO CROMOS, LA NUEVA TENDENCIA (GLASSMORPHISM + PARALLAX 2 CAPAS) -->
-  <section class="section-pad chrome-parallax-section">
-    <div class="container chrome-editorial-grid">
-      <div>
-        <h2 class="mist-h1" style="margin-bottom:1rem;">
-          Lo <span class="font-bimbo" style="color:var(--chrome-blue); font-size:1.28em;">Cromos</span>,<br>la nueva tendencia.
+  <!-- DIVISIÓN 10: DIARIO MIST EN MOVIMIENTO (CARRUSEL EDITORIAL INTERACTIVO) -->
+  <section
+    id="home-diario-mist"
+    class="mist-motion-blog mist-motion-blog--home"
+    aria-labelledby="mist-motion-title"
+  >
+    <div class="mist-motion__layout">
+      <!-- Columna izquierda -->
+      <div class="mist-motion__intro">
+        <p class="mist-motion__kicker">Diario Mist &middot; Historias en movimiento</p>
+        <h2 id="mist-motion-title" class="mist-motion__title">
+          Diario <span class="font-bimbo mist-motion__script">Mist</span><br />
+          en movimiento.
         </h2>
-        <p style="font-size:0.94rem; color:var(--body); margin:0 0 1.4rem; max-width:480px;">
-          Para adoptar la tendencia del <strong>acero cromado</strong> en casa, la clave actual está en usar sus superficies reflectantes como contraste equilibrado junto a maderas nobles, cueros curados y textiles cálidos.
+        <p class="mist-motion__lead">
+          Un recorrido dinámico por el diseño, la iluminación y el mobiliario mid-century en Colombia. Desliza, lee y transforma tu espacio.
         </p>
-        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-          <a href="catalogo.html?col=Cromos" class="btn-mist">Comprar Cromos &rarr;</a>
-          <a href="diario.html" class="btn-mist-outline">Ver diario editorial</a>
+
+        <!-- Contador y barra de progreso -->
+        <div class="mist-motion__counter" aria-live="polite">
+          <strong id="mistMotionCurrent">01</strong>
+          <span>/</span>
+          <span id="mistMotionTotal">05</span>
+        </div>
+        <div class="mist-motion__progress-track" aria-hidden="true">
+          <div class="mist-motion__progress-bar" id="mistMotionBar"></div>
+        </div>
+
+        <!-- Controles de carrusel -->
+        <div class="mist-motion__controls">
+          <button type="button" class="mist-circle-btn" id="mistMotionPrev" aria-label="Artículo anterior">&larr;</button>
+          <button type="button" class="mist-circle-btn" id="mistMotionNext" aria-label="Siguiente artículo">&rarr;</button>
+          <span class="mist-drag-hint">Desliza para explorar &rarr;</span>
+        </div>
+
+        <!-- Botones principales -->
+        <div class="mist-motion__actions">
+          <a href="diario.html" class="mist-pill mist-pill--dark" data-track="home_blog_leer_diario">LEER DIARIO &rarr;</a>
+          <a href="diario.html#articulos" class="mist-pill mist-pill--outline" data-track="home_blog_ver_todos">VER TODOS LOS ARTÍCULOS</a>
         </div>
       </div>
 
-      <div class="chrome-duet-photos chrome-parallax-stage" id="chromeParallaxStage">
-        <div class="chrome-photo-frame chrome-photo-frame--studio">
-          <div class="chrome-parallax-inner chrome-parallax-layer chrome-parallax-layer--slow">
-            <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/18-UnqjXZ2utOyM97qd.png" alt="Tendencia Cromos Mist">
-          </div>
-          <span class="mist-photo-glass-pill">Acero Cromado · Reflejo editorial</span>
-        </div>
-        <div class="chrome-photo-frame chrome-photo-frame--editorial">
-          <div class="chrome-parallax-inner chrome-parallax-layer chrome-parallax-layer--fast">
-            <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/12-doHlfZhMkHdyiTM8.JPG" alt="Detalles en acero cromado MIST">
-          </div>
-          <span class="mist-photo-glass-pill">Cromo &amp; Flor Morado</span>
+      <!-- Columna derecha: Carrusel deslizable -->
+      <div class="mist-motion__track-wrap">
+        <div class="mist-motion__track" id="mistMotionTrack" role="region" tabindex="0" aria-label="Entradas destacadas del blog"></div>
+        <div class="mist-motion__track-foot" aria-hidden="true">
+          <span class="mist-drag-hint">Arrastra para navegar &rarr;</span>
         </div>
       </div>
     </div>
@@ -344,8 +363,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229v"></script>
-  <script src="assets/mist-app.js?v=20261229v"></script>
+  <script src="data/mist-catalog.js?v=20261229w"></script>
+  <script src="assets/mist-app.js?v=20261229w"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -485,6 +504,118 @@
             }
           });
         });
+      }
+
+      // Diario Mist en movimiento (Carrusel horizontal deslizable con entradas reales)
+      const motionSection = document.getElementById('home-diario-mist');
+      const motionTrack = document.getElementById('mistMotionTrack');
+      const prevBtn = document.getElementById('mistMotionPrev');
+      const nextBtn = document.getElementById('mistMotionNext');
+      const currentEl = document.getElementById('mistMotionCurrent');
+      const totalEl = document.getElementById('mistMotionTotal');
+      const barEl = document.getElementById('mistMotionBar');
+
+      if (motionTrack && D.blogs && D.blogs.length) {
+        const storyPills = [
+          '01 · TENDENCIA',
+          '02 · MATERIALES',
+          '03 · TEXTILES',
+          '04 · ILUMINACIÓN',
+          '05 · ESTILO'
+        ];
+        const stories = D.blogs.slice(0, 5);
+        motionTrack.innerHTML = stories.map((b, i) => {
+          const href = `articulo.html?slug=${encodeURIComponent(b.slug)}`;
+          const img = b.image || D.brand.ambient_img;
+          const trackId = `home_blog_post_0${i + 1}`;
+          return `
+            <article class="mist-story-card ${i === 0 ? 'is-active' : ''}" data-index="${i}">
+              <a href="${href}" class="mist-story-card__media" data-track="${trackId}">
+                <span class="mist-story-pill">${storyPills[i] || `0${i + 1} · DIARIO`}</span>
+                <img src="${img}" alt="${b.title}" loading="lazy" decoding="async" />
+              </a>
+              <div class="mist-story-card__body">
+                <h3><a href="${href}" data-track="${trackId}">${b.title}</a></h3>
+                <p>${b.excerpt}</p>
+                <a href="${href}" class="mist-story-link" data-track="${trackId}">Leer más &rarr;</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const cards = Array.from(motionTrack.querySelectorAll('.mist-story-card'));
+        const total = cards.length;
+        if (totalEl) totalEl.textContent = String(total).padStart(2, '0');
+
+        let activeIndex = 0;
+
+        const updateMotionUI = (index) => {
+          activeIndex = Math.max(0, Math.min(total - 1, index));
+          if (currentEl) currentEl.textContent = String(activeIndex + 1).padStart(2, '0');
+          if (barEl) barEl.style.width = `${((activeIndex + 1) / total) * 100}%`;
+          cards.forEach((c, i) => c.classList.toggle('is-active', i === activeIndex));
+          if (prevBtn) prevBtn.disabled = activeIndex === 0;
+          if (nextBtn) nextBtn.disabled = activeIndex === total - 1;
+        };
+
+        const goToStory = (index) => {
+          const clamped = Math.max(0, Math.min(total - 1, index));
+          const target = cards[clamped];
+          if (!target) return;
+          motionTrack.scrollTo({ left: target.offsetLeft - 6, behavior: 'smooth' });
+          updateMotionUI(clamped);
+        };
+
+        if (prevBtn) prevBtn.addEventListener('click', () => goToStory(activeIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goToStory(activeIndex + 1));
+
+        motionTrack.addEventListener('scroll', () => {
+          if (!cards.length) return;
+          const step = cards[0].offsetWidth + 22;
+          const idx = Math.round(motionTrack.scrollLeft / step);
+          if (idx !== activeIndex) updateMotionUI(idx);
+        }, { passive: true });
+
+        motionTrack.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); goToStory(activeIndex + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goToStory(activeIndex - 1); }
+        });
+
+        let isDown = false;
+        let startX = 0;
+        let scrollStart = 0;
+        motionTrack.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('a, button')) return;
+          isDown = true;
+          motionTrack.classList.add('is-dragging');
+          startX = e.pageX - motionTrack.offsetLeft;
+          scrollStart = motionTrack.scrollLeft;
+        });
+        window.addEventListener('pointerup', () => {
+          isDown = false;
+          motionTrack.classList.remove('is-dragging');
+        });
+        motionTrack.addEventListener('pointermove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - motionTrack.offsetLeft;
+          motionTrack.scrollLeft = scrollStart - (x - startX) * 1.15;
+        });
+
+        if (motionSection) {
+          motionSection.addEventListener('click', (e) => {
+            const tracked = e.target.closest('[data-track]');
+            if (!tracked) return;
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'mist_home_blog_click',
+              cta_id: tracked.getAttribute('data-track'),
+              destination: tracked.getAttribute('href')
+            });
+          });
+        }
+
+        updateMotionUI(0);
       }
     })();
   </script>
