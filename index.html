@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229l" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229m" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,22 +73,23 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (EXPANDING GALLERY INTERACTIVA DE PRODUCTOS) -->
+  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (EXPANDING GALLERY SEGÚN DISEÑO EDITORIAL) -->
   <section class="pets-expanding-band" id="mascotas" aria-label="Línea Mascotas — Expanding Gallery MIST DESIGN">
-    <div class="container">
-      <div class="pets-expanding-head">
-        <div>
-          <h2 class="pets-clean-heading">
-            Línea <span class="font-bimbo">mascotas</span>
-          </h2>
-          <p class="pets-expanding-sub">
-            Mobiliario pet-friendly en madera natural y telas antifluido. Explora cada pieza pasando el cursor o haciendo clic.
-          </p>
-        </div>
-        <a href="catalogo.html?col=Mascotas" class="pets-clean-cta">Ver toda la línea mascotas &rarr;</a>
+    <div class="container pets-exp-container">
+      <div class="pets-exp-top-link-row">
+        <a href="catalogo.html?col=Mascotas" class="pets-clean-top-link">Ver toda la línea mascotas &rarr;</a>
       </div>
 
       <div class="pets-expanding-gallery" id="petsExpandingGallery" role="region" aria-label="Galería expandible de productos para mascotas"></div>
+
+      <div class="pets-exp-bottom-row">
+        <h2 class="pets-clean-heading">
+          Línea <span class="font-bimbo">mascotas</span>
+        </h2>
+        <p class="pets-expanding-sub">
+          Mobiliario pet-friendly en madera natural y telas antifluido.<br>Explora cada pieza pasando el cursor o haciendo clic.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -128,7 +129,7 @@
         <!-- Celda principal: Colección Cromo / Tendencia -->
         <article class="mist-card mist-card-hero">
           <div class="mist-bento-media mist-bento-media--hero">
-            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261229l" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 56%;">
+            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261229m" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 56%;">
             <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
           <div class="mist-card-body">
@@ -141,7 +142,7 @@
         <!-- Poltronas -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261229l" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 72%;">
+            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261229m" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 72%;">
             <div class="mist-glass-tag mist-glass-tag--float">01 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -154,7 +155,7 @@
         <!-- Comedor -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261229l" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 66%;">
+            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261229m" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 66%;">
             <div class="mist-glass-tag mist-glass-tag--float">02 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -340,8 +341,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229l"></script>
-  <script src="assets/mist-app.js?v=20261229l"></script>
+  <script src="data/mist-catalog.js?v=20261229m"></script>
+  <script src="assets/mist-app.js?v=20261229m"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -420,30 +421,37 @@
           const cleanDesc = (p.excerpt || '').replace(/\.\.\.$/, '').slice(0, 108).trim() + '…';
 
           return `
-            <article class="pet-exp-panel pet-exp-tone--${tones[i % tones.length]} ${i === 0 ? 'is-active' : ''}" data-pet-idx="${i}" tabindex="0" aria-expanded="${i === 0 ? 'true' : 'false'}">
+            <article class="pet-exp-panel ${i === 0 ? 'is-active' : ''}" data-pet-idx="${i}" tabindex="0" aria-expanded="${i === 0 ? 'true' : 'false'}">
               <div class="pet-exp-collapsed-label" aria-hidden="true">
-                <span class="pet-exp-idx">${num}</span>
-                <span class="pet-exp-vtitle">${p.title}</span>
-              </div>
-
-              <div class="pet-exp-media">
-                <span class="pet-exp-top-pill">${num} &middot; ${shortTag(p)}</span>
-                <img src="${img}" alt="${p.title} — MIST DESIGN" loading="lazy" />
-              </div>
-
-              <div class="pet-exp-glass-bar">
-                <div class="pet-exp-info">
-                  <div class="pet-exp-title-row">
-                    <h3>${p.title}</h3>
-                    <span class="pet-exp-price">${priceTxt}</span>
-                  </div>
-                  <p>${cleanDesc}</p>
+                <div class="pet-exp-mini-thumb">
+                  <img src="${img}" alt="" loading="lazy" />
                 </div>
-                <div class="pet-exp-actions">
-                  <a href="producto.html?slug=${encodeURIComponent(p.slug)}" class="pet-exp-link" onclick="event.stopPropagation()">Ver pieza &rarr;</a>
-                  <button type="button" class="pet-exp-bag-btn" onclick="event.stopPropagation(); ${addAct}" aria-label="Agregar ${p.title} al carrito" title="Agregar al carrito">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1"/><path d="M12.5 20H7a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><line x1="17.5" y1="14.5" x2="17.5" y2="20.5"/><line x1="14.5" y1="17.5" x2="20.5" y2="17.5"/></svg>
-                  </button>
+                <div class="pet-exp-collapsed-meta">
+                  <span class="pet-exp-idx">${num}</span>
+                  <span class="pet-exp-vtitle">${p.title}</span>
+                </div>
+              </div>
+
+              <div class="pet-exp-expanded-content">
+                <div class="pet-exp-media">
+                  <img src="${img}" alt="${p.title} — MIST DESIGN" loading="lazy" />
+                  <span class="pet-exp-meta-caption">${num} &middot; ${shortTag(p)}</span>
+                </div>
+
+                <div class="pet-exp-glass-bar">
+                  <div class="pet-exp-info">
+                    <div class="pet-exp-title-row">
+                      <h3>${p.title}</h3>
+                      <span class="pet-exp-price">${priceTxt}</span>
+                    </div>
+                    <p>${cleanDesc}</p>
+                  </div>
+                  <div class="pet-exp-actions">
+                    <a href="producto.html?slug=${encodeURIComponent(p.slug)}" class="pet-exp-link" onclick="event.stopPropagation()">Ver pieza &rarr;</a>
+                    <button type="button" class="pet-exp-bag-btn" onclick="event.stopPropagation(); ${addAct}" aria-label="Agregar ${p.title} al carrito" title="Agregar al carrito">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1"/><path d="M12.5 20H7a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><line x1="17.5" y1="14.5" x2="17.5" y2="20.5"/><line x1="14.5" y1="17.5" x2="20.5" y2="17.5"/></svg>
+                    </button>
+                  </div>
                 </div>
               </div>
             </article>
