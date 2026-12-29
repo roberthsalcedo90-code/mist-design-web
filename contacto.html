@@ -7,10 +7,10 @@
   <meta name="description" content="Contáctanos hoy mismo en MIST DESIGN. Agenda tu cita previa en Bogotá, explora piezas disponibles, reseñas y preguntas frecuentes.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229w">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229x">
   <script defer src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script defer src="data/mist-catalog.js?v=20261229w"></script>
-  <script defer src="assets/mist-app.js?v=20261229w"></script>
+  <script defer src="data/mist-catalog.js?v=20261229x"></script>
+  <script defer src="assets/mist-app.js?v=20261229x"></script>
 </head>
 <body data-page="contacto">
   <div id="mistHeader"></div>
@@ -276,7 +276,7 @@
           <!-- Fila inferior izquierda (arriba en móvil): Imagen ilustrada en tarjeta de estudio alineada -->
           <div class="mist-unified-visual">
             <div class="mist-unified-visual-inner mist-parallax-slow">
-              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261229w" alt="Composición ilustrada mid-century MIST DESIGN">
+              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261229x" alt="Composición ilustrada mid-century MIST DESIGN">
             </div>
             <div class="mist-unified-photo-bar">
               <span class="mist-photo-glass-pill mist-unified-pill-inline">Mid-Century · Hecho en Bogotá</span>
@@ -542,34 +542,12 @@
         DATA.products.forEach(p => { if (list.length < 20 && !list.includes(p)) list.push(p); });
 
         let page = 1;
-        const perPage = 5;
+        const perPage = 4;
         const totalPages = Math.max(1, Math.ceil(list.length / perPage));
 
         const renderProds = () => {
           const slice = list.slice((page - 1) * perPage, page * perPage);
-          prodsEl.innerHTML = slice.map((p, idx) => {
-            const img = (p.images && p.images[0]) || (DATA.brand && DATA.brand.ambient_img) || '';
-            const badgeText = (page === 1 && idx < 2) ? 'Nuevo' : 'Hecho a tu estilo';
-            const hasVars = p.variants && p.variants.length > 1;
-            const act = hasVars ? `MistApp.openQuickView('${p.id}')` : `MistApp.addToCart('${p.id}', 0)`;
-            const priceTxt = (window.MistApp && MistApp.formatCOP) ? MistApp.formatCOP(p.price) : ('$' + Number(p.price).toLocaleString('es-CO') + ' COP');
-            return `
-              <article class="contacto-prod-card">
-                <div class="contacto-prod-imgbox" style="position:relative;">
-                  <a href="producto.html?slug=${encodeURIComponent(p.slug)}" style="display:block; width:100%; height:100%;">
-                    <span class="contacto-prod-badge">${badgeText}</span>
-                    <img src="${img}" alt="${p.title}" loading="lazy">
-                  </a>
-                  <button type="button" class="prod-quick-bag-btn" onclick="event.preventDefault(); event.stopPropagation(); ${act}" title="${hasVars ? 'Elegir color y agregar al carrito' : 'Agregar al carrito'}" aria-label="Agregar ${p.title} al carrito">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V6a4 4 0 0 1 8 0v1"/><path d="M12.5 20H7a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3.5"/><line x1="17.5" y1="14.5" x2="17.5" y2="20.5"/><line x1="14.5" y1="17.5" x2="20.5" y2="17.5"/></svg>
-                  </button>
-                </div>
-                <a class="contacto-prod-title" href="producto.html?slug=${encodeURIComponent(p.slug)}">${p.title}</a>
-                <div class="contacto-prod-price">${priceTxt}</div>
-                <button type="button" class="contacto-buy-btn" onclick="${act}">Comprar</button>
-              </article>
-            `;
-          }).join('');
+          prodsEl.innerHTML = slice.map(MistApp.renderProductCard).join('');
 
           let btns = `<button type="button" aria-label="Anterior" data-nav="prev">&lsaquo;</button>`;
           for (let i = 1; i <= totalPages; i++) {

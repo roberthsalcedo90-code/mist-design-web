@@ -439,8 +439,10 @@
         <div class="drawer-body" id="cartDrawerBody"></div>
         <div class="drawer-foot" id="cartDrawerFoot"></div>
       </aside>
-      <a class="wa-float" href="https://wa.me/${DATA.brand.whatsapp}?text=hola%20quiero%20mas%20informaci%C3%B3n" target="_blank" rel="noopener">
-        WhatsApp · ${DATA.brand.whatsapp_display}
+      <a class="wa-float" href="https://wa.me/${DATA.brand.whatsapp}?text=hola%20quiero%20mas%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp ${DATA.brand.whatsapp_display}" title="WhatsApp · ${DATA.brand.whatsapp_display}">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2a9.92 9.92 0 0 0-8.46 15.1L2 22l5.05-1.53A9.93 9.93 0 1 0 12.04 2Zm5.8 14.08c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.95-.31-1.63-.6-2.88-1.24-4.76-4.13-4.9-4.32-.14-.2-1.17-1.56-1.17-2.97s.74-2.1 1-2.39c.26-.28.57-.35.76-.35h.55c.18 0 .42-.07.65.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.14.31-.28.48-.14.17-.3.38-.42.51-.14.14-.29.29-.12.57.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.28.14.45.12.62-.07.17-.2.71-.83.9-1.11.2-.29.38-.24.65-.14.26.1 1.66.78 1.95.92.28.14.47.21.54.33.07.12.07.68-.17 1.36Z"/>
+        </svg>
       </a>
     `;
     document.body.appendChild(drawers);

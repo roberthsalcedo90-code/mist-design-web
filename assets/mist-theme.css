@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229w') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229x') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1315,8 +1315,39 @@ button { cursor: pointer; }
 .qv-dialog { background: #FFFFFF; border-radius: 22px; overflow: hidden; max-width: 860px; width: 100%; max-height: 90vh; overflow-y: auto; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
 .qv-close { position: absolute; top: 0.9rem; right: 0.9rem; z-index: 5; background: var(--bg); border: 0; color: var(--ink); font-weight: 700; width: 34px; height: 34px; border-radius: 50%; }
 
-.wa-float { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 120; background: var(--forest); color: #FFFFFF; padding: 0.75rem 1.2rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 12px 28px rgba(4, 36, 31, 0.28); }
-.wa-float:hover { background: var(--terra); }
+.wa-float {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 120;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 26% 20%, rgba(56, 122, 92, 0.45), transparent 58%),
+    linear-gradient(155deg, #163D2E 0%, #0D251C 58%, #071912 100%);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 12px 28px rgba(4, 24, 18, 0.34);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.wa-float:hover {
+  transform: translateY(-3px) scale(1.05);
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow: 0 16px 34px rgba(4, 24, 18, 0.44);
+  color: #FFFFFF;
+}
+.wa-float:active {
+  transform: scale(0.95);
+}
+.wa-float:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(13, 37, 28, 0.85);
+}
 .mist-toast { position: fixed; left: 50%; bottom: 1.8rem; transform: translateX(-50%) translateY(20px); background: var(--forest); color: #fff; padding: 0.72rem 1.4rem; font-size: 0.78rem; font-weight: 600; border-radius: 999px; z-index: 300; opacity: 0; pointer-events: none; transition: all 0.25s; }
 .mist-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -1502,7 +1533,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229w') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229x') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1601,7 +1632,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229w') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229x') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1811,7 +1842,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229w') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229x') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -2450,15 +2481,15 @@ button { cursor: pointer; }
   display: block;
 }
 
-/* División 2: 5-Product Carousel */
+/* División 2: Carrusel de productos en Contacto (formato oficial MIST) */
 .contacto-products-band {
-  background: #FFFFFF;
-  padding: 1.5rem 0 clamp(2.8rem, 5vw, 4rem);
+  background: #FAF9F6;
+  padding: 2rem 0 clamp(2.8rem, 5vw, 4rem);
 }
 .contacto-5-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 1.15rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 .contacto-prod-card {
   display: flex;
@@ -2537,22 +2568,30 @@ button { cursor: pointer; }
   margin-top: 1.6rem;
 }
 .contacto-pager button {
-  background: none;
-  border: none;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #7A756D;
+  color: #5C605A;
   cursor: pointer;
-  padding: 0.25rem 0.45rem;
-  border-radius: 999px;
+  padding: 0;
+  border-radius: 50%;
   transition: color 0.18s ease, background 0.18s ease;
 }
-.contacto-pager button.active {
+.contacto-pager button:hover:not(.active) {
+  background: rgba(15, 43, 35, 0.08);
   color: var(--ink);
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+}
+.contacto-pager button.active {
+  background: #0F2B23;
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 /* División 3: Reseñas Google */
@@ -2696,9 +2735,12 @@ button { cursor: pointer; }
   text-align: justify;
 }
 
-/* División 5: Ubicación + Mapa */
+/* División 5: Ubicación + Mapa (Verde bosque en gradiente de marca) */
 .ubicacion-slate-band {
-  background: #8E8E90;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(42, 92, 68, 0.30), transparent 46%),
+    radial-gradient(circle at 84% 78%, rgba(140, 114, 54, 0.14), transparent 46%),
+    linear-gradient(155deg, #132F25 0%, #0D241C 58%, #091B15 100%);
   color: #FFFFFF;
   padding: clamp(3rem, 5.5vw, 4.4rem) 0;
 }
@@ -3149,7 +3191,7 @@ button { cursor: pointer; }
   .alianzas-form-grid,
   .alianzas-beneficios-grid { grid-template-columns: 1fr; }
   .alianzas-kit-grid { grid-template-columns: 1fr; }
-  .contacto-5-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contacto-5-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-main-photo { height: auto; min-height: 0; max-height: none; aspect-ratio: 4 / 5; }
   .project-duet-imgs img { height: auto; min-height: 0; aspect-ratio: 4 / 4.6; }
   .product-grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -3383,7 +3425,7 @@ button { cursor: pointer; }
   .service-big-head { padding: 1.25rem 1.2rem 1rem; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .footer-bottom { padding-bottom: 3.6rem; }
-  .wa-float { right: 0.85rem; bottom: 0.85rem; padding: 0.6rem 0.95rem; font-size: 0.68rem; }
+  .wa-float { right: 0.9rem; bottom: 0.9rem; width: 48px; height: 48px; padding: 0; }
 
   .contacto-hero-grid,
   .google-cards-2,
@@ -3903,7 +3945,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229w') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229x') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4083,7 +4125,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229w') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229x') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
