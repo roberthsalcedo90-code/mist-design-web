@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog e Inspiración para transformar tus espacios | MIST DESIGN</title>
   <meta name="description" content="Vive Mist: guías de diseño mid-century, tendencia cromo, iluminación cálida, proyectos Wild Chair y Walnut Table en Colombia." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229p" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229q" />
 </head>
 <body>
 
@@ -13,7 +13,7 @@
   <section class="blog-vive-hero" aria-label="MIST — Tu espacio para inspirarte y crear">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="blog-hero-inner">
-      <img src="assets/img/banner-blog-art.png?v=20261229p" alt="MIST — Tu espacio para inspirarte y crear" class="blog-hero-art">
+      <img src="assets/img/banner-blog-art.png?v=20261229q" alt="MIST — Tu espacio para inspirarte y crear" class="blog-hero-art">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
@@ -239,14 +239,14 @@
             </figure>
 
             <div class="mist-walnut-thumbs" role="group" aria-label="Vistas adicionales de Walnut Table">
-              <button type="button" class="mist-walnut-thumb" data-src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/7-AZyiPxqGTaEnHnkC.png" data-alt="Detalle en madera natural Walnut Table" aria-label="Ver detalle de madera Walnut Table">
+              <button type="button" class="mist-walnut-thumb" data-src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/7-AZyiPxqGTaEnHnkC.png" data-alt="Detalle en madera natural Walnut Table" data-pos="center 52%" aria-label="Ver detalle de madera Walnut Table">
                 <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/7-AZyiPxqGTaEnHnkC.png" alt="Detalle Madera Walnut Table" loading="lazy" />
               </button>
-              <button type="button" class="mist-walnut-thumb" data-src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/6-SXt8tt9GSr52dctf.png" data-alt="Espacio de encuentro Mid-Century con Walnut Table" aria-label="Ver espacio de encuentro Mid-Century">
+              <button type="button" class="mist-walnut-thumb" data-src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/6-SXt8tt9GSr52dctf.png" data-alt="Espacio de encuentro Mid-Century con Walnut Table" data-pos="center 58%" aria-label="Ver espacio de encuentro Mid-Century">
                 <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/6-SXt8tt9GSr52dctf.png" alt="Espacio de encuentro Mid-Century" loading="lazy" />
               </button>
-              <button type="button" class="mist-walnut-thumb" data-src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png" data-alt="Sala pet-friendly con Walnut Table" aria-label="Ver sala pet-friendly con Walnut Table">
-                <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png" alt="Sala pet-friendly Walnut Table" loading="lazy" />
+              <button type="button" class="mist-walnut-thumb" data-src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png" data-alt="Sala pet-friendly con Walnut Table" data-pos="center 68%" aria-label="Ver sala pet-friendly con Walnut Table">
+                <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/4-NwGD6jxQGnXdIvW7.png" alt="Sala pet-friendly Walnut Table" loading="lazy" style="object-position:center 68%;" />
               </button>
             </div>
           </div>
@@ -356,8 +356,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229p"></script>
-  <script src="assets/mist-app.js?v=20261229p"></script>
+  <script src="data/mist-catalog.js?v=20261229q"></script>
+  <script src="assets/mist-app.js?v=20261229q"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -438,6 +438,7 @@
         if (!walnutMain) return;
         walnutMain.src = walnutMain.dataset.defaultSrc;
         walnutMain.alt = walnutMain.dataset.defaultAlt;
+        walnutMain.style.objectPosition = 'center 56%';
         if (walnutHotspots) walnutHotspots.hidden = false;
         if (walnutReset) walnutReset.hidden = true;
         walnutThumbs.forEach(t => t.classList.remove('is-active'));
@@ -453,6 +454,7 @@
           if (walnutMain) {
             walnutMain.src = btn.dataset.src;
             walnutMain.alt = btn.dataset.alt || 'Walnut Table MIST Design';
+            walnutMain.style.objectPosition = btn.dataset.pos || 'center 56%';
           }
           if (walnutHotspots) walnutHotspots.hidden = true;
           if (walnutReset) walnutReset.hidden = false;
