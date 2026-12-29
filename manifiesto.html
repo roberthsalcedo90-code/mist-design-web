@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manifiesto &amp; Materiales de Origen — MIST DESIGN</title>
   <meta name="description" content="Muebles Colombianos y Mobiliario Moderno inspirados en la Bauhaus: Madera maciza de Flor Morado, textiles inteligentes pet-friendly y manufactura artesanal bajo pedido." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229t" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229u" />
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       </div>
 
       <div class="manifiesto-hero-art">
-        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229t" alt="Collage Nuestro Manifiesto MIST 2025">
+        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229u" alt="Collage Nuestro Manifiesto MIST 2025">
       </div>
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
@@ -188,18 +188,33 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 5: NUESTRA COMUNIDAD (MOSAICO 4x3 DE 12 FOTOS) -->
-  <section class="section-pad band-white" id="comunidad">
-    <div class="container">
-      <div class="community-head-row">
-        <h2 class="mist-h1" style="font-size:clamp(1.75rem, 3vw, 2.5rem);">
-          Nuestra <span class="font-bimbo" style="color:var(--forest); font-size:1.3em; font-weight:400;">comunidad</span>
+  <!-- DIVISIÓN 5: NUESTRA COMUNIDAD (GRILLA BENTO EDITORIAL + INSTAGRAM @MIST.DESIGN.CO) -->
+  <section class="mist-community" id="comunidad" aria-labelledby="mist-community-title">
+    <div class="mist-community__container">
+      <header class="mist-community__header">
+        <h2 id="mist-community-title" class="mist-community__title">
+          Nuestra <span class="font-bimbo mist-community__script">comunidad</span>
         </h2>
-        <p style="font-size:0.86rem; color:var(--body); margin:0; max-width:440px;">
-          Cada rincón cuenta una historia y nuestros clientes son la mejor historia para inspirar ...
+
+        <p class="mist-community__subtitle">
+          Inspiración en hogares reales &middot; Comparte tu espacio con <strong>#MistEnMiCasa</strong>
         </p>
-      </div>
-      <div class="community-grid-12" id="communityMosaicGrid"></div>
+
+        <a
+          href="https://www.instagram.com/mist.design.co/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mist-community__ig"
+        >
+          @mist.design.co &middot; Ver Instagram <span aria-hidden="true">&rarr;</span>
+        </a>
+      </header>
+
+      <div id="communityBentoGrid"></div>
+
+      <footer class="mist-community__footer">
+        <span>Síguenos y etiqueta tu hogar &middot; <strong>@mist.design.co</strong></span>
+      </footer>
     </div>
   </section>
 
@@ -266,8 +281,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229t"></script>
-  <script src="assets/mist-app.js?v=20261229t"></script>
+  <script src="data/mist-catalog.js?v=20261229u"></script>
+  <script src="assets/mist-app.js?v=20261229u"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -411,17 +426,43 @@
       }
       renderShowcase();
 
-      // 3. Mosaico 4x3 (12 fotos) de Nuestra comunidad
-      const communityImgs = D.blogs.slice(0, 12).map(b => ({
-        src: b.image,
-        alt: b.title,
-        href: `articulo.html?slug=${encodeURIComponent(b.slug)}`
-      }));
-      document.getElementById('communityMosaicGrid').innerHTML = communityImgs.map(item => `
-        <a href="${item.href}" class="community-tile" title="${item.alt}">
-          <img src="${item.src}" alt="${item.alt}" loading="lazy">
-        </a>
-      `).join('');
+      // 3. Bento editorial de Nuestra comunidad (11 fotos reales de @mist.design.co)
+      const commGrid = document.getElementById('communityBentoGrid');
+      if (commGrid) {
+        const igUrl = 'https://www.instagram.com/mist.design.co/';
+        const items = D.blogs.slice(0, 11).map((b) => ({
+          src: b.image || D.brand.ambient_img,
+          alt: b.title || 'Comunidad MIST DESIGN'
+        }));
+        const tile = (item, extraClass = '', alwaysBadge = false) => item ? `
+          <a href="${igUrl}" target="_blank" rel="noopener noreferrer" class="mist-tile ${extraClass}">
+            <img src="${item.src}" alt="${item.alt}" loading="lazy" />
+            <span class="mist-tile__badge ${alwaysBadge ? 'mist-tile__badge--always' : ''}">@mist.design.co &middot; Ver en IG &#8599;</span>
+          </a>
+        ` : '';
+
+        commGrid.innerHTML = `
+          <div class="mist-bento-row mist-bento-row--top">
+            ${tile(items[0], 'mist-tile--hero', true)}
+            <div class="mist-tile-cluster">
+              ${tile(items[1])}
+              ${tile(items[2])}
+              ${tile(items[3])}
+              ${tile(items[4])}
+            </div>
+          </div>
+          <div class="mist-bento-row mist-bento-row--mid">
+            ${tile(items[5], 'mist-tile--wide', true)}
+            ${tile(items[6])}
+            ${tile(items[7])}
+          </div>
+          <div class="mist-bento-row mist-bento-row--bottom">
+            ${tile(items[8])}
+            ${tile(items[9])}
+            ${tile(items[10])}
+          </div>
+        `;
+      }
     })();
   </script>
 </body>
