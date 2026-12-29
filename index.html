@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229h" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229i" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,8 +73,8 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (EXPANDING GALLERY FOTOGRÁFICA + PRODUCTOS SINCRONIZADOS) -->
-  <section class="pets-expanding-band" id="mascotas" aria-label="Línea Mascotas — Galería Expandible y Productos MIST DESIGN">
+  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (ESCAPARATE SPOTLIGHT + PRODUCTOS SINCRONIZADOS) -->
+  <section class="pets-expanding-band" id="mascotas" aria-label="Línea Mascotas — Escaparate Spotlight y Productos MIST DESIGN">
     <div class="container">
       <div class="pets-expanding-head">
         <div>
@@ -82,16 +82,35 @@
             Línea <span class="font-bimbo">mascotas</span>
           </h2>
           <p class="pets-expanding-sub">
-            Selecciona o pasa el cursor sobre cualquier pieza para visualizarla en grande en la galería superior.
+            Selecciona o pasa el cursor sobre cualquier pieza abajo para verla en grande en el escaparate.
           </p>
         </div>
         <a href="catalogo.html?col=Mascotas" class="pets-clean-cta">Ver toda la línea mascotas &rarr;</a>
       </div>
 
-      <!-- 1. Galería expandible limpia: solo fotografía del producto + nombre y precio -->
-      <div class="pets-expanding-gallery" id="petsExpandingGallery" role="region" aria-label="Galería fotográfica expandible de productos para mascotas"></div>
+      <!-- 1. Escaparate Spotlight: 1 foto protagonista grande y limpia -->
+      <div class="pets-spotlight-stage" id="petsSpotlightStage" role="region" aria-label="Vista protagonista de la pieza seleccionada">
+        <span class="pets-spot-counter" id="petsSpotCounter">01 / 06</span>
 
-      <!-- 2. Productos de la línea Mascotas (sincronizados en vivo con la galería superior) -->
+        <button type="button" class="pets-spot-nav pets-spot-nav--prev" id="petsSpotPrev" aria-label="Pieza anterior">&#8249;</button>
+        <button type="button" class="pets-spot-nav pets-spot-nav--next" id="petsSpotNext" aria-label="Pieza siguiente">&#8250;</button>
+
+        <div class="pets-spot-canvas" id="petsSpotCanvas">
+          <img id="petsSpotImg" class="pets-spot-img" src="" alt="" />
+        </div>
+
+        <div class="pets-spot-footer">
+          <a href="#" id="petsSpotPill" class="pets-spot-pill">
+            <span class="pets-spot-name" id="petsSpotName"></span>
+            <span class="pets-spot-dot" aria-hidden="true">&middot;</span>
+            <span class="pets-spot-price" id="petsSpotPrice"></span>
+            <span class="pets-spot-go" aria-hidden="true">Ver pieza &rarr;</span>
+          </a>
+          <div class="pets-spot-dots" id="petsSpotDots" aria-label="Selector rápido de piezas"></div>
+        </div>
+      </div>
+
+      <!-- 2. Productos de la línea Mascotas (sincronizados en vivo con el escaparate superior) -->
       <div class="product-grid pets-synced-grid" id="homePetsGrid"></div>
     </div>
   </section>
@@ -132,7 +151,7 @@
         <!-- Celda principal: Colección Cromo / Tendencia -->
         <article class="mist-card mist-card-hero">
           <div class="mist-bento-media mist-bento-media--hero">
-            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261229h" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 56%;">
+            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261229i" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 56%;">
             <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
           <div class="mist-card-body">
@@ -145,7 +164,7 @@
         <!-- Poltronas -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261229h" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 72%;">
+            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261229i" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 72%;">
             <div class="mist-glass-tag mist-glass-tag--float">01 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -158,7 +177,7 @@
         <!-- Comedor -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261229h" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 66%;">
+            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261229i" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 66%;">
             <div class="mist-glass-tag mist-glass-tag--float">02 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -344,8 +363,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229h"></script>
-  <script src="assets/mist-app.js?v=20261229h"></script>
+  <script src="data/mist-catalog.js?v=20261229i"></script>
+  <script src="assets/mist-app.js?v=20261229i"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -386,10 +405,10 @@
         }
       });
 
-      // Expanding Gallery solo fotográfica + Productos de Mascotas sincronizados
-      const petsGalleryEl = document.getElementById('petsExpandingGallery');
+      // Escaparate Spotlight (1 foto protagonista grande) + Productos de Mascotas sincronizados
+      const spotStageEl = document.getElementById('petsSpotlightStage');
       const petsGridEl = document.getElementById('homePetsGrid');
-      if (petsGalleryEl && petsGridEl) {
+      if (spotStageEl && petsGridEl) {
         const orderSlugs = [
           'cama-circular',
           'mesa-auxiliar-mascotas',
@@ -406,111 +425,118 @@
         });
         allPets.forEach(p => { if (!petsOrdered.includes(p)) petsOrdered.push(p); });
 
+        const spotImg = document.getElementById('petsSpotImg');
+        const spotName = document.getElementById('petsSpotName');
+        const spotPrice = document.getElementById('petsSpotPrice');
+        const spotPill = document.getElementById('petsSpotPill');
+        const spotCounter = document.getElementById('petsSpotCounter');
+        const spotDots = document.getElementById('petsSpotDots');
+        const spotPrev = document.getElementById('petsSpotPrev');
+        const spotNext = document.getElementById('petsSpotNext');
         const tones = ['stone', 'sage', 'sand', 'linen', 'olive', 'ivory'];
 
-        // 1. Galería superior limpia: solo foto + pill minimalista con nombre y precio
-        petsGalleryEl.innerHTML = petsOrdered.map((p, i) => {
-          const img = (p.images && p.images[0]) || '';
-          const num = String(i + 1).padStart(2, '0');
-          const priceTxt = MistApp.formatCOP(p.price);
+        // Preload de imágenes para transición instantánea
+        petsOrdered.forEach(p => {
+          if (p.images && p.images[0]) { const im = new Image(); im.src = p.images[0]; }
+        });
 
-          return `
-            <article class="pet-exp-panel pet-exp-tone--${tones[i % tones.length]} ${i === 0 ? 'is-active' : ''}" data-pet-idx="${i}" data-pet-slug="${p.slug}" tabindex="0" aria-expanded="${i === 0 ? 'true' : 'false'}">
-              <div class="pet-exp-collapsed-label" aria-hidden="true">
-                <span class="pet-exp-idx">${num}</span>
-                <span class="pet-exp-vtitle">${p.title}</span>
-              </div>
-
-              <div class="pet-exp-media">
-                <img src="${img}" alt="${p.title} — MIST DESIGN" loading="lazy" />
-              </div>
-
-              <div class="pet-exp-caption-pill">
-                <span class="pet-exp-cap-name">${p.title}</span>
-                <span class="pet-exp-cap-dot" aria-hidden="true">&middot;</span>
-                <span class="pet-exp-cap-price">${priceTxt}</span>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        // 2. Grilla inferior de productos de la línea Mascotas
+        // Grilla inferior de los 6 productos de Mascotas
         petsGridEl.innerHTML = petsOrdered.map(MistApp.renderProductCard).join('');
-
-        const panels = Array.from(petsGalleryEl.querySelectorAll('.pet-exp-panel'));
         const cards = Array.from(petsGridEl.querySelectorAll('.mist-prod-card'));
 
-        const syncActivePet = (idx, scrollToGallery = false) => {
-          panels.forEach((panel, i) => {
-            const active = i === idx;
-            panel.classList.toggle('is-active', active);
-            panel.setAttribute('aria-expanded', active ? 'true' : 'false');
-          });
-          cards.forEach((card, i) => {
-            card.classList.toggle('is-pet-selected', i === idx);
-          });
-          if (scrollToGallery) {
-            const rect = petsGalleryEl.getBoundingClientRect();
-            if (rect.top < 76 || rect.bottom > window.innerHeight) {
-              petsGalleryEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        // Puntos indicadores del escaparate
+        spotDots.innerHTML = petsOrdered.map((p, i) => `
+          <button type="button" class="pets-spot-dot-btn ${i === 0 ? 'is-active' : ''}" data-spot-idx="${i}" aria-label="Ver ${p.title}"></button>
+        `).join('');
+        const dotBtns = Array.from(spotDots.querySelectorAll('.pets-spot-dot-btn'));
+
+        let activeIdx = -1;
+        const setSpotlight = (idx, scrollToStage = false) => {
+          const total = petsOrdered.length;
+          const nextIdx = ((idx % total) + total) % total;
+          const p = petsOrdered[nextIdx];
+          if (!p) return;
+
+          if (nextIdx !== activeIdx) {
+            activeIdx = nextIdx;
+            spotStageEl.dataset.tone = tones[nextIdx % tones.length];
+
+            spotImg.classList.add('is-swapping');
+            const nextSrc = (p.images && p.images[0]) || '';
+            setTimeout(() => {
+              spotImg.src = nextSrc;
+              spotImg.alt = `${p.title} — MIST DESIGN`;
+              spotImg.classList.remove('is-swapping');
+            }, 130);
+
+            spotName.textContent = p.title;
+            spotPrice.textContent = MistApp.formatCOP(p.price);
+            spotPill.href = `producto.html?slug=${encodeURIComponent(p.slug)}`;
+            spotCounter.textContent = `${String(nextIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+
+            dotBtns.forEach((b, i) => b.classList.toggle('is-active', i === nextIdx));
+            cards.forEach((card, i) => {
+              const sel = i === nextIdx;
+              card.classList.toggle('is-pet-selected', sel);
+              const btn = card.querySelector('.pet-card-preview-pill');
+              if (btn) btn.textContent = sel ? 'En escaparate' : 'Ver arriba';
+            });
+          }
+
+          if (scrollToStage) {
+            const rect = spotStageEl.getBoundingClientRect();
+            if (rect.top < 78 || rect.bottom > window.innerHeight) {
+              spotStageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
           }
         };
 
-        // Interacción en los paneles de la galería superior
-        panels.forEach((panel, idx) => {
-          panel.addEventListener('mouseenter', () => {
-            if (window.matchMedia('(hover: hover) and (min-width: 861px)').matches) {
-              syncActivePet(idx, false);
-            }
-          });
-          panel.addEventListener('click', () => {
-            if (panel.classList.contains('is-active')) {
-              location.href = `producto.html?slug=${encodeURIComponent(panel.dataset.petSlug)}`;
-            } else {
-              syncActivePet(idx, false);
-            }
-          });
-          panel.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              syncActivePet(idx, false);
-            }
-          });
-        });
+        spotPrev.addEventListener('click', () => setSpotlight(activeIdx - 1, false));
+        spotNext.addEventListener('click', () => setSpotlight(activeIdx + 1, false));
+        dotBtns.forEach((btn, i) => btn.addEventListener('click', () => setSpotlight(i, false)));
 
-        // Interacción en las tarjetas de producto inferiores -> sincroniza la foto en la galería
+        // Sincronización con las tarjetas de producto inferiores
         cards.forEach((card, idx) => {
-          if (idx === 0) card.classList.add('is-pet-selected');
-
-          // Agregar botón discreto "Ver en galería" para selección explícita táctil/clic
           const media = card.querySelector('.mist-prod-media');
           if (media) {
             const previewBtn = document.createElement('button');
             previewBtn.type = 'button';
             previewBtn.className = 'pet-card-preview-pill';
-            previewBtn.textContent = 'Ver en galería';
+            previewBtn.textContent = idx === 0 ? 'En escaparate' : 'Ver arriba';
             previewBtn.addEventListener('click', (e) => {
               e.preventDefault();
               e.stopPropagation();
-              syncActivePet(idx, true);
+              setSpotlight(idx, true);
             });
             media.appendChild(previewBtn);
           }
 
           card.addEventListener('mouseenter', () => {
             if (window.matchMedia('(hover: hover)').matches) {
-              syncActivePet(idx, false);
+              setSpotlight(idx, false);
             }
           });
-          card.addEventListener('focusin', () => syncActivePet(idx, false));
+          card.addEventListener('focusin', () => setSpotlight(idx, false));
           card.addEventListener('click', (e) => {
-            // Título y botones conservan su acción directa; hacer clic en la foto/tarjeta sincroniza la galería
             if (e.target.closest('button') || (e.target.closest('a') && !e.target.closest('.mist-prod-media'))) return;
             e.preventDefault();
-            syncActivePet(idx, true);
+            setSpotlight(idx, true);
           });
         });
+
+        // Inicializar en la primera pieza (Cama Nido) sin parpadeo
+        const firstP = petsOrdered[0];
+        if (firstP) {
+          activeIdx = 0;
+          spotStageEl.dataset.tone = tones[0];
+          spotImg.src = (firstP.images && firstP.images[0]) || '';
+          spotImg.alt = `${firstP.title} — MIST DESIGN`;
+          spotName.textContent = firstP.title;
+          spotPrice.textContent = MistApp.formatCOP(firstP.price);
+          spotPill.href = `producto.html?slug=${encodeURIComponent(firstP.slug)}`;
+          spotCounter.textContent = `01 / ${String(petsOrdered.length).padStart(2, '0')}`;
+          if (cards[0]) cards[0].classList.add('is-pet-selected');
+        }
       }
     })();
   </script>
