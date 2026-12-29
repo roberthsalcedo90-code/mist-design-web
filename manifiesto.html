@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manifiesto &amp; Materiales de Origen — MIST DESIGN</title>
   <meta name="description" content="Muebles Colombianos y Mobiliario Moderno inspirados en la Bauhaus: Madera maciza de Flor Morado, textiles inteligentes pet-friendly y manufactura artesanal bajo pedido." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229s" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229t" />
 </head>
 <body>
 
@@ -24,63 +24,104 @@
       </div>
 
       <div class="manifiesto-hero-art">
-        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229s" alt="Collage Nuestro Manifiesto MIST 2025">
+        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229t" alt="Collage Nuestro Manifiesto MIST 2025">
       </div>
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
 
-  <!-- DIVISIÓN 2: NUESTROS SERVICIOS · BAUHAUS (ILUSTRACIÓN + 2 TARJETAS GRANDES) -->
-  <section class="section-pad band-white">
-    <div class="container">
-      <div class="services-bauhaus-top">
-        <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/disenio-sin-tiitulo-30-NQ2NxiSvT9xa7Abt.png" alt="Diseño Mid-Century MIST">
-        <div style="text-align:center;">
-          <h2 class="mist-h1" style="margin-bottom:1rem;">Nuestros servicios</h2>
-          <p style="font-size:0.9rem; color:var(--body); margin:0 auto 1.1rem; max-width:390px; line-height:1.6;">
-            Inspiradas en el diseño de mediados de siglo. Fabricamos piezas únicas, versátiles y funcionales. Tres manifiestos que nos dejó la <strong>BAUHAUS.</strong>
+  <!-- DIVISIÓN 2 & 3: NUESTROS SERVICIOS (COLLAGE + PILARES CON PARALAJE + CATÁLOGO SOFÁS Y CHAISES) -->
+  <section class="mist-services" aria-labelledby="mist-services-title">
+    <div class="mist-services__container">
+      <!-- 1. Encabezado + collage -->
+      <div class="mist-services__hero">
+        <div class="mist-services__collage">
+          <img
+            class="mist-reveal-img"
+            src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/disenio-sin-tiitulo-30-NQ2NxiSvT9xa7Abt.png"
+            alt="Sofá orgánico marfil y mesa de centro en madera natural MIST DESIGN"
+          />
+        </div>
+
+        <div class="mist-services__intro">
+          <h2 id="mist-services-title" class="mist-services__title">
+            Nuestros <span class="font-bimbo mist-services__script">servicios</span>
+          </h2>
+          <p class="mist-services__copy">
+            Inspirados en el diseño de mediados de siglo. Fabricamos piezas únicas, estéticas y funcionales que dan identidad a tu hogar.
           </p>
-          <p style="font-size:0.86rem; color:var(--ink); margin:0;">
-            <strong>Nuestros Productos son fabricados artesanalmente:</strong><br>
-            Tiempo de producción de <strong>20 días hábiles</strong><br>
-            + envío (5 a 10 días).
+          <p class="mist-services__meta">
+            <strong>Nuestros productos son fabricados artesanalmente.</strong><br />
+            Tiempo de producción: <strong>20 días hábiles.</strong>
           </p>
+          <a href="#materiales" class="mist-services__link">
+            Conoce nuestro taller <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
 
-      <div class="services-split-2">
-        <article class="service-big-card">
-          <div class="service-big-head">
+      <!-- 2. Bloques de valor (2 columnas) CON paralaje y texto revelado en hover -->
+      <div class="mist-services__pillars">
+        <article class="mist-pillar-card" data-parallax-card tabindex="0">
+          <div class="mist-pillar-card__head">
             <h3>Hecho a Mano</h3>
-            <p>Apoyamos el talento local con muebles artesanales de alta calidad colombiana</p>
+            <p>Apoyo local en cada técnica. Muebles artesanales de alta calidad.</p>
           </div>
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/cff28e614a2f1e395ce8d28da9e1c616-orSwLa5KwP93fTCE.png" alt="Hecho a Mano en Colombia MIST">
+          <div class="mist-pillar-card__media">
+            <img
+              src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/cff28e614a2f1e395ce8d28da9e1c616-orSwLa5KwP93fTCE.png"
+              alt="Lectura junto a lámpara cálida en sala de diseño MIST"
+              loading="lazy"
+            />
+            <div class="mist-pillar-card__overlay">
+              <span class="mist-pillar-card__tag">Hecho a Mano · Taller · 20 días hábiles</span>
+              <p>Apoyo local en cada técnica. Muebles artesanales de alta calidad colombiana.</p>
+              <a href="#materiales" class="mist-pillar-card__cta">Explorar &rarr;</a>
+            </div>
+          </div>
         </article>
 
-        <article class="service-big-card">
-          <div class="service-big-head">
+        <article class="mist-pillar-card" data-parallax-card tabindex="0">
+          <div class="mist-pillar-card__head">
             <h3>Tapicería Inteligente</h3>
-            <p>Tejidos que resisten manchas y facilitan la limpieza diaria en cada mueble</p>
+            <p>Tejidos que resisten manchas y facilitan la limpieza diaria en casa.</p>
           </div>
-          <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/632faa5127f2859f304efd9ec7b962ae-HBrjXAhSqz3c8Bva.jpg" alt="Tapicería Inteligente Mist Design">
+          <div class="mist-pillar-card__media">
+            <img
+              src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/632faa5127f2859f304efd9ec7b962ae-HBrjXAhSqz3c8Bva.jpg"
+              alt="Sofá curvo marfil con vivo rojo en espacio interior MIST"
+              loading="lazy"
+            />
+            <div class="mist-pillar-card__overlay">
+              <span class="mist-pillar-card__tag">Tapicería Inteligente · Antifluido · Pet-friendly</span>
+              <p>Tejidos que resisten manchas y facilitan la limpieza diaria en casa.</p>
+              <a href="articulo.html?slug=telas-inteligentes-facil-lavado-y-resistentes-a-mascotas-copy" class="mist-pillar-card__cta">Explorar &rarr;</a>
+            </div>
+          </div>
         </article>
       </div>
-    </div>
-  </section>
 
-  <!-- DIVISIÓN 3: CARRUSEL DE PIEZAS PROTAGONISTAS (3 COLUMNAS + ORDENAR POR) -->
-  <section class="section-pad band-white" style="padding-top:0;">
-    <div class="container">
-      <div style="display:flex; justify-content:flex-end; align-items:center; gap:0.65rem; margin-bottom:1.4rem;">
-        <span style="font-size:0.76rem; color:var(--muted);">Ordenar por:</span>
-        <select id="manifiestoSort" class="select-sort" aria-label="Ordenar piezas destacadas">
-          <option value="featured">Destacado</option>
-          <option value="price-asc">Precio: Menor a mayor</option>
-          <option value="price-desc">Precio: Mayor a menor</option>
-        </select>
+      <!-- 3. Catálogo inferior (SIN paralaje ni overlay) -->
+      <div class="mist-catalog-block">
+        <div class="mist-catalog-toolbar">
+          <div class="mist-catalog-heading">
+            <h3>Catálogo · Sofás y Chaises</h3>
+            <span id="mistCatalogCount">(6 referencias)</span>
+          </div>
+
+          <label class="mist-sort-wrap">
+            <span>Ordenar por:</span>
+            <select id="mistCatalogSort" aria-label="Ordenar productos">
+              <option value="featured" selected>Destacado</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="mist-catalog-grid" id="mistCatalogGrid"></div>
+        <nav class="mist-catalog-pagination" id="mistCatalogPagination" aria-label="Paginación del catálogo"></nav>
       </div>
-      <div class="product-grid-3" id="manifiestoProdsGrid"></div>
-      <div class="blog-pagination" id="manifiestoProdsNav"></div>
     </div>
   </section>
 
@@ -225,26 +266,64 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229s"></script>
-  <script src="assets/mist-app.js?v=20261229s"></script>
+  <script src="data/mist-catalog.js?v=20261229t"></script>
+  <script src="assets/mist-app.js?v=20261229t"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
+
+      // 1. Paralaje interactivo solo en las 2 tarjetas de servicios (Hecho a Mano / Tapicería Inteligente)
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion) {
+        document.querySelectorAll('[data-parallax-card]').forEach((card) => {
+          card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.setProperty('--px', `${(-nx * 18).toFixed(1)}px`);
+            card.style.setProperty('--py', `${(-ny * 18).toFixed(1)}px`);
+            card.style.setProperty('--rx', `${(-ny * 4.2).toFixed(2)}deg`);
+            card.style.setProperty('--ry', `${(nx * 4.2).toFixed(2)}deg`);
+          });
+          card.addEventListener('pointerleave', () => {
+            card.style.setProperty('--px', '0px');
+            card.style.setProperty('--py', '0px');
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+          });
+        });
+      }
+
+      // 2. Catálogo inferior: Sofás y Chaises (SIN paralaje ni overlay)
       const sofaSlugs = [
         'chaise-modular',
         'sillas-modernas-chaise-lounge',
         'sofa-comodo-chaise-curvy-sofa',
         'bellini-sofa-2-modulos-',
-        'bellini-sofa-modular',
-        'poltrona-sara',
-        'concha-chair',
-        'retro-chair-poltrona',
-        'astro-chair-chrome-edition'
+        'curvy-sofa',
+        'peace-sofa-cama'
       ];
       let showcase = sofaSlugs.map(s => D.products.find(p => p.slug === s)).filter(Boolean);
       if (showcase.length < 6) {
-        showcase = D.products.filter(p => p.collections && p.collections.includes('Sala')).slice(0, 9);
+        showcase = D.products.filter(p => p.collections && (p.collections.includes('Sofás') || p.collections.includes('Sala'))).slice(0, 6);
       }
+
+      const countEl = document.getElementById('mistCatalogCount');
+      if (countEl) countEl.textContent = `(${showcase.length} referencias)`;
+
+      const WISH_KEY = 'mist_services_wishlist_v1';
+      let wishSet = new Set();
+      try {
+        wishSet = new Set(JSON.parse(localStorage.getItem(WISH_KEY) || '[]'));
+      } catch (e) {}
+      const saveWish = () => {
+        try { localStorage.setItem(WISH_KEY, JSON.stringify(Array.from(wishSet))); } catch (e) {}
+      };
+
+      const fmtPrice = (val) => `$${Number(val || 0).toLocaleString('es-CO')} COP`;
+      const gridEl = document.getElementById('mistCatalogGrid');
+      const pagEl = document.getElementById('mistCatalogPagination');
+      const sortEl = document.getElementById('mistCatalogSort');
 
       let curPage = 1;
       let sortMode = 'featured';
@@ -252,25 +331,87 @@
 
       const renderShowcase = () => {
         let list = showcase.slice();
-        if (sortMode === 'price-asc') list.sort((a, b) => a.price - b.price);
-        else if (sortMode === 'price-desc') list.sort((a, b) => b.price - a.price);
+        if (sortMode === 'price-asc') list.sort((a, b) => (a.price || 0) - (b.price || 0));
+        else if (sortMode === 'price-desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
+
         const total = Math.max(1, Math.ceil(list.length / perPage));
         if (curPage > total) curPage = 1;
         const slice = list.slice((curPage - 1) * perPage, curPage * perPage);
-        document.getElementById('manifiestoProdsGrid').innerHTML = slice.map(MistApp.renderProductCard).join('');
-        document.getElementById('manifiestoProdsNav').innerHTML = Array.from({ length: total }, (_, i) => i + 1).map(n =>
-          `<button type="button" class="blog-page-btn ${n === curPage ? 'active' : ''}" onclick="setManifPage(${n})">${n}</button>`
-        ).join('');
+
+        gridEl.innerHTML = slice.map((p) => {
+          const isFav = wishSet.has(p.slug);
+          const imgSrc = (p.images && p.images[0]) || D.brand.ambient_img;
+          const prodUrl = `producto.html?slug=${encodeURIComponent(p.slug)}`;
+          return `
+            <article class="mist-product-card">
+              <div class="mist-product-card__media">
+                <button type="button" class="mist-wish-btn ${isFav ? 'is-active' : ''}" data-wish-slug="${p.slug}" aria-pressed="${isFav}" aria-label="${isFav ? 'Quitar' : 'Guardar'} ${p.title} en favoritos">${isFav ? '♥' : '♡'}</button>
+                <a href="${prodUrl}" class="mist-product-card__img-link">
+                  <img src="${imgSrc}" alt="${p.title}" loading="lazy" />
+                </a>
+              </div>
+              <div class="mist-product-card__body">
+                <span class="mist-product-cat">SOFÁS</span>
+                <h4 class="mist-product-title"><a href="${prodUrl}">${p.title}</a></h4>
+                <div class="mist-product-foot">
+                  <strong class="mist-product-price">${fmtPrice(p.price)}</strong>
+                  <a href="${prodUrl}" class="mist-product-cta" aria-label="Ver ${p.title}">&rarr;</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        gridEl.querySelectorAll('.mist-wish-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slug = btn.dataset.wishSlug;
+            if (wishSet.has(slug)) {
+              wishSet.delete(slug);
+              btn.classList.remove('is-active');
+              btn.setAttribute('aria-pressed', 'false');
+              btn.textContent = '♡';
+            } else {
+              wishSet.add(slug);
+              btn.classList.add('is-active');
+              btn.setAttribute('aria-pressed', 'true');
+              btn.textContent = '♥';
+              if (window.MistApp && MistApp.toast) MistApp.toast('Guardado en favoritos');
+            }
+            saveWish();
+          });
+        });
+
+        let navHtml = `<button type="button" class="mist-page-arrow" data-dir="prev" ${curPage <= 1 ? 'disabled' : ''} aria-label="Página anterior">&larr;</button>`;
+        for (let n = 1; n <= total; n++) {
+          navHtml += `<button type="button" class="mist-page-num ${n === curPage ? 'is-active' : ''}" data-pg="${n}" ${n === curPage ? 'aria-current="page"' : ''}>${n}</button>`;
+        }
+        navHtml += `<button type="button" class="mist-page-arrow" data-dir="next" ${curPage >= total ? 'disabled' : ''} aria-label="Página siguiente">&rarr;</button>`;
+        pagEl.innerHTML = navHtml;
+
+        pagEl.querySelectorAll('[data-pg]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            curPage = Number(btn.dataset.pg);
+            renderShowcase();
+          });
+        });
+        pagEl.querySelectorAll('[data-dir]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.dir === 'prev' && curPage > 1) { curPage--; renderShowcase(); }
+            if (btn.dataset.dir === 'next' && curPage < total) { curPage++; renderShowcase(); }
+          });
+        });
       };
-      window.setManifPage = (n) => { curPage = n; renderShowcase(); };
-      document.getElementById('manifiestoSort').addEventListener('change', (e) => {
-        sortMode = e.target.value;
-        curPage = 1;
-        renderShowcase();
-      });
+
+      if (sortEl) {
+        sortEl.addEventListener('change', (e) => {
+          sortMode = e.target.value;
+          curPage = 1;
+          renderShowcase();
+        });
+      }
       renderShowcase();
 
-      // Mosaico 4x3 (12 fotos) de Nuestra comunidad
+      // 3. Mosaico 4x3 (12 fotos) de Nuestra comunidad
       const communityImgs = D.blogs.slice(0, 12).map(b => ({
         src: b.image,
         alt: b.title,

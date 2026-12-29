@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229s') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229t') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1502,7 +1502,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229s') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229t') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1601,7 +1601,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229s') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229t') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229s') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229t') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3903,7 +3903,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229s') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229t') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4083,7 +4083,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229s') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229t') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -7388,6 +7388,454 @@ textarea.oqps-input {
   .mist-post-card,
   .mist-post-card__media img {
     transition: none !important;
+  }
+}
+
+/* ========================================================
+   MANIFIESTO — NUESTROS SERVICIOS (COLLAGE + PARALAJE + SOFÁS)
+   ======================================================== */
+.mist-services {
+  --svc-bg: #F6F3EC;
+  --svc-surface: #FFFFFF;
+  --svc-soft: #EFEBE2;
+  --svc-ink: #17332F;
+  --svc-muted: #4E5B57;
+  --svc-border: rgba(23, 51, 47, 0.14);
+  background: var(--svc-bg);
+  color: var(--svc-ink);
+  padding: clamp(3.2rem, 6vw, 5.2rem) clamp(1.25rem, 4vw, 3rem);
+  position: relative;
+}
+.mist-services__container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* 1. Hero collage + texto */
+.mist-services__hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(2.4rem, 4.5vw, 3.4rem);
+}
+.mist-services__collage img {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.mist-services__intro {
+  text-align: center;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.mist-services__title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--svc-ink);
+}
+.mist-services__script {
+  font-weight: 400;
+  font-size: 1.24em;
+  display: block;
+  line-height: 0.92;
+  color: var(--svc-ink);
+  margin-top: 0.12rem;
+}
+.mist-services__copy,
+.mist-services__meta {
+  margin: 0 0 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--svc-muted);
+}
+.mist-services__meta strong {
+  color: var(--svc-ink);
+}
+.mist-services__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--svc-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--svc-ink);
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+.mist-services__link:hover {
+  opacity: 0.72;
+}
+.mist-services__link:focus-visible {
+  outline: 2px solid var(--svc-ink);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* 2. Pilares 2 columnas: paralaje 3D + overlay revelado en hover */
+.mist-services__pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.45rem;
+  margin-bottom: clamp(2.8rem, 5vw, 3.8rem);
+}
+.mist-pillar-card {
+  --px: 0px;
+  --py: 0px;
+  --rx: 0deg;
+  --ry: 0deg;
+  background: var(--svc-surface);
+  border: 1px solid var(--svc-border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}
+.mist-pillar-card:hover,
+.mist-pillar-card:focus-within,
+.mist-pillar-card:focus-visible {
+  box-shadow: 0 18px 36px rgba(23, 51, 47, 0.16);
+}
+.mist-pillar-card:focus-visible {
+  outline: 2px solid var(--svc-ink);
+  outline-offset: 3px;
+}
+.mist-pillar-card__head {
+  background: var(--svc-soft);
+  padding: 1.15rem 1.35rem;
+}
+.mist-pillar-card__head h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--svc-ink);
+}
+.mist-pillar-card__head p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--svc-muted);
+  line-height: 1.48;
+}
+.mist-pillar-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3.2;
+  overflow: hidden;
+  background: #DFDCD4;
+}
+.mist-pillar-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: translate3d(var(--px), var(--py), 0) scale(1.09);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.mist-pillar-card__overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2.4rem 1.35rem 1.25rem;
+  color: #FFFFFF;
+  background: linear-gradient(
+    to top,
+    rgba(15, 42, 36, 0.94) 0%,
+    rgba(23, 51, 47, 0.70) 58%,
+    rgba(23, 51, 47, 0) 100%
+  );
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mist-pillar-card:hover .mist-pillar-card__overlay,
+.mist-pillar-card:focus-within .mist-pillar-card__overlay,
+.mist-pillar-card:focus-visible .mist-pillar-card__overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mist-pillar-card__tag {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.3rem;
+}
+.mist-pillar-card__overlay p {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.48;
+}
+.mist-pillar-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+  padding-bottom: 1px;
+}
+.mist-pillar-card__cta:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* 3. Catálogo inferior (SIN paralaje ni overlay) */
+.mist-catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+  flex-wrap: wrap;
+}
+.mist-catalog-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.mist-catalog-heading h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--svc-ink);
+}
+.mist-catalog-heading span {
+  font-size: 0.82rem;
+  color: var(--svc-muted);
+}
+.mist-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--svc-muted);
+}
+.mist-sort-wrap select {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--svc-border);
+  background: var(--svc-surface);
+  color: var(--svc-ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mist-sort-wrap select:focus-visible {
+  outline: 2px solid var(--svc-ink);
+  outline-offset: 2px;
+}
+
+.mist-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.3rem;
+}
+.mist-product-card {
+  background: var(--svc-surface);
+  border: 1px solid var(--svc-border);
+  border-radius: 18px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+}
+.mist-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(23, 51, 47, 0.08);
+}
+.mist-product-card__media {
+  position: relative;
+  background: #F2EFE8;
+  border-radius: 12px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.mist-product-card__img-link {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.mist-product-card__media img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.35s var(--ease);
+}
+.mist-product-card:hover .mist-product-card__media img {
+  transform: scale(1.03);
+}
+.mist-wish-btn {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--svc-border);
+  background: var(--svc-surface);
+  color: var(--svc-ink);
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+.mist-wish-btn:active {
+  transform: scale(0.94);
+}
+.mist-wish-btn.is-active {
+  background: var(--svc-ink);
+  color: #FFFFFF;
+  border-color: var(--svc-ink);
+}
+.mist-wish-btn:focus-visible {
+  outline: 2px solid var(--svc-ink);
+  outline-offset: 2px;
+}
+.mist-product-card__body {
+  padding: 0.85rem 0.25rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.mist-product-cat {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--svc-muted);
+}
+.mist-product-title {
+  margin: 0.25rem 0 0.7rem;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--svc-ink);
+}
+.mist-product-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.mist-product-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mist-product-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mist-product-price {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--svc-ink);
+}
+.mist-product-cta {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--svc-ink);
+  color: #FFFFFF;
+  text-decoration: none;
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.mist-product-cta:hover {
+  transform: translateX(2px);
+  background: #0F2622;
+}
+.mist-product-cta:focus-visible {
+  outline: 2px solid var(--svc-ink);
+  outline-offset: 3px;
+}
+
+/* Paginación circular */
+.mist-catalog-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.mist-page-num,
+.mist-page-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--svc-ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.mist-page-num:hover:not(.is-active),
+.mist-page-arrow:hover:not(:disabled) {
+  background: rgba(23, 51, 47, 0.08);
+}
+.mist-page-num.is-active {
+  background: var(--svc-ink);
+  color: #FFFFFF;
+}
+.mist-page-arrow:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.mist-page-num:focus-visible,
+.mist-page-arrow:focus-visible {
+  outline: 2px solid var(--svc-ink);
+  outline-offset: 2px;
+}
+
+@media (hover: none) {
+  .mist-pillar-card__overlay {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .mist-services__hero,
+  .mist-services__pillars,
+  .mist-catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .mist-pillar-card {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-pillar-card,
+  .mist-pillar-card__media img,
+  .mist-pillar-card__overlay,
+  .mist-product-card,
+  .mist-product-card__media img {
+    transition: none !important;
+    transform: none !important;
   }
 }
 
