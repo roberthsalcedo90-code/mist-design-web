@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manifiesto &amp; Materiales de Origen — MIST DESIGN</title>
   <meta name="description" content="Muebles Colombianos y Mobiliario Moderno inspirados en la Bauhaus: Madera maciza de Flor Morado, textiles inteligentes pet-friendly y manufactura artesanal bajo pedido." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229u" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229v" />
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       </div>
 
       <div class="manifiesto-hero-art">
-        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229u" alt="Collage Nuestro Manifiesto MIST 2025">
+        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229v" alt="Collage Nuestro Manifiesto MIST 2025">
       </div>
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
@@ -281,8 +281,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229u"></script>
-  <script src="assets/mist-app.js?v=20261229u"></script>
+  <script src="data/mist-catalog.js?v=20261229v"></script>
+  <script src="assets/mist-app.js?v=20261229v"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -326,16 +326,6 @@
       const countEl = document.getElementById('mistCatalogCount');
       if (countEl) countEl.textContent = `(${showcase.length} referencias)`;
 
-      const WISH_KEY = 'mist_services_wishlist_v1';
-      let wishSet = new Set();
-      try {
-        wishSet = new Set(JSON.parse(localStorage.getItem(WISH_KEY) || '[]'));
-      } catch (e) {}
-      const saveWish = () => {
-        try { localStorage.setItem(WISH_KEY, JSON.stringify(Array.from(wishSet))); } catch (e) {}
-      };
-
-      const fmtPrice = (val) => `$${Number(val || 0).toLocaleString('es-CO')} COP`;
       const gridEl = document.getElementById('mistCatalogGrid');
       const pagEl = document.getElementById('mistCatalogPagination');
       const sortEl = document.getElementById('mistCatalogSort');
@@ -353,48 +343,7 @@
         if (curPage > total) curPage = 1;
         const slice = list.slice((curPage - 1) * perPage, curPage * perPage);
 
-        gridEl.innerHTML = slice.map((p) => {
-          const isFav = wishSet.has(p.slug);
-          const imgSrc = (p.images && p.images[0]) || D.brand.ambient_img;
-          const prodUrl = `producto.html?slug=${encodeURIComponent(p.slug)}`;
-          return `
-            <article class="mist-product-card">
-              <div class="mist-product-card__media">
-                <button type="button" class="mist-wish-btn ${isFav ? 'is-active' : ''}" data-wish-slug="${p.slug}" aria-pressed="${isFav}" aria-label="${isFav ? 'Quitar' : 'Guardar'} ${p.title} en favoritos">${isFav ? '♥' : '♡'}</button>
-                <a href="${prodUrl}" class="mist-product-card__img-link">
-                  <img src="${imgSrc}" alt="${p.title}" loading="lazy" />
-                </a>
-              </div>
-              <div class="mist-product-card__body">
-                <span class="mist-product-cat">SOFÁS</span>
-                <h4 class="mist-product-title"><a href="${prodUrl}">${p.title}</a></h4>
-                <div class="mist-product-foot">
-                  <strong class="mist-product-price">${fmtPrice(p.price)}</strong>
-                  <a href="${prodUrl}" class="mist-product-cta" aria-label="Ver ${p.title}">&rarr;</a>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        gridEl.querySelectorAll('.mist-wish-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const slug = btn.dataset.wishSlug;
-            if (wishSet.has(slug)) {
-              wishSet.delete(slug);
-              btn.classList.remove('is-active');
-              btn.setAttribute('aria-pressed', 'false');
-              btn.textContent = '♡';
-            } else {
-              wishSet.add(slug);
-              btn.classList.add('is-active');
-              btn.setAttribute('aria-pressed', 'true');
-              btn.textContent = '♥';
-              if (window.MistApp && MistApp.toast) MistApp.toast('Guardado en favoritos');
-            }
-            saveWish();
-          });
-        });
+        gridEl.innerHTML = slice.map(MistApp.renderProductCard).join('');
 
         let navHtml = `<button type="button" class="mist-page-arrow" data-dir="prev" ${curPage <= 1 ? 'disabled' : ''} aria-label="Página anterior">&larr;</button>`;
         for (let n = 1; n <= total; n++) {
