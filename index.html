@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261228h" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229a" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -73,67 +77,195 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (MOBILIARIO PET-FRIENDLY + SLIDER 3 FOTOS + GRID 4 COLS) -->
-  <section class="section-pad pets-showcase-band">
-    <img class="pets-texture-bg" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/subtiitulo-DXrp0CzQY9e9VCG9.jpg" alt="" aria-hidden="true">
-    <div class="container" style="position:relative; z-index:2;">
-      <div class="mist-manifesto-grid" style="margin-bottom:2.8rem; align-items:stretch;">
-        <div class="manifesto-left-card" style="height:100%; justify-content:space-between; gap:1.4rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
-            <span class="mist-kicker" style="color:var(--terra); margin:0;">PIEZAS | MASCOTAS</span>
-            <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/logo-pet-mist-6kRTY8NOzDNnAAZz.png" alt="Logo Pet Mist" style="height:46px; width:auto;">
-          </div>
+  <!-- DIVISIÓN 4: PIEZAS | MASCOTAS (EDITORIAL FILM 27S + PRODUCTOS DE LA WEB) -->
+  <section class="pets-film-band" id="mascotas" aria-label="Colección Mascotas — Mist Design Co.">
+    <div class="container">
+      <div class="pets-film-head">
+        <div>
+          <span class="mist-kicker" style="color:var(--sand); margin:0 0 0.45rem;">PIEZAS | MASCOTAS · EDITORIAL FILM</span>
+          <h2 class="mist-h1" style="color:#FFFFFF; margin:0;">
+            Mobiliario <span class="font-bimbo" style="color:var(--sand); font-size:1.25em;">pet-friendly</span>
+          </h2>
+        </div>
+        <div class="pets-film-head-meta">
+          <span>16:9 &middot; 27.0s &middot; Sin audio</span>
+          <a href="catalogo.html?col=Mascotas" class="btn-mist-white">Ver línea Mascotas &rarr;</a>
+        </div>
+      </div>
 
-          <div>
-            <h2 class="mist-h2" style="font-size:clamp(1.75rem, 2.7vw, 2.35rem); line-height:1.18; margin:0 0 0.75rem;">
-              Mobiliario <span class="font-bimbo" style="color:var(--forest-btn); font-size:1.28em;">pet-friendly</span>
-            </h2>
-            <p style="font-size:0.92rem; color:var(--body); margin:0 0 1.25rem; line-height:1.65;">
-              Diseño inspirado para quienes siempre están presentes y hacen que nuestro hogar nunca se sienta solo. Telas resistentes, antifluido y estructuras pensadas para convivir contigo.
-            </p>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
-              <div style="background:var(--bg); border:1px solid var(--hairline); border-radius:12px; padding:0.7rem 0.9rem;">
-                <strong style="display:block; font-size:0.78rem; color:var(--ink);">Tapizado Antifluido</strong>
-                <span style="font-size:0.72rem; color:var(--muted);">Limpieza rápida y sin marcas</span>
-              </div>
-              <div style="background:var(--bg); border:1px solid var(--hairline); border-radius:12px; padding:0.7rem 0.9rem;">
-                <strong style="display:block; font-size:0.78rem; color:var(--ink);">Madera Flor Morado</strong>
-                <span style="font-size:0.72rem; color:var(--muted);">Hecho a mano en Colombia</span>
-              </div>
+      <!-- Escenario 16:9 Motion Graphic 27s -->
+      <div id="petFilmStage" class="pets-film-stage" aria-label="Mist Design Co. Mascotas — Motion Graphic 27 segundos">
+
+        <!-- SCENE 1 (0.0s - 4.5s): INTRO -->
+        <article id="pf-scene-1" class="pf-scene" style="z-index: 1;">
+          <div class="pf-scene-media">
+            <div id="pf-img-1" class="pf-title-card">
+              <img class="pf-title-emblem" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/logo-pet-mist-6kRTY8NOzDNnAAZz.png" alt="Mist Design Pet">
+              <p class="pf-editorial-display">Mist Design Co.</p>
+              <p class="pf-editorial-kicker">Mobiliario mid-century moderno &middot; Hecho en Colombia</p>
             </div>
           </div>
-
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.85rem; flex-wrap:wrap;">
-            <a href="catalogo.html?col=Mascotas" class="btn-mist">Ver línea Mascotas &rarr;</a>
-            <span style="font-size:0.74rem; font-weight:600; color:var(--muted);">Mesa Perro &middot; Nido Perro &middot; Mesa Gato</span>
+          <div class="pf-intro-hairline" aria-hidden="true">
+            <div class="pf-intro-hairline-fill" id="pf-intro-line"></div>
           </div>
+        </article>
+
+        <!-- SCENE 2 (4.5s - 10.5s): PRODUCT 01 — MESA AUXILIAR MASCOTAS -->
+        <article id="pf-scene-2" class="pf-scene" style="z-index: 2;">
+          <div class="pf-scene-media">
+            <img id="pf-img-2" class="pf-scene-img" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mesa-perro-mueble-diseno-bogota-BbjGc8Jvvp1quWFy.png" alt="Mesa Auxiliar Mascotas" />
+          </div>
+          <div class="pf-caption-scrim" aria-hidden="true"></div>
+          <div class="pf-corner-brand" id="pf-cb-2">Mist Design Co.</div>
+          <div class="pf-corner-year" id="pf-cy-2">Colección</div>
+          <div class="pf-caption-safe" id="pf-cap-2">
+            <span class="pf-caption-mask">
+              <span class="pf-caption-line">
+                <span class="pf-caption-num">01</span>
+                <span class="pf-caption-dash"></span>
+                <span class="pf-caption-title">Mesa Auxiliar Mascotas</span>
+              </span>
+            </span>
+            <span class="pf-caption-mask">
+              <span class="pf-caption-sub">Madera natural &middot; Diseño funcional</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- SCENE 3 (10.5s - 16.5s): PRODUCT 02 — MODELO NIDO TRADICIONAL -->
+        <article id="pf-scene-3" class="pf-scene" style="z-index: 3;">
+          <div class="pf-scene-media">
+            <img id="pf-img-3" class="pf-scene-img" src="https://cdn.zyrosite.com/cdn-ecommerce/store_01KHYQRWYTXY0H9PKGNAQVTEEF/assets/c9f3e1af-3132-4235-8e00-483a919a9223.png" alt="Modelo Nido Tradicional" />
+          </div>
+          <div class="pf-caption-scrim" aria-hidden="true"></div>
+          <div class="pf-corner-brand" id="pf-cb-3">Mist Design Co.</div>
+          <div class="pf-corner-year" id="pf-cy-3">Colección</div>
+          <div class="pf-caption-safe" id="pf-cap-3">
+            <span class="pf-caption-mask">
+              <span class="pf-caption-line">
+                <span class="pf-caption-num">02</span>
+                <span class="pf-caption-dash"></span>
+                <span class="pf-caption-title">Modelo Nido Tradicional</span>
+              </span>
+            </span>
+            <span class="pf-caption-mask">
+              <span class="pf-caption-sub">Estructura vertical &middot; Acabados hechos a mano</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- SCENE 4 (16.5s - 22.5s): PRODUCT 03 — CAMA CIRCULAR -->
+        <article id="pf-scene-4" class="pf-scene" style="z-index: 4;">
+          <div class="pf-scene-media">
+            <img id="pf-img-4" class="pf-scene-img" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/nido-perro-mueble-diseno-bogota-n1GeHv7WbAqqpiKX.png" alt="Cama Circular" />
+          </div>
+          <div class="pf-caption-scrim" aria-hidden="true"></div>
+          <div class="pf-corner-brand" id="pf-cb-4">Mist Design Co.</div>
+          <div class="pf-corner-year" id="pf-cy-4">Colección</div>
+          <div class="pf-caption-safe" id="pf-cap-4">
+            <span class="pf-caption-mask">
+              <span class="pf-caption-line">
+                <span class="pf-caption-num">03</span>
+                <span class="pf-caption-dash"></span>
+                <span class="pf-caption-title">Cama Circular</span>
+              </span>
+            </span>
+            <span class="pf-caption-mask">
+              <span class="pf-caption-sub">Confort mid-century &middot; Materiales cálidos</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- SCENE 5 (22.5s - 27.0s): OUTRO -->
+        <article id="pf-scene-5" class="pf-scene" style="z-index: 5;">
+          <div class="pf-scene-media">
+            <div id="pf-img-5" class="pf-title-card">
+              <p class="pf-editorial-display">Mist Design Co.</p>
+              <span class="pf-outro-rule" aria-hidden="true"></span>
+              <p class="pf-editorial-kicker">mistdesignco.com &middot; Bogotá, Colombia</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="pf-editorial-grain" aria-hidden="true"></div>
+      </div>
+
+      <!-- Barra discreta de controles (fuera del marco 16:9) -->
+      <div class="pf-controls-bar" role="region" aria-label="Controles de reproducción del film editorial">
+        <div class="pf-scrubber-row">
+          <span id="pf-time-current" class="pf-timecode">00:00</span>
+          <input id="pf-scrubber" class="pf-scrubber" type="range" min="0" max="27" step="0.01" value="0" aria-label="Línea de tiempo del video editorial" />
+          <span class="pf-timecode pf-timecode--muted">00:27</span>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:0.75rem; height:100%;">
-          <div style="position:relative; border-radius:20px; overflow:hidden; background:#FFFFFF; border:1px solid var(--hairline); flex:1; min-height:290px;">
-            <img id="petShowcaseImg" src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mesa-perro-mueble-diseno-bogota-BbjGc8Jvvp1quWFy.png" alt="Mobiliario Pet-Friendly Mist" style="width:100%; height:100%; object-fit:cover;">
-            <div style="position:absolute; bottom:0.75rem; right:0.75rem; display:flex; gap:0.5rem;">
-              <button type="button" class="pets-neu-arrow" onclick="cyclePet(-1)" aria-label="Pieza anterior">&#8249;</button>
-              <button type="button" class="pets-neu-arrow" onclick="cyclePet(1)" aria-label="Pieza siguiente">&#8250;</button>
-            </div>
+        <div class="pf-transport-row">
+          <div class="pf-btn-group">
+            <button id="pf-btn-play" class="pf-ctrl-btn" type="button" title="Reproducir / Pausar">
+              <svg id="pf-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+              <svg id="pf-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span id="pf-label-play">Pausa</span>
+            </button>
+
+            <button id="pf-btn-restart" class="pf-ctrl-btn" type="button" title="Reiniciar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span class="pf-hide-sm">Reiniciar</span>
+            </button>
+
+            <button id="pf-btn-loop" class="pf-ctrl-btn is-active" type="button" title="Activar/Desactivar bucle">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="17 1 21 5 17 9" />
+                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                <polyline points="7 23 3 19 7 15" />
+                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+              </svg>
+              <span class="pf-hide-sm">Bucle</span>
+            </button>
           </div>
-          <div class="pets-slider-thumbs" id="petThumbs" style="margin-top:0;">
-            <button type="button" class="pets-slide-btn active" onclick="setPet(0)">
-              <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mesa-perro-mueble-diseno-bogota-BbjGc8Jvvp1quWFy.png" alt="Mesa Perro">
-              <span>Mesa Perro</span>
-            </button>
-            <button type="button" class="pets-slide-btn" onclick="setPet(1)">
-              <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/nido-perro-mueble-diseno-bogota-n1GeHv7WbAqqpiKX.png" alt="Nido Perro">
-              <span>Nido Perro</span>
-            </button>
-            <button type="button" class="pets-slide-btn" onclick="setPet(2)">
-              <img src="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mesa-gato-mueble-diseno-bogota-rFqBu7JuO3EfHNv5.png" alt="Mesa Gato">
-              <span>Mesa Gato</span>
+
+          <nav class="pf-markers-nav" aria-label="Escenas del film">
+            <button class="pf-marker-btn active" data-time="0" data-scene="1" type="button">Intro</button>
+            <button class="pf-marker-btn" data-time="4.5" data-scene="2" type="button">01</button>
+            <button class="pf-marker-btn" data-time="10.5" data-scene="3" type="button">02</button>
+            <button class="pf-marker-btn" data-time="16.5" data-scene="4" type="button">03</button>
+            <button class="pf-marker-btn" data-time="22.5" data-scene="5" type="button">Outro</button>
+          </nav>
+
+          <div class="pf-btn-group">
+            <button id="pf-btn-fullscreen" class="pf-ctrl-btn" type="button" title="Pantalla completa">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+                <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+                <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+              </svg>
+              <span class="pf-hide-sm">Pantalla completa</span>
             </button>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
+  <!-- PRODUCTOS MASCOTAS (TAL CUAL EN LA WEB) -->
+  <section class="section-pad pets-products-band" aria-label="Productos de la línea Mascotas">
+    <div class="container">
+      <div class="split-band" style="align-items:end; margin-bottom:2rem;">
+        <div>
+          <span class="mist-kicker" style="color:var(--terra);">PIEZAS | MASCOTAS</span>
+          <h2 class="mist-h1">Línea <span class="font-bimbo" style="color:var(--forest-btn); font-size:1.25em;">Mascotas</span></h2>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <a href="catalogo.html?col=Mascotas" class="btn-mist-outline">Ver toda la línea Mascotas &rarr;</a>
+        </div>
+      </div>
       <div class="product-grid" id="homePetsGrid"></div>
     </div>
   </section>
@@ -175,7 +307,7 @@
         <!-- Celda principal: Colección Cromo / Tendencia -->
         <article class="mist-card mist-card-hero">
           <div class="mist-bento-media mist-bento-media--hero">
-            <img class="mist-reveal-img" src="assets/img/5-6HG304T51ZvgqKnZ.png?v=20261228h" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy">
+            <img class="mist-reveal-img" src="assets/img/5-6HG304T51ZvgqKnZ.png?v=20261229a" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy">
             <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
           <div class="mist-card-body">
@@ -389,8 +521,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261228h"></script>
-  <script src="assets/mist-app.js?v=20261228h"></script>
+  <script src="data/mist-catalog.js?v=20261229a"></script>
+  <script src="assets/mist-app.js?v=20261229a"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -432,21 +564,210 @@
         }
       });
 
-      // Slider Mascotas (3 imágenes exactas)
-      const petImgs = [
-        'https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mesa-perro-mueble-diseno-bogota-BbjGc8Jvvp1quWFy.png',
-        'https://assets.zyrosite.com/xnVtBOd44LiC4fNz/nido-perro-mueble-diseno-bogota-n1GeHv7WbAqqpiKX.png',
-        'https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mesa-gato-mueble-diseno-bogota-rFqBu7JuO3EfHNv5.png'
-      ];
-      let petIdx = 0;
-      window.setPet = (idx) => {
-        petIdx = (idx + petImgs.length) % petImgs.length;
-        document.getElementById('petShowcaseImg').src = petImgs[petIdx];
-        document.querySelectorAll('#petThumbs .pets-slide-btn').forEach((btn, i) => {
-          btn.classList.toggle('active', i === petIdx);
+      // Motion Graphic Editorial 27s (GSAP) para la sección Mascotas
+      const initPetsEditorialFilm = () => {
+        const stageWrapper = document.getElementById('petFilmStage');
+        if (!stageWrapper || typeof window.gsap === 'undefined') return;
+
+        const DURATION = 27.0;
+        let isLooping = true;
+        let isScrubbing = false;
+        let userPaused = false;
+
+        const scrubber = document.getElementById('pf-scrubber');
+        const timeCurrent = document.getElementById('pf-time-current');
+        const btnPlay = document.getElementById('pf-btn-play');
+        const iconPlay = document.getElementById('pf-icon-play');
+        const iconPause = document.getElementById('pf-icon-pause');
+        const labelPlay = document.getElementById('pf-label-play');
+        const btnRestart = document.getElementById('pf-btn-restart');
+        const btnLoop = document.getElementById('pf-btn-loop');
+        const btnFullscreen = document.getElementById('pf-btn-fullscreen');
+        const markerButtons = Array.from(document.querySelectorAll('.pf-marker-btn'));
+
+        const formatTime = (sec) => {
+          const clamped = Math.max(0, Math.min(DURATION, sec));
+          const m = Math.floor(clamped / 60);
+          const s = Math.floor(clamped % 60);
+          return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        };
+
+        const updateActiveMarker = (t) => {
+          let activeScene = '1';
+          if (t >= 22.5) activeScene = '5';
+          else if (t >= 16.5) activeScene = '4';
+          else if (t >= 10.5) activeScene = '3';
+          else if (t >= 4.5) activeScene = '2';
+          markerButtons.forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.scene === activeScene);
+          });
+        };
+
+        const syncPlayButton = (playing) => {
+          iconPause.hidden = !playing;
+          iconPlay.hidden = playing;
+          labelPlay.textContent = playing ? 'Pausa' : 'Reproducir';
+        };
+
+        gsap.set('#petFilmStage .pf-scene', { autoAlpha: 0 });
+        gsap.set('#pf-scene-1', { autoAlpha: 1 });
+        gsap.set('#pf-img-1', { scale: 1.03, xPercent: 0, yPercent: 0 });
+        gsap.set('#pf-intro-line', { scaleX: 0 });
+
+        gsap.set('#pf-scene-2', { clipPath: 'inset(0% 0% 0% 0%)' });
+        gsap.set('#pf-img-2', { scale: 1.0, xPercent: 0, yPercent: 0 });
+        gsap.set(['#pf-cap-2 .pf-caption-line', '#pf-cap-2 .pf-caption-sub'], { yPercent: 115, opacity: 0 });
+        gsap.set('#pf-cap-2 .pf-caption-dash', { scaleX: 0 });
+        gsap.set(['#pf-cb-2', '#pf-cy-2'], { opacity: 0, y: -6 });
+
+        gsap.set('#pf-scene-3', { clipPath: 'inset(0% 0% 100% 0%)' });
+        gsap.set('#pf-img-3', { scale: 1.04, yPercent: 2.2 });
+        gsap.set(['#pf-cap-3 .pf-caption-line', '#pf-cap-3 .pf-caption-sub'], { yPercent: 115, opacity: 0 });
+        gsap.set('#pf-cap-3 .pf-caption-dash', { scaleX: 0 });
+        gsap.set(['#pf-cb-3', '#pf-cy-3'], { opacity: 0, y: -6 });
+
+        gsap.set('#pf-scene-4', { clipPath: 'inset(0% 0% 0% 0%)' });
+        gsap.set('#pf-img-4', { scale: 1.0, xPercent: 0, yPercent: 0 });
+        gsap.set(['#pf-cap-4 .pf-caption-line', '#pf-cap-4 .pf-caption-sub'], { yPercent: 115, opacity: 0 });
+        gsap.set('#pf-cap-4 .pf-caption-dash', { scaleX: 0 });
+        gsap.set(['#pf-cb-4', '#pf-cy-4'], { opacity: 0, y: -6 });
+
+        gsap.set('#pf-img-5', { scale: 1.03 });
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const tl = gsap.timeline({
+          paused: true,
+          onUpdate: () => {
+            const t = tl.time();
+            if (!isScrubbing) scrubber.value = t.toFixed(2);
+            timeCurrent.textContent = formatTime(t);
+            updateActiveMarker(t);
+          },
+          onComplete: () => {
+            if (isLooping) tl.restart();
+            else syncPlayButton(false);
+          }
+        });
+
+        // SCENE 1 (0.0s - 4.5s)
+        tl.fromTo('#pf-img-1', { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1.0, duration: 1.6, ease: 'power2.inOut' }, 0.0);
+        tl.to('#pf-img-1', { scale: 1.012, duration: 2.9, ease: 'sine.inOut' }, 1.6);
+        tl.to('#pf-intro-line', { scaleX: 1, duration: 3.4, ease: 'power2.inOut' }, 0.4);
+        tl.to('#pf-scene-1', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 4.1);
+
+        // SCENE 2 (4.5s - 10.5s)
+        tl.fromTo('#pf-scene-2', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 4.2);
+        tl.fromTo('#pf-img-2', { scale: 1.0, xPercent: 0, yPercent: 0 }, { scale: 1.05, xPercent: -1.1, yPercent: -0.6, duration: 6.3, ease: 'sine.inOut' }, 4.2);
+        tl.to(['#pf-cb-2', '#pf-cy-2'], { opacity: 1, y: 0, duration: 0.8, ease: 'power2.inOut' }, 4.9);
+        tl.to('#pf-cap-2 .pf-caption-line', { yPercent: 0, opacity: 1, duration: 0.95, ease: 'power3.inOut' }, 5.0);
+        tl.to('#pf-cap-2 .pf-caption-dash', { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 5.3);
+        tl.to('#pf-cap-2 .pf-caption-sub', { yPercent: 0, opacity: 1, duration: 0.85, ease: 'power3.inOut' }, 5.35);
+        tl.to(['#pf-cap-2 .pf-caption-line', '#pf-cap-2 .pf-caption-sub'], { yPercent: -110, opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 9.7);
+        tl.to(['#pf-cb-2', '#pf-cy-2'], { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 9.7);
+        tl.to('#pf-scene-2', { autoAlpha: 0, duration: 0.9, ease: 'power2.inOut' }, 10.15);
+
+        // SCENE 3 (10.5s - 16.5s)
+        tl.set('#pf-scene-3', { autoAlpha: 1 }, 10.05);
+        tl.fromTo('#pf-scene-3', { clipPath: 'inset(100% 0% 0% 0%)', autoAlpha: 0.4 }, { clipPath: 'inset(0% 0% 0% 0%)', autoAlpha: 1, duration: 1.05, ease: 'power3.inOut' }, 10.05);
+        tl.fromTo('#pf-img-3', { scale: 1.04, yPercent: 2.2 }, { scale: 1.0, yPercent: -1.4, duration: 6.4, ease: 'sine.inOut' }, 10.1);
+        tl.to(['#pf-cb-3', '#pf-cy-3'], { opacity: 1, y: 0, duration: 0.8, ease: 'power2.inOut' }, 11.0);
+        tl.to('#pf-cap-3 .pf-caption-line', { yPercent: 0, opacity: 1, duration: 0.95, ease: 'power3.inOut' }, 11.1);
+        tl.to('#pf-cap-3 .pf-caption-dash', { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 11.4);
+        tl.to('#pf-cap-3 .pf-caption-sub', { yPercent: 0, opacity: 1, duration: 0.85, ease: 'power3.inOut' }, 11.45);
+        tl.to(['#pf-cap-3 .pf-caption-line', '#pf-cap-3 .pf-caption-sub'], { yPercent: -110, opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 15.7);
+        tl.to(['#pf-cb-3', '#pf-cy-3'], { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 15.7);
+        tl.to('#pf-scene-3', { autoAlpha: 0, duration: 0.95, ease: 'power2.inOut' }, 16.1);
+
+        // SCENE 4 (16.5s - 22.5s)
+        tl.fromTo('#pf-scene-4', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.95, ease: 'power2.inOut' }, 16.1);
+        tl.fromTo('#pf-img-4', { scale: 1.0, xPercent: 0, yPercent: 0 }, { scale: 1.055, xPercent: -0.6, yPercent: 0.3, duration: 6.4, ease: 'sine.inOut' }, 16.1);
+        tl.to(['#pf-cb-4', '#pf-cy-4'], { opacity: 1, y: 0, duration: 0.8, ease: 'power2.inOut' }, 17.0);
+        tl.to('#pf-cap-4 .pf-caption-line', { yPercent: 0, opacity: 1, duration: 0.95, ease: 'power3.inOut' }, 17.1);
+        tl.to('#pf-cap-4 .pf-caption-dash', { scaleX: 1, duration: 0.7, ease: 'power2.inOut' }, 17.4);
+        tl.to('#pf-cap-4 .pf-caption-sub', { yPercent: 0, opacity: 1, duration: 0.85, ease: 'power3.inOut' }, 17.45);
+        tl.to(['#pf-cap-4 .pf-caption-line', '#pf-cap-4 .pf-caption-sub'], { yPercent: -110, opacity: 0, duration: 0.6, ease: 'power2.inOut' }, 21.7);
+        tl.to(['#pf-cb-4', '#pf-cy-4'], { opacity: 0, duration: 0.5, ease: 'power2.inOut' }, 21.7);
+        tl.to('#pf-scene-4', { autoAlpha: 0, duration: 1.0, ease: 'power2.inOut' }, 22.1);
+
+        // SCENE 5 (22.5s - 27.0s)
+        tl.fromTo('#pf-scene-5', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.1, ease: 'power2.inOut' }, 22.1);
+        tl.fromTo('#pf-img-5', { scale: 1.03 }, { scale: 1.0, duration: 2.8, ease: 'power2.inOut' }, 22.2);
+        tl.to({}, { duration: 2.0 }, 25.0);
+        tl.duration(DURATION);
+
+        if (reduceMotion) {
+          tl.time(5.6);
+          syncPlayButton(false);
+        } else if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !userPaused) {
+                tl.play();
+                syncPlayButton(true);
+              } else if (!entry.isIntersecting && !tl.paused()) {
+                tl.pause();
+                syncPlayButton(false);
+              }
+            });
+          }, { threshold: 0.25 });
+          io.observe(stageWrapper);
+        } else {
+          tl.play();
+          syncPlayButton(true);
+        }
+
+        btnPlay.addEventListener('click', () => {
+          if (tl.paused()) {
+            userPaused = false;
+            if (tl.progress() >= 0.999) tl.restart();
+            else tl.play();
+            syncPlayButton(true);
+          } else {
+            userPaused = true;
+            tl.pause();
+            syncPlayButton(false);
+          }
+        });
+
+        btnRestart.addEventListener('click', () => {
+          userPaused = false;
+          tl.restart();
+          syncPlayButton(true);
+        });
+
+        btnLoop.addEventListener('click', () => {
+          isLooping = !isLooping;
+          btnLoop.classList.toggle('is-active', isLooping);
+        });
+
+        scrubber.addEventListener('pointerdown', () => { isScrubbing = true; });
+        scrubber.addEventListener('pointerup', () => { isScrubbing = false; });
+        scrubber.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          tl.time(val);
+          timeCurrent.textContent = formatTime(val);
+          updateActiveMarker(val);
+        });
+
+        markerButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetTime = parseFloat(btn.dataset.time);
+            tl.time(targetTime);
+            timeCurrent.textContent = formatTime(targetTime);
+            scrubber.value = targetTime.toFixed(2);
+            updateActiveMarker(targetTime);
+          });
+        });
+
+        btnFullscreen.addEventListener('click', () => {
+          if (!document.fullscreenElement) stageWrapper.requestFullscreen().catch(() => {});
+          else document.exitFullscreen().catch(() => {});
         });
       };
-      window.cyclePet = (d) => window.setPet(petIdx + d);
+
+      if (document.readyState === 'complete') initPetsEditorialFilm();
+      else window.addEventListener('load', initPetsEditorialFilm);
     })();
   </script>
 </body>
