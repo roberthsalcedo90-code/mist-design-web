@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="75 piezas únicas en mobiliario Mid-Century artesanal colombiano hechas a mano en Bogotá." />
   <meta name="twitter:image" content="https://roberthsalcedo90-code.github.io/mist-design-web/assets/img/banner-catalogo-mist.jpg" />
 
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230w" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230x" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -57,7 +57,7 @@
   <section class="catalog-hero-banner" aria-label="Catálogo MIST DESIGN — Muebles artesanales y piezas únicas">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="catalog-hero-inner">
-      <img src="assets/img/banner-catalogo-art.png?v=20261230w" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async">
+      <img src="assets/img/banner-catalogo-art.png?v=20261230x" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
@@ -85,9 +85,9 @@
         <div>
           <span class="mist-kicker" style="color:var(--terra);">MUEBLES DE EXTERIOR ESTILO MID-CENTURY</span>
           <h2 class="mist-h1" style="margin-bottom:0.85rem;">
-            Un <span class="font-bimbo" style="color:var(--forest-btn); font-size:1.28em;">Verano</span> atemporal
+            Un <span class="font-bimbo" style="color:var(--forest-btn);">Verano</span> atemporal
           </h2>
-          <p style="font-size:0.9rem; color:var(--body); margin:0 0 1.1rem; text-align:justify;">
+          <p style="color:var(--body); margin:0 0 1.1rem;">
             El exterior es tu nueva sala. Esta colección reinterpreta el espíritu Mid-Century mediante líneas curvas continuas, colores vibrantes, tubería de hierro y soldadura de precisión para terrazas y jardines en Colombia.
           </p>
           <a href="verano-atemporal.html" class="btn-mist">Ver experiencia completa · Un verano atemporal &rarr;</a>
@@ -200,7 +200,7 @@
           <div class="mist-atelier-platform">
             <div class="mist-atelier-plinth" aria-hidden="true"></div>
             <img
-              src="assets/img/catalogo-sofa-personaliza.png?v=20261230w"
+              src="assets/img/catalogo-sofa-personaliza.png?v=20261230x"
               alt="Sofá modular verde oliva personalizado MIST DESIGN"
               class="mist-atelier-sofa mist-reveal-img"
               loading="lazy"
@@ -242,8 +242,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261230w"></script>
-  <script src="assets/mist-app.js?v=20261230w"></script>
+  <script src="data/mist-catalog.js?v=20261230x"></script>
+  <script src="assets/mist-app.js?v=20261230x"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -393,7 +393,7 @@
           const hasAccent = /[áéíóúüñÁÉÍÓÚÜÑ]/.test(cleanName);
           document.getElementById('catHeading').innerHTML = hasAccent
             ? `<span>${cleanName}</span>`
-            : `<span class="font-bimbo catalog-forest-script" style="font-size:1.3em;">${cleanName}</span>`;
+            : `<span class="font-bimbo catalog-forest-script">${cleanName}</span>`;
           const sp = D.spaces.find(s => s.id === activeCol);
           document.getElementById('catDesc').textContent = sp ? sp.desc : `Selección curada en ${cleanName}.`;
         } else {

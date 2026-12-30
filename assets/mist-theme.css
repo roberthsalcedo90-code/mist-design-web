@@ -514,7 +514,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230w') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230x') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -2055,7 +2055,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230w') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230x') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2317,7 +2317,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230w') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230x') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2527,7 +2527,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230w') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230x') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4839,7 +4839,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230w') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230x') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -5019,7 +5019,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230w') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230x') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -8980,17 +8980,33 @@ textarea.oqps-input {
    HOME — DIARIO MIST EN MOVIMIENTO (CARRUSEL EDITORIAL)
    ======================================================== */
 .mist-journal-section {
-  --bg: #F6F3EC;
+  --bg: #0B1B18;
   --surface: #FFFFFF;
   --ink: #17332F;
   --muted: #52615E;
-  --border: rgba(23, 51, 47, 0.08);
-  background: var(--bg);
-  color: var(--ink);
-  padding: clamp(3.5rem, 6.5vw, 5.4rem) 0;
+  --border: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    130deg,
+    #0B1B18,
+    #102622,
+    #16332D,
+    #1E4037,
+    #102622,
+    #0B1B18
+  );
+  background-size: 400% 400%;
+  animation: mistJournalFlow 18s ease infinite;
+  color: #FFFFFF;
+  padding: clamp(3.8rem, 6.5vw, 5.6rem) 0;
   overflow: hidden;
   scroll-margin-top: 88px;
-  border-top: 1px solid rgba(23, 51, 47, 0.07);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes mistJournalFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .mist-journal__container {
@@ -9016,34 +9032,34 @@ textarea.oqps-input {
   display: block;
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--muted);
+  color: rgba(246, 243, 236, 0.74);
   margin-bottom: 0.85rem;
   letter-spacing: 0.01em;
 }
 
 .mist-journal__title {
   margin: 0 0 1.25rem;
-  font-size: clamp(2.15rem, 3.6vw, 3rem);
+  font-size: var(--mist-fs-h2);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.025em;
-  color: var(--ink);
+  color: #FFFFFF;
 }
 
 .mist-journal__script {
   font-weight: 400;
-  font-size: 1.28em;
+  font-size: var(--mist-bimbo-scale);
   line-height: 0.82;
-  color: var(--ink);
+  color: #E88D54;
   display: inline-block;
   margin-left: 0.1rem;
 }
 
 .mist-journal__copy {
   margin: 0 0 1.85rem;
-  font-size: 0.86rem;
-  line-height: 1.66;
-  color: var(--muted);
+  font-size: var(--mist-fs-lead);
+  line-height: 1.64;
+  color: rgba(246, 243, 236, 0.84);
   max-width: 340px;
 }
 
@@ -9053,7 +9069,7 @@ textarea.oqps-input {
   gap: 0.3rem;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--ink);
+  color: #FFFFFF;
   margin-bottom: 1.8rem;
   font-variant-numeric: tabular-nums;
 }
@@ -9061,7 +9077,7 @@ textarea.oqps-input {
 .mist-journal__sep,
 #mistJournalTotal {
   font-weight: 400;
-  color: var(--muted);
+  color: rgba(246, 243, 236, 0.62);
 }
 
 .mist-journal__cta {
@@ -9070,22 +9086,22 @@ textarea.oqps-input {
   gap: 0.5rem;
   padding: 0.84rem 1.75rem;
   border-radius: 999px;
-  background: var(--ink);
-  color: #FFFFFF;
-  font-size: 0.72rem;
+  background: #FFFFFF;
+  color: #102622;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 10px 22px rgba(23, 51, 47, 0.16);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .mist-journal__cta:hover {
-  background: #0F2622;
-  color: #FFFFFF;
+  background: #F6F3EC;
+  color: #102622;
   transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(23, 51, 47, 0.22);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);
 }
 
 .mist-journal__cta:active {
@@ -9093,7 +9109,7 @@ textarea.oqps-input {
 }
 
 .mist-journal__cta:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid #F6F3EC;
   outline-offset: 3px;
 }
 
@@ -9126,7 +9142,7 @@ textarea.oqps-input {
 }
 
 .mist-journal__track:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid #F6F3EC;
   outline-offset: 4px;
   border-radius: 18px;
 }
@@ -9135,24 +9151,24 @@ textarea.oqps-input {
   flex: 0 0 clamp(275px, 26vw, 336px);
   scroll-snap-align: start;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 22px;
   padding: 0.72rem;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 14px 32px rgba(23, 51, 47, 0.06);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
 }
 
 .mist-journal-card.is-active {
   transform: translateY(-6px) scale(1.018);
-  border-color: rgba(23, 51, 47, 0.12);
-  box-shadow: 0 24px 46px rgba(23, 51, 47, 0.11);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
 }
 
 .mist-journal-card:hover {
   transform: translateY(-6px) scale(1.018);
-  box-shadow: 0 24px 46px rgba(23, 51, 47, 0.12);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
 }
 
 .mist-journal-card__media {
@@ -9203,9 +9219,9 @@ textarea.oqps-input {
 
 .mist-journal-card__body h3 {
   margin: 0 0 0.55rem;
-  font-size: 0.96rem;
+  font-size: var(--mist-fs-h3);
   font-weight: 700;
-  line-height: 1.38;
+  line-height: 1.34;
   color: var(--ink);
 }
 
@@ -9221,7 +9237,7 @@ textarea.oqps-input {
 
 .mist-journal-card__body p {
   margin: 0 0 1.15rem;
-  font-size: 0.78rem;
+  font-size: var(--mist-fs-body);
   line-height: 1.56;
   color: var(--muted);
   flex: 1;
@@ -9233,7 +9249,7 @@ textarea.oqps-input {
 
 .mist-journal-card__link {
   align-self: flex-start;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--ink);
   text-decoration: none;
@@ -9268,11 +9284,11 @@ textarea.oqps-input {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  border: 1.4px solid var(--ink);
+  border: 1.4px solid rgba(246, 243, 236, 0.68);
   background: transparent;
   padding: 0;
   cursor: pointer;
-  transition: background-color 0.22s ease, transform 0.22s ease, opacity 0.22s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
 }
 
 .mist-journal__dot::after {
@@ -9282,16 +9298,17 @@ textarea.oqps-input {
 }
 
 .mist-journal__dot:hover {
-  background: rgba(23, 51, 47, 0.28);
+  background: rgba(246, 243, 236, 0.32);
 }
 
 .mist-journal__dot.is-active {
-  background: var(--ink);
-  transform: scale(1.12);
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  transform: scale(1.14);
 }
 
 .mist-journal__dot:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid #FFFFFF;
   outline-offset: 4px;
 }
 
@@ -9327,6 +9344,9 @@ textarea.oqps-input {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mist-journal-section {
+    animation: none !important;
+  }
   .mist-journal__track {
     scroll-behavior: auto;
   }
@@ -10731,10 +10751,12 @@ textarea.oqps-input {
 
 /* ========================================================
    SISTEMA TIPOGRÁFICO UNIFICADO GLOBAL (H1, H2, H3, PÁRRAFOS)
-   Garantiza jerarquía consistente en todas las páginas y secciones
+   Aplica de forma uniforme a TODAS las páginas y secciones del sitio
    ======================================================== */
 
-/* 1. Todos los H1 principales de página / portada interior */
+/* 1. Todos los H1 de página (excepto H1 compacto bajo el collage del Home y PDP en media columna) */
+main h1:not(.hero-seo-h1):not(.pdp-title),
+section h1:not(.hero-seo-h1):not(.pdp-title),
 h1.mist-h1,
 .catalog-forest-title,
 .mist-contact__title,
@@ -10747,14 +10769,15 @@ h1.mist-h1,
   letter-spacing: -0.025em;
 }
 
-/* En ficha de producto el H1 vive en columna 50%: mismo rango armónico */
 .pdp-title {
   font-size: clamp(1.85rem, 2.8vw, 2.45rem);
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
 
-/* 2. Todos los H2 / títulos de sección en toda la web */
+/* 2. Todos los H2 de sección en las 10 páginas (excluyendo títulos internos de tarjetas de blog) */
+main h2:not(.mist-post-card__title):not(.mist-post-featured__title):not(.pdp-specs-heading),
+section h2:not(.mist-post-card__title):not(.mist-post-featured__title):not(.pdp-specs-heading),
 h2.mist-h1,
 .mist-h1--single-line,
 .mist-h2,
@@ -10788,7 +10811,7 @@ h2.mist-h1,
   letter-spacing: -0.025em;
 }
 
-/* Proporción uniforme de la tipografía manuscrita Bimbo dentro de H1 y H2 */
+/* Proporción uniforme de la tipografía manuscrita Bimbo dentro de cualquier H1 o H2 */
 h1 .font-bimbo,
 h2 .font-bimbo,
 .mist-h1 .font-bimbo,
@@ -10813,7 +10836,9 @@ h2 .font-bimbo,
   line-height: 0.9;
 }
 
-/* 3. Todos los subtítulos H3 y títulos de tarjetas */
+/* 3. Todos los H3 y títulos de tarjetas / subsecciones en las 10 páginas */
+main h3:not(.article-shop-head h3),
+section h3:not(.article-shop-head h3),
 .mist-srv-card__title,
 .mist-step-item__title,
 .mist-ed-subtitle,
@@ -10829,15 +10854,25 @@ h2 .font-bimbo,
 .mist-custom-banner__title,
 .mist-catalog-heading h3,
 .pdp-rich-desc h2,
-.pdp-rich-desc h3 {
+.pdp-rich-desc h3,
+.verano-detail-copy h3 {
   font-size: var(--mist-fs-h3);
   font-weight: 700;
   line-height: 1.32;
 }
 
-/* 4. Todos los párrafos introductorios / subtítulos de sección */
+/* 4. Todos los párrafos base en todas las secciones y páginas (mín. 14px) */
+main p,
+section p {
+  font-size: var(--mist-fs-body);
+  line-height: 1.6;
+}
+
+/* 5. Todos los párrafos introductorios / subtítulos de sección */
 .hero-gift-lead,
+.manifesto-quote,
 .mist-bento-head p,
+.pets-expanding-sub,
 .mist-journal__copy,
 .mist-services-2x2__subtitle,
 .subscribe-lead,
@@ -10857,12 +10892,16 @@ h2 .font-bimbo,
 .ubicacion-copy,
 .mist-process-b__copy,
 .verano-concept-copy,
-.article-lead {
+.verano-concept-lead,
+.verano-hero-sub,
+.article-lead,
+.article-quote-text,
+.review-blob-quote {
   font-size: var(--mist-fs-lead);
   line-height: 1.62;
 }
 
-/* 5. Todos los párrafos de cuerpo, tarjetas, acordeones y detalles (mín. 14px) */
+/* 6. Todos los párrafos de cuerpo, tarjetas, acordeones y detalles */
 .mist-card p,
 .mist-srv-card__copy,
 .mist-step-item__copy,
@@ -10879,13 +10918,14 @@ h2 .font-bimbo,
 .acc-body,
 .article-section p,
 .legal-doc p,
+.legal-doc .legal-subtitle,
 .verano-detail-copy p,
 .pdp-subtitle {
   font-size: var(--mist-fs-body);
   line-height: 1.6;
 }
 
-/* 6. Todos los kickers / etiquetas superiores de sección */
+/* 7. Todos los kickers / etiquetas superiores de sección */
 .mist-kicker,
 .mist-spaces__kicker,
 .catalog-forest-kicker,
