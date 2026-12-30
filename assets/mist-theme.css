@@ -14,8 +14,29 @@
   --bg: #F6F3EE;               /* rgb(246, 243, 238) - Hueso cálido Mist */
   --bg-soft: #FFFFFF;          /* rgb(255, 255, 255) - Tarjetas y superficies */
   --sand: #E7DFD4;             /* rgb(231, 223, 212) - Arena Categorías */
-  --forest: #04241F;           /* rgb(4, 36, 31) - Header, Escaparate, Footer */
-  --forest-btn: #1C422D;       /* rgb(28, 66, 45) - Verde Bosque botones */
+  --forest: #091E16;           /* Verde Bosque Maestro MIST (idéntico a Furniture menu) */
+  --forest-btn: #122B20;       /* Verde Bosque acento / botones */
+  --mist-green-deep: #071912;
+  --mist-green-base: #091E16;
+  --mist-green-mid: #122B20;
+  --mist-green-olive: #2A3C26;
+  --mist-green-bg:
+    radial-gradient(circle at 22% 18%, rgba(84, 96, 52, 0.24), transparent 46%),
+    radial-gradient(circle at 78% 76%, rgba(140, 114, 54, 0.16), transparent 44%),
+    linear-gradient(155deg, #122B20 0%, #091E16 55%, #071912 100%);
+  --mist-green-bg-animated:
+    radial-gradient(circle at 22% 18%, rgba(84, 96, 52, 0.26), transparent 46%),
+    radial-gradient(circle at 78% 76%, rgba(140, 114, 54, 0.18), transparent 44%),
+    linear-gradient(130deg, #071912, #091E16, #122B20, #2A3C26, #091E16, #071912);
+  --mist-green-card:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.075) 0%, rgba(16, 40, 30, 0.56) 100%);
+  --mist-green-card-hover:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.12) 0%, rgba(22, 50, 37, 0.68) 100%);
+  --mist-green-card-accent:
+    radial-gradient(circle at 88% 68%, rgba(168, 136, 60, 0.40) 0%, transparent 62%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.075) 0%, rgba(74, 84, 46, 0.44) 100%);
+  --mist-green-border: rgba(255, 255, 255, 0.16);
+  --mist-green-border-hover: rgba(255, 255, 255, 0.30);
   --terra: #882407;            /* rgb(136, 36, 7) - Terracota Mist */
   --chrome-blue: #367684;      /* rgb(54, 118, 132) - Azul Petróleo Cromos */
   --sage: #707B6B;             /* rgb(112, 123, 107) - Salvia */
@@ -514,7 +535,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230y') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230z') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -2055,7 +2076,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230y') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230z') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2317,7 +2338,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230y') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230z') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2527,7 +2548,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230y') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230z') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4839,7 +4860,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230y') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230z') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -5019,7 +5040,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230y') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230z') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -10953,6 +10974,120 @@ section p {
     --mist-fs-h3: 1.04rem;
     --mist-fs-lead: 0.92rem;
     --mist-fs-body: 0.875rem;
+  }
+}
+
+/* ========================================================
+   PALETA MAESTRA VERDE BOSQUE + OLIVA-BRONCE (UNIFICADA GLOBAL)
+   Mismo gradiente, profundidad y tarjetas glass de Furniture menu en toda la web
+   ======================================================== */
+
+@keyframes mistMasterGreenFlow {
+  0%   { background-position: 0% 0%, 0% 0%, 0% 50%; }
+  50%  { background-position: 0% 0%, 0% 0%, 100% 50%; }
+  100% { background-position: 0% 0%, 0% 0%, 0% 50%; }
+}
+
+/* 1. Todas las secciones y franjas con fondo verde bosque estático */
+.mist-bento-section,
+.descubre-mist-band,
+.mist-mesh-manifesto,
+.catalog-forest-header,
+.mist-custom-spaces,
+.mist-custom-banner__card,
+.mist-ed-section--forest,
+.ubicacion-slate-band,
+.mist-process-b__alliance,
+.alianzas-kit-band,
+.page-hero-band,
+.mist-footer,
+.mist-marquee {
+  background: var(--mist-green-bg);
+}
+
+/* 2. Todas las secciones verdes con gradiente animado en movimiento */
+.mist-journal-section,
+.mist-contact-banner,
+.mist-faq-section,
+.mist-trade-v2 {
+  background: var(--mist-green-bg-animated);
+  background-size: 100% 100%, 100% 100%, 340% 340%;
+  animation: mistMasterGreenFlow 18s ease infinite;
+}
+
+/* 3. Todas las tarjetas verdes en vidrio ahumado (idénticas a .mist-card) */
+.mist-card,
+.mist-journal-card,
+.mist-space-card,
+.mist-cita-glass-card,
+.mist-faq-item,
+.essence-arch-card,
+.review-blob-card {
+  background: var(--mist-green-card);
+  border: 1px solid var(--mist-green-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mist-card:hover,
+.mist-journal-card:hover,
+.mist-journal-card.is-active,
+.mist-space-card:hover,
+.mist-faq-item:hover,
+.mist-faq-item.is-open,
+.essence-arch-card:hover,
+.review-blob-card:hover {
+  background: var(--mist-green-card-hover);
+  border-color: var(--mist-green-border-hover);
+}
+
+/* Mantener tarjeta ancha Mascotas con su brillo cálido oliva-bronce y Diario Mist sin sombra recortada */
+.mist-card-wide {
+  background: var(--mist-green-card-accent);
+}
+.mist-journal-card,
+.mist-journal-card.is-active,
+.mist-journal-card:hover {
+  box-shadow: none;
+}
+
+/* En Manifiesto, las tarjetas verdes sobre fondo marfil llevan base verde bosque completa */
+.essence-arch-card,
+.review-blob-card,
+.mist-kpi-card,
+.conoce-stats-card {
+  background: var(--mist-green-bg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.essence-arch-card:hover,
+.review-blob-card:hover {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(104, 118, 62, 0.30), transparent 48%),
+    radial-gradient(circle at 78% 76%, rgba(168, 136, 60, 0.24), transparent 46%),
+    linear-gradient(155deg, #173628 0%, #0C251B 55%, #091E16 100%);
+}
+
+/* 4. Botones, cabeceras de tabla, flechas y WhatsApp flotante en la misma tonalidad */
+.wa-float,
+.mist-side-arrow,
+.pdp-add-btn,
+.pdp-rich-desc tr:first-child th,
+.pdp-rich-desc tr:first-child td,
+.pdp-desc-acc.is-open .pdp-desc-acc__icon,
+.mist-step-item__num {
+  background: var(--mist-green-bg);
+}
+.pdp-add-btn:hover,
+.mist-side-arrow:hover:not(:disabled) {
+  background: linear-gradient(155deg, #183729 0%, #0E271C 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-journal-section,
+  .mist-contact-banner,
+  .mist-faq-section,
+  .mist-trade-v2 {
+    animation: none !important;
   }
 }
 
