@@ -648,6 +648,7 @@
       .pet-exp-panel,
       .mist-cita-glass-card,
       .mist-contact__card,
+      .mist-trade-v2__card,
       .mist-unified-metric,
       .mist-unified-card,
       .mist-unified-visual,
