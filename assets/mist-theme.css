@@ -505,7 +505,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230n') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230o') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1441,18 +1441,20 @@ button { cursor: pointer; }
   letter-spacing: -0.015em;
 }
 
-/* Descripción detallada y tabla */
+/* Descripción detallada y tabla técnica editorial */
 .pdp-rich-desc {
   border-top: 1px solid #EAE5DD;
   padding-top: 1.4rem;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   line-height: 1.68;
   color: #2F2F2F;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 .pdp-rich-desc h1,
 .pdp-rich-desc h2,
 .pdp-rich-desc h3 {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: var(--ink);
   margin: 0 0 0.85rem;
@@ -1460,33 +1462,84 @@ button { cursor: pointer; }
 }
 .pdp-rich-desc p {
   margin: 0 0 0.9rem;
-  text-align: justify;
+  text-align: left;
 }
 .pdp-rich-desc hr {
   border: 0;
   border-top: 1px solid #EAE5DD;
   margin: 1.25rem 0;
 }
+.pdp-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.1rem 0 1.35rem;
+  border-radius: 14px;
+  border: 1px solid rgba(23, 51, 47, 0.13);
+  background: #FAF8F4;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .pdp-rich-desc table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1rem 0;
-  background: #FFFFFF;
-  border: 1px solid #DFDAD0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+}
+.pdp-rich-desc col {
+  width: auto !important;
+  min-width: 0 !important;
 }
 .pdp-rich-desc th,
 .pdp-rich-desc td {
-  border: 1px solid #DFDAD0;
-  padding: 0.55rem 0.85rem;
-  font-size: 0.78rem;
-}
-.pdp-rich-desc th {
-  background: #F6F3EE;
-  font-weight: 700;
-  color: var(--ink);
+  border: 0;
+  border-top: 1px solid rgba(23, 51, 47, 0.09);
+  padding: 0.78rem 1rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
   text-align: left;
+  vertical-align: top;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
-.pdp-rich-desc td p { margin: 0; }
+.pdp-rich-desc tr:first-child th,
+.pdp-rich-desc tr:first-child td {
+  border-top: 0;
+  background: #17332F;
+  color: #F6F3EC;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.72rem 1rem;
+}
+.pdp-rich-desc tr:first-child strong,
+.pdp-rich-desc tr:first-child span {
+  color: #F6F3EC !important;
+}
+.pdp-rich-desc tr:not(:first-child):nth-child(even) td {
+  background: rgba(255, 255, 255, 0.75);
+}
+.pdp-rich-desc tr:not(:first-child) td:first-child {
+  width: 34%;
+  min-width: 125px;
+  font-weight: 700;
+  color: #17332F;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.pdp-rich-desc tr:not(:first-child) td:not(:first-child) {
+  color: #364440;
+}
+.pdp-rich-desc table.pdp-spec-table--multi {
+  min-width: 480px;
+}
+.pdp-rich-desc td p,
+.pdp-rich-desc th p {
+  margin: 0;
+  text-align: left;
+  color: inherit;
+}
 
 .variant-grid { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.5rem 0 1rem; }
 .variant-btn {
@@ -1517,8 +1570,6 @@ button { cursor: pointer; }
   border-color: rgba(255, 255, 255, 0.85);
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
-.pdp-rich-desc table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; }
-.pdp-rich-desc td { border: 1px solid var(--hairline); padding: 0.48rem 0.75rem; font-size: 0.82rem; }
 
 .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; }
 .journal-card { background: #FFFFFF; border: 1px solid var(--hairline); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.25s var(--ease); }
@@ -1667,12 +1718,51 @@ button { cursor: pointer; }
     flex: 1 1 160px;
   }
   .pdp-rich-desc {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
-  .pdp-rich-desc table {
+  .pdp-rich-desc table.pdp-spec-table--2col,
+  .pdp-rich-desc table.pdp-spec-table--2col tbody {
     display: block;
-    overflow-x: auto;
-    max-width: 100%;
+    width: 100%;
+  }
+  .pdp-rich-desc table.pdp-spec-table--2col colgroup,
+  .pdp-rich-desc table.pdp-spec-table--2col tr:first-child {
+    display: none;
+  }
+  .pdp-rich-desc table.pdp-spec-table--2col tr:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.24rem;
+    padding: 0.85rem 1rem;
+    border-top: 1px solid rgba(23, 51, 47, 0.09);
+  }
+  .pdp-rich-desc table.pdp-spec-table--2col tr:nth-child(2) {
+    border-top: 0;
+  }
+  .pdp-rich-desc table.pdp-spec-table--2col tr:not(:first-child):nth-child(even) {
+    background: rgba(255, 255, 255, 0.75);
+  }
+  .pdp-rich-desc table.pdp-spec-table--2col tr:not(:first-child) td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent !important;
+  }
+  .pdp-rich-desc table.pdp-spec-table--2col tr:not(:first-child) td:first-child {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #52615E;
+  }
+  .pdp-rich-desc table.pdp-spec-table--2col tr:not(:first-child) td:last-child {
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.52;
+    color: #17332F;
   }
 }
 
@@ -1856,7 +1946,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230n') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230o') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2118,7 +2208,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230n') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230o') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2328,7 +2418,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230n') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230o') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4600,7 +4690,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230n') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230o') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4780,7 +4870,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230n') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230o') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }

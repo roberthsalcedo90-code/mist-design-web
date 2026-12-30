@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <meta name="twitter:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
 
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230n">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230o">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,8 +50,8 @@
     "priceRange": "$$$"
   }
   </script>
-  <script defer src="data/mist-catalog.js?v=20261230n"></script>
-  <script defer src="assets/mist-app.js?v=20261230n"></script>
+  <script defer src="data/mist-catalog.js?v=20261230o"></script>
+  <script defer src="assets/mist-app.js?v=20261230o"></script>
 </head>
 <body class="pdp-body-mesh" style="background-color:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -325,6 +325,21 @@
             ${safeDescHtml}
           </div>
         `;
+
+        // Formatear tablas técnicas (2 cols apilables en móvil, 3+ cols con scroll suave)
+        rightCol.querySelectorAll('.pdp-rich-desc table').forEach((tbl) => {
+          tbl.removeAttribute('style');
+          tbl.querySelectorAll('col').forEach(c => c.removeAttribute('style'));
+          const firstRow = tbl.querySelector('tr');
+          const colCount = firstRow ? firstRow.children.length : 2;
+          tbl.classList.add(colCount === 2 ? 'pdp-spec-table--2col' : 'pdp-spec-table--multi');
+          if (!tbl.parentElement.classList.contains('pdp-table-wrap')) {
+            const wrap = document.createElement('div');
+            wrap.className = 'pdp-table-wrap';
+            tbl.parentNode.insertBefore(wrap, tbl);
+            wrap.appendChild(tbl);
+          }
+        });
 
         const syncVariantPhoto = (idx) => {
           const selectedVar = product.variants && product.variants[idx];
