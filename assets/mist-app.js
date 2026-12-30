@@ -452,7 +452,7 @@
   const mountChrome = () => {
     const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
     const isHome = (page === 'index.html' || page === '');
-    const hasHeroBanner = isHome || page === 'catalogo.html' || page === 'manifiesto.html' || page === 'diario.html' || page === 'verano-atemporal.html';
+    const hasHeroBanner = isHome || page === 'catalogo.html' || page === 'manifiesto.html' || page === 'diario.html' || page === 'verano-atemporal.html' || page === 'contacto.html' || page === 'alianzas.html';
     const furnitureSubs = [
       { label: 'Todo el catálogo', col: '' },
       { label: 'Sala', col: 'Sala' },
