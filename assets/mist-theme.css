@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230i') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230j') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1638,11 +1638,31 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F6F3EC url('img/cenefa-cuadros-verticales.png?v=20261230i') center top / 100% auto repeat-y fixed;
+  background-color: #F6F3EC;
   color: #17332F;
-  padding: clamp(4rem, 6.5vw, 5.6rem) clamp(1.5rem, 11vw, 10.5rem);
+  --strip-w: clamp(54px, 5.8vw, 84px);
+  padding: clamp(4rem, 6.5vw, 5.6rem) calc(var(--strip-w) + clamp(2rem, 4.5vw, 4.5rem));
   text-align: center;
+  overflow: hidden;
   scroll-margin-top: 88px;
+}
+.services-checkered-band::before,
+.services-checkered-band::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--strip-w);
+  background: url('img/cenefa-strip-2col.png?v=20261230j') top left / 100% auto repeat-y;
+  pointer-events: none;
+  z-index: 1;
+}
+.services-checkered-band::before {
+  left: 0;
+}
+.services-checkered-band::after {
+  right: 0;
+  transform: scaleX(-1);
 }
 .services-inner {
   max-width: 1180px;
@@ -1696,23 +1716,39 @@ button { cursor: pointer; }
 }
 .service-item__media {
   width: 100%;
-  height: 170px;
+  height: 175px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.45rem;
 }
 .service-item__media img,
 .service-item > img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  max-width: 245px;
+  height: 100%;
+  max-height: 175px;
   object-fit: contain;
+  object-position: center bottom;
   display: block;
+  transform: scale(1.24);
+  transform-origin: center bottom;
   transition: transform 0.3s var(--ease);
 }
-.service-item:hover img { transform: translateY(-4px); }
+.service-item:hover .service-item__media img,
+.service-item:hover > img {
+  transform: scale(1.24) translateY(-4px);
+}
+.service-item__media--trimmed img {
+  width: auto;
+  height: auto;
+  max-width: 220px;
+  max-height: 152px;
+  transform: none;
+}
+.service-item:hover .service-item__media--trimmed img {
+  transform: translateY(-4px);
+}
 .service-item h3 {
   font-size: 1.02rem;
   font-weight: 700;
@@ -1749,7 +1785,8 @@ button { cursor: pointer; }
 }
 @media (max-width: 1080px) {
   .services-checkered-band {
-    padding: clamp(3.4rem, 5vw, 4.5rem) clamp(1.5rem, 11vw, 7rem);
+    --strip-w: 48px;
+    padding: clamp(3.4rem, 5vw, 4.5rem) calc(var(--strip-w) + clamp(1.5rem, 4vw, 3rem));
   }
   .services-4-cols,
   .services-3-cols {
@@ -1759,8 +1796,11 @@ button { cursor: pointer; }
 }
 @media (max-width: 680px) {
   .services-checkered-band {
-    background-image: none;
     padding: 3.2rem 1.25rem;
+  }
+  .services-checkered-band::before,
+  .services-checkered-band::after {
+    display: none;
   }
   .services-head-row {
     flex-direction: column;
@@ -1778,6 +1818,15 @@ button { cursor: pointer; }
   }
   .service-item__media {
     height: 145px;
+  }
+  .service-item__media img,
+  .service-item > img {
+    max-height: 145px;
+    transform: scale(1.16);
+  }
+  .service-item__media--trimmed img {
+    max-height: 132px;
+    transform: none;
   }
 }
 
@@ -1799,7 +1848,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230i') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230j') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2009,7 +2058,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230i') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230j') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4112,7 +4161,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230i') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230j') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4292,7 +4341,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230i') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230j') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
