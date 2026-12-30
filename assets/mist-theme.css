@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230b') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230c') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1599,7 +1599,10 @@ button { cursor: pointer; }
 
 .descubre-mist-band {
   position: relative;
-  background: var(--forest);
+  background:
+    radial-gradient(circle at 22% 18%, rgba(84, 96, 52, 0.26), transparent 46%),
+    radial-gradient(circle at 78% 76%, rgba(140, 114, 54, 0.20), transparent 46%),
+    linear-gradient(155deg, #122B20 0%, #091E16 55%, #071912 100%);
   color: #FFFFFF;
   overflow: hidden;
   padding: clamp(3.5rem, 6.5vw, 5.2rem) 0;
@@ -1635,7 +1638,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230b') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230c') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1734,7 +1737,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230b') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230c') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1944,7 +1947,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230b') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230c') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3905,17 +3908,17 @@ button { cursor: pointer; }
     will-change: opacity, translate, scale;
   }
 
-  /* Tarjetas, imágenes y párrafos con aparición progresiva (sin pisar transform de hover/3D) */
+  /* Tarjetas, imágenes y párrafos con aparición progresiva al hacer scroll (sin pisar transform de hover/3D) */
   html.mist-anim-ready .mist-reveal-item:not(.is-revealed) {
     opacity: 0;
-    translate: 0 22px;
-    scale: 0.985;
+    translate: 0 36px;
+    scale: 0.96;
   }
   html.mist-anim-ready .mist-reveal-item {
     transition:
-      opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--mist-reveal-delay, 0ms),
-      translate 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--mist-reveal-delay, 0ms),
-      scale 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--mist-reveal-delay, 0ms),
+      opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--mist-reveal-delay, 0ms),
+      translate 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--mist-reveal-delay, 0ms),
+      scale 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--mist-reveal-delay, 0ms),
       box-shadow 0.25s ease,
       border-color 0.25s ease,
       background 0.25s ease,
@@ -4047,7 +4050,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230b') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230c') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4227,7 +4230,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230b') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230c') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -4749,7 +4752,7 @@ button { cursor: pointer; }
   }
 }
 
-/* 4. GRADIENT MESH (Manifiesto de marca y Suscríbete ya — marfil, Flor Morado y plata tenue) */
+/* 4. GRADIENT MESH (Manifiesto de marca verde bosque + oliva-bronce y Suscríbete ya) */
 .mist-mesh-manifesto::after {
   content: '';
   position: absolute;
@@ -4757,9 +4760,9 @@ button { cursor: pointer; }
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(circle at 12% 22%, rgba(217, 198, 178, 0.16), transparent 44%),
-    radial-gradient(circle at 84% 76%, rgba(136, 36, 7, 0.22), transparent 48%),
-    radial-gradient(circle at 60% 18%, rgba(207, 213, 220, 0.12), transparent 40%);
+    radial-gradient(circle at 18% 22%, rgba(84, 96, 52, 0.22), transparent 46%),
+    radial-gradient(circle at 84% 76%, rgba(168, 136, 60, 0.18), transparent 48%),
+    radial-gradient(circle at 58% 14%, rgba(42, 92, 68, 0.14), transparent 42%);
 }
 .mist-mesh-subscribe::after {
   content: '';

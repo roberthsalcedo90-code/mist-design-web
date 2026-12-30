@@ -655,6 +655,8 @@
       .google-review-card,
       .faq-teal-item,
       .ig-4-card,
+      .metrics-4-grid > div,
+      .verano-steps-grid > li,
       .chrome-duet-photos img,
       .project-main-photo,
       .project-duet-imgs img,
@@ -713,7 +715,7 @@
 
     document.documentElement.classList.add('mist-anim-ready');
 
-    // 1. Revelado escalonado de tarjetas, imágenes y párrafos
+    // 1. Revelado escalonado de tarjetas, imágenes y párrafos al hacer scroll
     const revealElement = (el, delayMs = 0) => {
       if (el.classList.contains('is-revealed')) return;
       el.style.setProperty('--mist-reveal-delay', `${delayMs}ms`);
@@ -721,23 +723,36 @@
         el.classList.add('is-revealed');
         setTimeout(() => {
           el.style.removeProperty('--mist-reveal-delay');
-        }, delayMs + 800);
+        }, delayMs + 900);
       });
+    };
+
+    const revealTrackSiblings = (el) => {
+      // Si la tarjeta vive en un carrusel horizontal, revela en ola toda la pista cuando entra en pantalla
+      const track = el.closest('.mist-side-track, .mist-motion__track');
+      if (!track || track.dataset.mistTrackRevealed === '1') return false;
+      track.dataset.mistTrackRevealed = '1';
+      track.querySelectorAll('.mist-reveal-item:not(.is-revealed)').forEach((card, i) => {
+        revealElement(card, Math.min(i * 85, 340));
+        revealObserver.unobserve(card);
+      });
+      return true;
     };
 
     const revealObserver = new IntersectionObserver((entries, obs) => {
       let stagger = 0;
       entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const delay = Math.min(stagger * 70, 350);
-          stagger++;
-          revealElement(entry.target, delay);
-          obs.unobserve(entry.target);
-        }
+        if (!entry.isIntersecting) return;
+        const target = entry.target;
+        obs.unobserve(target);
+        if (revealTrackSiblings(target)) return;
+        const delay = Math.min(stagger * 90, 360);
+        stagger++;
+        revealElement(target, delay);
       });
     }, {
-      rootMargin: '70px 0px 40px 0px',
-      threshold: 0.02
+      rootMargin: '0px 0px -6% 0px',
+      threshold: 0.08
     });
 
     const observeCardsAndMedia = (root = document) => {
@@ -751,8 +766,10 @@
         el.classList.add('mist-reveal-item');
 
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh + 40 && rect.bottom > -40) {
-          const delay = Math.min((visibleIdx % 8) * 65, 360);
+        // Solo anima inmediatamente lo que ya está visible en el viewport inicial (arriba del pliegue)
+        if (rect.top < vh * 0.92 && rect.bottom > 0) {
+          if (revealTrackSiblings(el)) return;
+          const delay = 110 + Math.min((visibleIdx % 6) * 85, 360);
           visibleIdx++;
           revealElement(el, delay);
         } else {
@@ -865,8 +882,8 @@
         }
       });
     }, {
-      rootMargin: '40px 0px 20px 0px',
-      threshold: 0.05
+      rootMargin: '0px 0px -6% 0px',
+      threshold: 0.08
     });
 
     const observeHeadings = (root = document) => {
@@ -874,7 +891,7 @@
       root.querySelectorAll(typeHeadingSelector).forEach(h => {
         if (!prepareTypewriter(h)) return;
         const rect = h.getBoundingClientRect();
-        if (rect.top < vh + 30 && rect.bottom > -20) {
+        if (rect.top < vh * 0.92 && rect.bottom > 0) {
           runTypewriter(h);
         } else {
           typeObserver.observe(h);
@@ -896,24 +913,40 @@
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
-    // Respaldo de scroll y temporizador para asegurar que ningún elemento quede oculto
+    // Respaldo de scroll suave (solo para elementos que ya entraron claramente en pantalla)
+    let scrollTick = false;
     window.addEventListener('scroll', () => {
-      const vh = window.innerHeight || 800;
-      document.querySelectorAll('.mist-reveal-item:not(.is-revealed)').forEach(el => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh + 80) revealElement(el, 0);
-      });
-      document.querySelectorAll('.mist-tw-ready:not(.is-typed)').forEach(h => {
-        const rect = h.getBoundingClientRect();
-        if (rect.top < vh + 40) runTypewriter(h);
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        const vh = window.innerHeight || 800;
+        let idx = 0;
+        document.querySelectorAll('.mist-reveal-item:not(.is-revealed)').forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.9) {
+            if (revealTrackSiblings(el)) return;
+            revealElement(el, Math.min(idx * 85, 340));
+            idx++;
+          }
+        });
+        document.querySelectorAll('.mist-tw-ready:not(.is-typed)').forEach(h => {
+          const rect = h.getBoundingClientRect();
+          if (rect.top < vh * 0.9) runTypewriter(h);
+        });
       });
     }, { passive: true });
 
     setTimeout(() => {
       const vh = window.innerHeight || 800;
+      let idx = 0;
       document.querySelectorAll('.mist-reveal-item:not(.is-revealed)').forEach(el => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < vh + 140) revealElement(el, 0);
+        if (rect.top < vh * 0.92 && rect.bottom > 0) {
+          if (revealTrackSiblings(el)) return;
+          revealElement(el, Math.min(idx * 85, 340));
+          idx++;
+        }
       });
     }, 900);
   }
