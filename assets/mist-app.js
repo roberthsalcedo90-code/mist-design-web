@@ -668,6 +668,7 @@
       .journal-img img,
       .room-slice,
       .service-item,
+      .mist-srv-card,
       .service-big-card img,
       .contacto-art-wrap img,
       .conoce-mist-grid img,

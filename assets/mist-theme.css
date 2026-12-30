@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230k') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230l') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1636,197 +1636,274 @@ button { cursor: pointer; }
   object-fit: cover;
 }
 
-.services-checkered-band {
+/* ========================================================
+   HOME — NUESTROS SERVICIOS 2x2 CON CENEFAS DE PAPEL Y HOVER
+   ======================================================== */
+.mist-services-2x2 {
+  --bg: #F6F3EC;
+  --card-bg: rgba(255, 255, 255, 0.45);
+  --ink: #17332F;
+  --muted: #4B5956;
+  --badge-bg: #E9E4D8;
+  --border: rgba(23, 51, 47, 0.14);
+  --strip-w: clamp(54px, 5.5vw, 82px);
+
   position: relative;
-  background-color: #F6F3EC;
-  color: #17332F;
-  --strip-w: clamp(54px, 5.8vw, 84px);
-  padding: clamp(4rem, 6.5vw, 5.6rem) calc(var(--strip-w) + clamp(2rem, 4.5vw, 4.5rem));
-  text-align: center;
+  background-color: var(--bg);
+  color: var(--ink);
+  padding: clamp(3.8rem, 6.2vw, 5.4rem) calc(var(--strip-w) + clamp(2rem, 5vw, 5rem));
   overflow: hidden;
   scroll-margin-top: 88px;
 }
-.services-checkered-band::before,
-.services-checkered-band::after {
+
+.mist-services-2x2::before,
+.mist-services-2x2::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230k') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230l') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
-.services-checkered-band::before {
+.mist-services-2x2::before {
   left: 0;
 }
-.services-checkered-band::after {
+.mist-services-2x2::after {
   right: 0;
   transform: scaleX(-1);
 }
-.services-inner {
-  max-width: 1180px;
+
+.mist-services-2x2__container {
+  max-width: 860px;
   margin: 0 auto;
   position: relative;
   z-index: 2;
 }
-.services-head-row {
+
+/* Encabezado */
+.mist-services-2x2__header {
   display: flex;
-  align-items: flex-end;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 1.5rem 2rem;
-  margin-bottom: clamp(2.8rem, 4.8vw, 4rem);
-  text-align: left;
+  margin-bottom: clamp(2.2rem, 4vw, 3rem);
 }
-.services-title {
-  font-weight: 700;
-  font-size: clamp(2.1rem, 3.6vw, 3rem);
-  color: #17332F;
-  letter-spacing: -0.025em;
+
+.mist-services-2x2__title {
   margin: 0;
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1.05;
+  color: var(--ink);
 }
-.services-title .font-bimbo {
+
+.mist-services-2x2__script {
   font-weight: 400;
   font-size: 1.24em;
-  color: #17332F;
-  margin-left: 0.1em;
+  color: var(--ink);
+  margin-left: 0.08em;
 }
-.services-lead {
-  max-width: 315px;
-  text-align: right;
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.5;
-  color: #4B5956;
+
+.mist-services-2x2__subtitle {
   margin: 0;
+  max-width: 280px;
+  text-align: right;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--muted);
 }
-.services-4-cols,
-.services-3-cols {
+
+/* Grilla 2x2 */
+.mist-services-2x2__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.5rem, 2.8vw, 2.4rem);
-  align-items: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2.2vw, 1.65rem);
 }
-.service-item {
+
+/* Tarjeta con inversión de color en hover / focus */
+.mist-srv-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(1.55rem, 2.6vw, 2.15rem) clamp(1.4rem, 2.4vw, 2rem);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
+  cursor: default;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
 }
-.service-item__media {
+
+.mist-srv-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.mist-srv-card__media {
   width: 100%;
-  height: 175px;
+  height: 140px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  margin-bottom: 1.45rem;
+  margin-bottom: 1.15rem;
 }
-.service-item__media img,
-.service-item > img {
+
+.mist-srv-card__media img {
   width: 100%;
-  max-width: 245px;
+  max-width: 220px;
   height: 100%;
-  max-height: 175px;
+  max-height: 140px;
   object-fit: contain;
   object-position: center bottom;
   display: block;
-  transform: scale(1.24);
+  transform: scale(1.26);
   transform-origin: center bottom;
-  transition: transform 0.3s var(--ease);
+  transition: filter 0.35s ease, transform 0.35s ease;
 }
-.service-item:hover .service-item__media img,
-.service-item:hover > img {
-  transform: scale(1.24) translateY(-4px);
-}
-.service-item__media--trimmed img {
+
+.mist-srv-card__media--trimmed img {
   width: auto;
   height: auto;
-  max-width: 220px;
-  max-height: 152px;
+  max-width: 195px;
+  max-height: 126px;
   transform: none;
 }
-.service-item:hover .service-item__media--trimmed img {
-  transform: translateY(-4px);
+
+.mist-srv-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.service-item h3 {
+
+.mist-srv-card__title {
+  margin: 0 0 0.45rem;
   font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.3;
-  color: #17332F;
-  margin: 0 0 0.55rem;
+  color: var(--ink);
+  transition: color 0.35s ease;
 }
-.service-item__badge {
+
+.mist-srv-card__badge {
   display: inline-block;
-  padding: 0.28rem 0.76rem;
-  margin: 0.05rem 0 0.72rem;
+  padding: 0.25rem 0.72rem;
+  margin: 0.05rem 0 0.6rem;
   border-radius: 999px;
-  background: #EAE4D9;
-  border: 1px solid rgba(23, 51, 47, 0.08);
-  color: #3D4B48;
-  font-size: 0.66rem;
+  background: var(--badge-bg);
+  color: var(--ink);
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.015em;
-  line-height: 1.3;
+  letter-spacing: 0.02em;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
-.service-item p {
-  font-size: 0.81rem;
-  color: #4B5956;
+
+.mist-srv-card__copy {
   margin: 0;
-  max-width: 245px;
-  line-height: 1.55;
+  max-width: 320px;
+  font-size: 0.81rem;
+  line-height: 1.52;
+  color: var(--muted);
+  transition: color 0.35s ease;
 }
-.services-footer-caption {
-  margin: clamp(3rem, 5vw, 4.2rem) 0 0;
+
+/* Estado Hover / Focus */
+.mist-srv-card:hover,
+.mist-srv-card:focus-visible {
+  background-color: var(--hover-bg, #16332D);
+  border-color: transparent;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(11, 27, 24, 0.2);
+}
+
+.mist-srv-card:hover .mist-srv-card__media img,
+.mist-srv-card:focus-visible .mist-srv-card__media img {
+  filter: brightness(0) invert(1);
+  transform: scale(1.3);
+}
+
+.mist-srv-card:hover .mist-srv-card__media--trimmed img,
+.mist-srv-card:focus-visible .mist-srv-card__media--trimmed img {
+  filter: brightness(0) invert(1);
+  transform: scale(1.04);
+}
+
+.mist-srv-card:hover .mist-srv-card__title,
+.mist-srv-card:focus-visible .mist-srv-card__title,
+.mist-srv-card:hover .mist-srv-card__copy,
+.mist-srv-card:focus-visible .mist-srv-card__copy {
+  color: #F6F3EC;
+}
+
+.mist-srv-card:hover .mist-srv-card__badge,
+.mist-srv-card:focus-visible .mist-srv-card__badge {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.mist-services-2x2__tagline {
+  margin: clamp(2.2rem, 4vw, 3rem) 0 0;
   text-align: center;
   font-size: 0.84rem;
   font-style: italic;
-  color: #4B5956;
+  color: var(--muted);
 }
-@media (max-width: 1080px) {
-  .services-checkered-band {
-    --strip-w: 48px;
-    padding: clamp(3.4rem, 5vw, 4.5rem) calc(var(--strip-w) + clamp(1.5rem, 4vw, 3rem));
-  }
-  .services-4-cols,
-  .services-3-cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.5rem 2rem;
+
+@media (max-width: 960px) {
+  .mist-services-2x2 {
+    --strip-w: 44px;
+    padding: clamp(3.2rem, 5vw, 4.4rem) calc(var(--strip-w) + clamp(1.25rem, 3.5vw, 2.5rem));
   }
 }
+
 @media (max-width: 680px) {
-  .services-checkered-band {
+  .mist-services-2x2 {
     padding: 3.2rem 1.25rem;
   }
-  .services-checkered-band::before,
-  .services-checkered-band::after {
+  .mist-services-2x2::before,
+  .mist-services-2x2::after {
     display: none;
   }
-  .services-head-row {
+  .mist-services-2x2__header {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.85rem;
+    gap: 0.75rem;
   }
-  .services-lead {
+  .mist-services-2x2__subtitle {
     text-align: center;
   }
-  .services-4-cols,
-  .services-3-cols {
+  .mist-services-2x2__grid {
     grid-template-columns: 1fr;
-    gap: 2.2rem;
   }
-  .service-item__media {
-    height: 145px;
+  .mist-srv-card__media {
+    height: 128px;
   }
-  .service-item__media img,
-  .service-item > img {
-    max-height: 145px;
-    transform: scale(1.16);
+  .mist-srv-card__media img {
+    max-height: 128px;
+    transform: scale(1.18);
   }
-  .service-item__media--trimmed img {
-    max-height: 132px;
+  .mist-srv-card__media--trimmed img {
+    max-height: 118px;
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-srv-card,
+  .mist-srv-card__media img,
+  .mist-srv-card__title,
+  .mist-srv-card__copy,
+  .mist-srv-card__badge {
+    transition: none !important;
   }
 }
 
@@ -1848,7 +1925,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230k') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230l') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2058,7 +2135,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230k') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230l') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4330,7 +4407,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230k') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230l') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4510,7 +4587,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230k') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230l') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
