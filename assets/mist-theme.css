@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230a') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230b') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1635,7 +1635,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230a') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230b') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1734,7 +1734,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230a') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230b') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1944,7 +1944,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230a') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230b') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -3878,109 +3878,109 @@ button { cursor: pointer; }
 }
 
 /* ========================================================
-   ANIMACIONES DE ENTRADA SUAVE (MIST REVEAL ON SCROLL / LOAD)
-   Inspiradas en la animación original de mistdesignco.com
+   ANIMACIONES DE ENTRADA SUAVE + ESCRITURA EDITORIAL GLOBAL
+   (Tarjetas, imágenes y títulos — Compositor-only + Zero-CLS)
    ======================================================== */
 @keyframes mistHeroEntrance {
   0% {
     opacity: 0;
-    transform: translateY(28px) scale(0.975);
+    translate: 0 26px;
+    scale: 0.975;
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    translate: 0 0;
+    scale: 1;
   }
 }
 
 /* Entrada en los héroes principales al cargar la página */
-.mist-hero-collage,
-.catalog-hero-art,
-.blog-hero-art,
-.verano-hero-art,
-.manifiesto-hero-art img {
-  animation: mistHeroEntrance 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
-  will-change: opacity, transform;
-}
-
-/* Elementos e imágenes con suave revelación al entrar en pantalla */
-:where(
-  .mist-prod-card,
-  .chrome-duet-photos img,
-  .project-main-photo,
-  .project-duet-imgs img,
-  .project-strip-3 img,
-  .journal-img img,
-  .room-slice,
-  .service-item img,
-  .service-big-card img,
-  .contacto-art-wrap img,
-  .conoce-mist-grid img,
-  .alianzas-hero-art img,
-  .alianzas-form-photo img,
-  .descubre-mist-band img,
-  .ext-banner-panel img,
-  .collection-mosaic-card,
-  .article-hero-img,
-  .article-gallery-img,
-  .mist-reveal-img
-) {
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-html.mist-anim-ready :where(
-  .mist-prod-card,
-  .chrome-duet-photos img,
-  .project-main-photo,
-  .project-duet-imgs img,
-  .project-strip-3 img,
-  .journal-img img,
-  .room-slice,
-  .service-item img,
-  .service-big-card img,
-  .contacto-art-wrap img,
-  .conoce-mist-grid img,
-  .alianzas-hero-art img,
-  .alianzas-form-photo img,
-  .descubre-mist-band img,
-  .ext-banner-panel img,
-  .collection-mosaic-card,
-  .article-hero-img,
-  .article-gallery-img,
-  .mist-reveal-img
-):not(.is-revealed) {
-  opacity: 0;
-  transform: translateY(22px) scale(0.985);
-}
-
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   .mist-hero-collage,
   .catalog-hero-art,
   .blog-hero-art,
-  .manifiesto-hero-art img,
-  .mist-prod-card,
-  .chrome-duet-photos img,
-  .project-main-photo,
-  .project-duet-imgs img,
-  .project-strip-3 img,
-  .journal-img img,
-  .room-slice,
-  .service-item img,
-  .service-big-card img,
-  .contacto-art-wrap img,
-  .conoce-mist-grid img,
-  .alianzas-hero-art img,
-  .alianzas-form-photo img,
-  .descubre-mist-band img,
-  .ext-banner-panel img,
-  .collection-mosaic-card,
-  .article-hero-img,
-  .article-gallery-img,
-  .mist-reveal-img {
+  .verano-hero-art,
+  .manifiesto-hero-art img {
+    animation: mistHeroEntrance 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards;
+    will-change: opacity, translate, scale;
+  }
+
+  /* Tarjetas, imágenes y párrafos con aparición progresiva (sin pisar transform de hover/3D) */
+  html.mist-anim-ready .mist-reveal-item:not(.is-revealed) {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.985;
+  }
+  html.mist-anim-ready .mist-reveal-item {
+    transition:
+      opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--mist-reveal-delay, 0ms),
+      translate 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--mist-reveal-delay, 0ms),
+      scale 0.68s cubic-bezier(0.16, 1, 0.3, 1) var(--mist-reveal-delay, 0ms),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      background 0.25s ease,
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.mist-anim-ready .mist-reveal-item.is-revealed {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* Escritura progresiva Zero-CLS para títulos */
+  .mist-tw-word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .mist-tw-char {
+    display: inline;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.16s ease-out;
+  }
+  .mist-tw-char.is-shown,
+  .mist-tw-ready.is-typed .mist-tw-char {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  /* Trazo continuo para tipografía manuscrita .font-bimbo */
+  .mist-tw-script {
+    clip-path: inset(-32% 100% -38% -6%);
+    transition: clip-path 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mist-tw-script.is-drawn,
+  .mist-tw-ready.is-typed .mist-tw-script {
+    clip-path: inset(-32% -10% -38% -6%);
+  }
+
+  /* Sutil cursor editorial mientras se escribe el título */
+  @keyframes mistTwCaret {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 0.15; }
+  }
+  .mist-tw-ready.is-typing::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: 0.85em;
+    margin-left: 3px;
+    vertical-align: -0.06em;
+    background: currentColor;
+    border-radius: 2px;
+    animation: mistTwCaret 0.7s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-reveal-item,
+  .mist-tw-char,
+  .mist-tw-script {
     opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    transition: none !important;
+    visibility: visible !important;
+    translate: none !important;
+    scale: none !important;
+    clip-path: none !important;
   }
 }
 
@@ -4047,7 +4047,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230a') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230b') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4227,7 +4227,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230a') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230b') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -8680,16 +8680,14 @@ textarea.oqps-input {
   color: #FFFFFF;
 }
 
-/* Columna Derecha: Bloque Unificado Atelier con sofá sobresaliendo */
+/* Columna Derecha: Bloque Unificado Atelier con plataforma 3D trapezoidal */
 .mist-atelier-wrap {
-  padding-top: 2.8rem;
+  padding-top: 1.5rem;
 }
 .mist-atelier-block {
   position: relative;
-  background: #FFFFFF;
+  background: transparent;
   color: #132F28;
-  border-radius: 22px;
-  box-shadow: 0 28px 58px rgba(4, 16, 12, 0.36);
   display: flex;
   flex-direction: column;
   transition: transform 0.3s var(--ease);
@@ -8698,26 +8696,51 @@ textarea.oqps-input {
   transform: translateY(-3px);
 }
 
-/* Plataforma superior donde posa el sofá */
+/* Plataforma 3D en perspectiva donde posa el sofá */
 .mist-atelier-platform {
   position: relative;
-  padding: 0 1.6rem 1rem;
-  background: linear-gradient(180deg, #F3F0E7 0%, #FAF8F3 100%);
-  border-radius: 22px 22px 0 0;
+  padding: 0 1.4rem 0;
+  background: transparent;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  min-height: 150px;
+  min-height: 215px;
+  z-index: 2;
+}
+.mist-atelier-plinth {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 112px;
+  background: linear-gradient(180deg, #E7E3D7 0%, #FAF8F2 100%);
+  border-radius: 18px 18px 0 0;
+  transform: perspective(520px) rotateX(38deg);
+  transform-origin: bottom center;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 -6px 24px rgba(0, 12, 8, 0.18);
+  z-index: 1;
 }
 .mist-atelier-sofa {
-  width: 100%;
+  width: 90%;
   max-width: 440px;
   height: auto;
-  margin-top: -5.4rem;
+  margin: 0 auto 14px;
   object-fit: contain;
-  filter: drop-shadow(0 18px 24px rgba(14, 34, 28, 0.26));
+  filter: drop-shadow(0 18px 18px rgba(10, 24, 19, 0.34));
   position: relative;
   z-index: 2;
+}
+
+/* Cuerpo inferior blanco + barra de acabados con sombra arquitectónica */
+.mist-atelier-lower {
+  position: relative;
+  z-index: 3;
+  background: #FFFFFF;
+  border-radius: 0 0 22px 22px;
+  overflow: hidden;
+  box-shadow: 0 28px 56px rgba(4, 16, 12, 0.38);
 }
 
 /* Barra intermedia de acabados y medidas */
@@ -8726,20 +8749,20 @@ textarea.oqps-input {
   align-items: center;
   justify-content: space-between;
   gap: 0.9rem;
-  padding: 0.95rem 1.7rem;
-  background: #F4F1E8;
-  border-top: 1px solid rgba(19, 47, 40, 0.08);
+  padding: 1rem 1.75rem;
+  background: #F3EFE6;
+  border-top: 1px solid rgba(19, 47, 40, 0.06);
   border-bottom: 1px solid rgba(19, 47, 40, 0.08);
 }
 .mist-swatches {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   flex-shrink: 0;
 }
 .mist-swatch {
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   padding: 0;
   border-radius: 50%;
   border: 2px solid #FFFFFF;
@@ -8751,7 +8774,7 @@ textarea.oqps-input {
   transform: scale(1.1);
 }
 .mist-swatch.is-selected {
-  box-shadow: 0 0 0 2px #132F28, 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 0 0 2px #F3EFE6, 0 0 0 3.5px #4A5A42;
 }
 .mist-swatch:focus-visible {
   outline: 2px solid #132F28;
@@ -8855,8 +8878,14 @@ textarea.oqps-input {
   .mist-spaces__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .mist-atelier-platform {
+    min-height: 165px;
+  }
+  .mist-atelier-plinth {
+    height: 86px;
+  }
   .mist-atelier-sofa {
-    margin-top: -3.8rem;
+    margin-bottom: 10px;
   }
   .mist-atelier-spec-bar {
     flex-direction: column;
@@ -9054,28 +9083,28 @@ textarea.oqps-input {
 
 /* Banner compacto Personalización a medida · 20 días hábiles */
 .mist-custom-banner {
-  --cb-grad-start: #112623;
-  --cb-grad-end: #17332F;
-  margin: 2.25rem auto 1.85rem;
+  --cb-grad-start: #0B211C;
+  --cb-grad-end: #1A433A;
+  margin: 2.35rem auto 1.95rem;
 }
 .mist-custom-banner__card {
-  background: linear-gradient(135deg, var(--cb-grad-start) 0%, var(--cb-grad-end) 100%);
+  background: linear-gradient(108deg, var(--cb-grad-start) 0%, #12312A 52%, var(--cb-grad-end) 100%);
   color: #FFFFFF;
-  border-radius: 18px;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.35rem, 3vw, 2.25rem);
+  border-radius: 16px;
+  padding: clamp(1.45rem, 2.7vw, 1.9rem) clamp(1.5rem, 3.2vw, 2.5rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
-  box-shadow: 0 14px 32px rgba(17, 38, 35, 0.14);
+  gap: 1.75rem;
+  box-shadow: 0 18px 36px rgba(10, 33, 27, 0.22);
 }
 .mist-custom-banner__left {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.45rem;
 }
 .mist-custom-banner__icon {
-  color: rgba(246, 243, 236, 0.9);
+  color: rgba(246, 243, 236, 0.94);
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -9083,46 +9112,57 @@ textarea.oqps-input {
 .mist-custom-banner__copy {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.28rem;
 }
 .mist-custom-banner__kicker {
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(246, 243, 236, 0.72);
+  letter-spacing: 0.13em;
+  color: rgba(246, 243, 236, 0.68);
   text-transform: uppercase;
 }
 .mist-custom-banner__title {
   margin: 0;
-  font-size: clamp(1rem, 1.6vw, 1.25rem);
-  font-weight: 700;
+  font-size: clamp(1.08rem, 1.75vw, 1.38rem);
+  font-weight: 400;
   letter-spacing: -0.015em;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+.mist-custom-banner__title strong {
+  font-weight: 700;
   color: #FFFFFF;
 }
 .mist-custom-banner__dot {
-  color: rgba(246, 243, 236, 0.55);
-  margin: 0 0.15rem;
+  color: rgba(246, 243, 236, 0.6);
+  margin: 0 0.2rem;
   font-weight: 400;
+}
+.mist-custom-banner__days {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
 }
 .mist-custom-banner__subtitle {
   margin: 0;
-  font-size: 0.82rem;
-  color: rgba(246, 243, 236, 0.82);
+  font-size: 0.84rem;
+  color: rgba(246, 243, 236, 0.78);
+  line-height: 1.48;
 }
 .mist-custom-banner__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.72rem 1.45rem;
+  gap: 0.4rem;
+  padding: 0.8rem 1.7rem;
   border-radius: 999px;
   background: #FFFFFF;
-  color: var(--cb-grad-end);
-  font-size: 0.8rem;
-  font-weight: 700;
+  color: #0E2821;
+  font-size: 0.84rem;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 .mist-custom-banner__btn:hover {

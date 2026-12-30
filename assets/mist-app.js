@@ -628,90 +628,292 @@
     updateCartUI();
   };
 
-  // Animación de entrada suave para imágenes (Reveal on scroll / load estilo mistdesignco.com)
+  // Animación de entrada progresiva para tarjetas, imágenes y textos (Reveal + Escritura editorial)
   function initImageReveal() {
-    const selector = `
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const cardAndMediaSelector = `
       .mist-prod-card,
+      .mist-card,
+      .mist-story-card,
+      .mist-post-featured,
+      .mist-post-card,
+      .mist-pillar-card,
+      .mist-space-card,
+      .mist-atelier-block,
+      .mist-custom-banner__card,
+      .mist-tile,
+      .mist-hotspot-card,
+      .mist-walnut-thumb,
+      .pet-exp-panel,
+      .mist-cita-glass-card,
+      .mist-unified-metric,
+      .mist-unified-card,
+      .mist-unified-visual,
+      .essence-arch-card,
+      .review-blob-card,
+      .google-review-card,
+      .faq-teal-item,
+      .ig-4-card,
       .chrome-duet-photos img,
       .project-main-photo,
       .project-duet-imgs img,
       .project-strip-3 img,
       .journal-img img,
       .room-slice,
-      .service-item img,
+      .service-item,
       .service-big-card img,
       .contacto-art-wrap img,
       .conoce-mist-grid img,
       .alianzas-hero-art img,
       .alianzas-form-photo img,
+      .alianzas-beneficio-card,
+      .alianzas-kit-card,
       .descubre-mist-band img,
       .ext-banner-panel img,
       .collection-mosaic-card,
       .article-hero-img,
       .article-gallery-img,
+      .article-nav-card,
+      .verano-blueprint-wrap img,
       .mist-reveal-img
     `;
 
-    if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll(selector).forEach(el => el.classList.add('is-revealed'));
+    const copyFadeSelector = `
+      .mist-ed-lead,
+      .mist-motion__lead,
+      .mist-spaces__lead,
+      .catalog-forest-desc,
+      .mist-services__copy,
+      .mist-services__meta,
+      .mist-custom-banner__subtitle,
+      .mist-cita-text,
+      .mist-atelier-desc,
+      .mist-unified-lead,
+      .mist-blog-subtitle,
+      .mist-community__subtitle,
+      .mist-bento-head p
+    `;
+
+    const typeHeadingSelector = `
+      h1,
+      h2,
+      .mist-atelier-title,
+      .mist-custom-banner__title,
+      .mist-ed-subtitle,
+      .mist-cita-heading
+    `;
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      document.querySelectorAll(cardAndMediaSelector + ',' + copyFadeSelector).forEach(el => {
+        el.classList.add('mist-reveal-item', 'is-revealed');
+      });
       return;
     }
 
     document.documentElement.classList.add('mist-anim-ready');
 
-    const observer = new IntersectionObserver((entries, obs) => {
+    // 1. Revelado escalonado de tarjetas, imágenes y párrafos
+    const revealElement = (el, delayMs = 0) => {
+      if (el.classList.contains('is-revealed')) return;
+      el.style.setProperty('--mist-reveal-delay', `${delayMs}ms`);
+      requestAnimationFrame(() => {
+        el.classList.add('is-revealed');
+        setTimeout(() => {
+          el.style.removeProperty('--mist-reveal-delay');
+        }, delayMs + 800);
+      });
+    };
+
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      let stagger = 0;
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-revealed');
+          const delay = Math.min(stagger * 70, 350);
+          stagger++;
+          revealElement(entry.target, delay);
           obs.unobserve(entry.target);
         }
       });
     }, {
-      rootMargin: '80px 0px 80px 0px',
-      threshold: 0.01
+      rootMargin: '70px 0px 40px 0px',
+      threshold: 0.02
     });
 
-    function observeElements(root = document) {
-      const els = root.querySelectorAll(selector);
+    const observeCardsAndMedia = (root = document) => {
       const vh = window.innerHeight || 800;
-      els.forEach((el, index) => {
-        if (!el.classList.contains('is-revealed')) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < vh + 60 && rect.bottom > -60) {
-            const delay = Math.min((index % 8) * 55, 320);
-            requestAnimationFrame(() => {
-              setTimeout(() => el.classList.add('is-revealed'), delay);
-            });
-          } else {
-            observer.observe(el);
-          }
+      const nodes = root.querySelectorAll(`${cardAndMediaSelector}, ${copyFadeSelector}`);
+      let visibleIdx = 0;
+      nodes.forEach(el => {
+        if (el.closest('header, footer, .cart-drawer, .mobile-drawer, .qv-modal')) return;
+        if (el.dataset.mistRevealBound === '1') return;
+        el.dataset.mistRevealBound = '1';
+        el.classList.add('mist-reveal-item');
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 40 && rect.bottom > -40) {
+          const delay = Math.min((visibleIdx % 8) * 65, 360);
+          visibleIdx++;
+          revealElement(el, delay);
+        } else {
+          revealObserver.observe(el);
         }
       });
-    }
+    };
 
-    observeElements();
+    // 2. Efecto de escritura editorial (Zero-CLS: preserva trazos .font-bimbo y evita saltos de línea)
+    const prepareTypewriter = (heading) => {
+      if (heading.dataset.mistTwPrepared === '1') return false;
+      if (heading.closest('header, footer, .cart-drawer, .mobile-drawer, .qv-modal, .oqps-done, .pet-exp-panel')) return false;
+      if (heading.querySelector('input, button, select, textarea, svg, img')) return false;
+      const plain = (heading.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!plain || plain.length > 110) return false;
 
+      heading.dataset.mistTwPrepared = '1';
+      if (!heading.getAttribute('aria-label')) {
+        heading.setAttribute('aria-label', plain);
+      }
+
+      const steps = [];
+      const wrapNode = (node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const raw = node.nodeValue || '';
+          if (!raw.trim()) return;
+          const frag = document.createDocumentFragment();
+          // Agrupa palabras para no romper saltos de línea mientras oculta caracteres con visibility
+          const tokens = raw.split(/(\s+)/);
+          tokens.forEach(tok => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) {
+              frag.appendChild(document.createTextNode(tok));
+            } else {
+              const wordSpan = document.createElement('span');
+              wordSpan.className = 'mist-tw-word';
+              wordSpan.setAttribute('aria-hidden', 'true');
+              Array.from(tok).forEach(ch => {
+                const chSpan = document.createElement('span');
+                chSpan.className = 'mist-tw-char';
+                chSpan.textContent = ch;
+                wordSpan.appendChild(chSpan);
+                steps.push({ type: 'char', el: chSpan });
+              });
+              frag.appendChild(wordSpan);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.classList.contains('font-bimbo')) {
+            // La tipografía manuscrita .font-bimbo se escribe en trazo continuo de izquierda a derecha
+            node.classList.add('mist-tw-script');
+            node.setAttribute('aria-hidden', 'true');
+            steps.push({ type: 'script', el: node });
+            return;
+          }
+          Array.from(node.childNodes).forEach(wrapNode);
+        }
+      };
+
+      Array.from(heading.childNodes).forEach(wrapNode);
+      if (!steps.length) return false;
+
+      heading._mistTwSteps = steps;
+      heading.classList.add('mist-tw-ready');
+      return true;
+    };
+
+    const runTypewriter = (heading) => {
+      if (heading.dataset.mistTwDone === '1') return;
+      heading.dataset.mistTwDone = '1';
+      const steps = heading._mistTwSteps || [];
+      if (!steps.length) {
+        heading.classList.add('is-typed');
+        return;
+      }
+
+      // Velocidad adaptativa: títulos cortos suaves, largos un poco más ágiles (máx ~950ms total)
+      const totalChars = steps.length;
+      const charMs = Math.max(16, Math.min(34, Math.round(780 / Math.max(totalChars, 1))));
+      let cursor = 0;
+
+      const tick = () => {
+        if (cursor >= steps.length) {
+          heading.classList.add('is-typed');
+          heading.classList.remove('is-typing');
+          return;
+        }
+        heading.classList.add('is-typing');
+        const step = steps[cursor];
+        cursor++;
+
+        if (step.type === 'script') {
+          step.el.classList.add('is-drawn');
+          setTimeout(tick, 220);
+        } else {
+          step.el.classList.add('is-shown');
+          setTimeout(tick, charMs);
+        }
+      };
+
+      setTimeout(tick, 80);
+    };
+
+    const typeObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          runTypewriter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '40px 0px 20px 0px',
+      threshold: 0.05
+    });
+
+    const observeHeadings = (root = document) => {
+      const vh = window.innerHeight || 800;
+      root.querySelectorAll(typeHeadingSelector).forEach(h => {
+        if (!prepareTypewriter(h)) return;
+        const rect = h.getBoundingClientRect();
+        if (rect.top < vh + 30 && rect.bottom > -20) {
+          runTypewriter(h);
+        } else {
+          typeObserver.observe(h);
+        }
+      });
+    };
+
+    observeCardsAndMedia();
+    observeHeadings();
+
+    // Re-observar tarjetas y bloques inyectados dinámicamente (filtros, carruseles, paginación)
+    let moTimer = null;
     const mo = new MutationObserver(() => {
-      observeElements();
+      if (moTimer) return;
+      moTimer = requestAnimationFrame(() => {
+        moTimer = null;
+        observeCardsAndMedia();
+      });
     });
     mo.observe(document.body, { childList: true, subtree: true });
 
+    // Respaldo de scroll y temporizador para asegurar que ningún elemento quede oculto
     window.addEventListener('scroll', () => {
       const vh = window.innerHeight || 800;
-      document.querySelectorAll(selector).forEach(el => {
-        if (!el.classList.contains('is-revealed')) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top < vh + 80) el.classList.add('is-revealed');
-        }
+      document.querySelectorAll('.mist-reveal-item:not(.is-revealed)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh + 80) revealElement(el, 0);
+      });
+      document.querySelectorAll('.mist-tw-ready:not(.is-typed)').forEach(h => {
+        const rect = h.getBoundingClientRect();
+        if (rect.top < vh + 40) runTypewriter(h);
       });
     }, { passive: true });
 
     setTimeout(() => {
-      document.querySelectorAll(selector).forEach(el => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll('.mist-reveal-item:not(.is-revealed)').forEach(el => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < (window.innerHeight || 800) + 120) {
-          el.classList.add('is-revealed');
-        }
+        if (rect.top < vh + 140) revealElement(el, 0);
       });
     }, 900);
   }
