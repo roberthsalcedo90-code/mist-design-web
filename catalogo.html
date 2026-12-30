@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo — MIST DESIGN</title>
   <meta name="description" content="Una colección de 75 piezas únicas en mobiliario Mid-Century artesanal colombiano." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229y" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229z" />
 </head>
 <body>
 
@@ -13,7 +13,7 @@
   <section class="catalog-hero-banner" aria-label="Catálogo MIST DESIGN — Muebles artesanales y piezas únicas">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="catalog-hero-inner">
-      <img src="assets/img/banner-catalogo-art.png?v=20261229y" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art">
+      <img src="assets/img/banner-catalogo-art.png?v=20261229z" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
@@ -75,41 +75,70 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN AMBIENTES + PERSONALIZACIÓN A MEDIDA CON CENEFAS DE CUADROS -->
-  <section class="catalog-spaces-checkered-band" aria-label="Colecciones por ambiente y personalización a medida">
-    <div class="catalog-spaces-inner">
-      <div class="catalog-spaces-top">
-        <div class="catalog-spaces-intro">
-          <span class="mist-kicker">COLECCIONES POR AMBIENTE</span>
-          <h2 class="catalog-spaces-heading">
-            Tu estilo en <span class="font-bimbo">cada espacio</span>
-          </h2>
-          <p class="catalog-spaces-copy">
-            Fabricamos piezas que van más allá de ser un mueble, son elementos que se vuelven protagonistas, una conversación, una historia. Pedazos de arte atemporales.
-          </p>
-        </div>
+  <!-- DIVISIÓN AMBIENTES + PERSONALIZACIÓN A MEDIDA (ATELIER MIST) -->
+  <section class="mist-custom-spaces" id="soluciones-y-personalizacion" aria-labelledby="mist-spaces-title">
+    <div class="mist-spaces__container">
+      <!-- Columna Izquierda: Ambientes -->
+      <div class="mist-spaces__intro">
+        <span class="mist-spaces__kicker">SOLUCIONES POR AMBIENTE</span>
+        <h2 id="mist-spaces-title" class="mist-spaces__title">
+          Tu estilo en <span class="font-bimbo mist-spaces__script">cada espacio</span>
+        </h2>
+        <p class="mist-spaces__lead">
+          Fabricamos piezas que van más allá de ser un mueble: son elementos que se vuelven protagonistas de cada espacio, con historia y personalidad en tu hogar.
+        </p>
 
-        <div class="collection-mosaic-grid" id="spacesShowcaseGrid"></div>
+        <!-- Grilla de 6 Ambientes con íconos SVG limpios -->
+        <div class="mist-spaces__grid" id="spacesShowcaseGrid"></div>
       </div>
 
-      <div class="catalog-custom-overlap mist-parallax-stage">
-        <div class="catalog-custom-sofa-wrap mist-parallax-slow">
-          <img class="mist-reveal-img" src="assets/img/catalogo-sofa-personaliza.png?v=20261229y" alt="Sofá verde olivo MIST DESIGN personalizable a medida">
-        </div>
-        <div class="catalog-custom-card">
-          <span class="mist-kicker" style="color:var(--terra);">¿IMAGINAS OTRO TAMAÑO O TELA?</span>
-          <h3 class="catalog-custom-title">Personalización a medida</h3>
-          <p class="catalog-custom-copy">
-            Cada diseño MIST puede fabricarse con dimensiones ajustadas y telas inteligentes antifluido / pet-friendly. Agenda tu reunión gratuita de 40 minutos.
-          </p>
-          <a href="contacto.html#personalizar" class="btn-mist">Personalizar producto (40 min) &rarr;</a>
+      <!-- Columna Derecha: Bloque Unificado Atelier & Personalización -->
+      <div class="mist-atelier-wrap">
+        <div class="mist-atelier-block">
+          <!-- Plataforma Superior con el Sofá sobresaliendo -->
+          <div class="mist-atelier-platform">
+            <img
+              src="assets/img/catalogo-sofa-personaliza.png?v=20261229z"
+              alt="Sofá modular verde oliva personalizado MIST DESIGN"
+              class="mist-atelier-sofa mist-reveal-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <!-- Barra de Personalización (Swatches y Medidas) -->
+          <div class="mist-atelier-spec-bar">
+            <div class="mist-swatches" role="group" aria-label="Opciones de acabados">
+              <button type="button" class="mist-swatch mist-swatch--olive is-selected" data-finish="Terciopelo Oliva" aria-label="Terciopelo Oliva" title="Terciopelo Oliva"></button>
+              <button type="button" class="mist-swatch mist-swatch--terracotta" data-finish="Terracota" aria-label="Terracota" title="Terracota"></button>
+              <button type="button" class="mist-swatch mist-swatch--oak" data-finish="Roble Natural" aria-label="Roble Natural" title="Roble Natural"></button>
+              <button type="button" class="mist-swatch mist-swatch--walnut" data-finish="Nogal" aria-label="Nogal" title="Nogal"></button>
+            </div>
+            <span class="mist-spec-divider" aria-hidden="true"></span>
+            <div class="mist-spec-tag">
+              <span class="mist-spec-icon" aria-hidden="true">&#8596;</span>
+              <span id="atelierSpecLabel">Medidas, telas y acabados personalizables</span>
+            </div>
+          </div>
+
+          <!-- Contenido de Personalización -->
+          <div class="mist-atelier-content">
+            <span class="mist-atelier-kicker">TALLER MIST &middot; HECHO A TU MEDIDA</span>
+            <h3 class="mist-atelier-title">Personalización a medida</h3>
+            <p class="mist-atelier-desc">
+              Ajustamos dimensiones, telas y acabados en nuestro taller colombiano para crear la pieza exacta que tu espacio necesita.
+            </p>
+            <a href="contacto.html#personalizar" class="mist-atelier-btn" data-track="catalog_custom_cotizar">
+              Cotizar proyecto a medida <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229y"></script>
-  <script src="assets/mist-app.js?v=20261229y"></script>
+  <script src="data/mist-catalog.js?v=20261229z"></script>
+  <script src="assets/mist-app.js?v=20261229z"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -136,44 +165,54 @@
         {
           col: 'Sala',
           label: 'Sala',
-          iconSvg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><rect x="2" y="11" width="4" height="6" rx="1.5"/><rect x="18" y="11" width="4" height="6" rx="1.5"/><path d="M6 14h12"/><path d="M6 11v6"/><path d="M18 11v6"/><path d="M5 17v2"/><path d="M19 17v2"/></svg>`
+          iconSvg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3"/><rect x="2" y="11" width="4" height="6" rx="1.5"/><rect x="18" y="11" width="4" height="6" rx="1.5"/><path d="M6 14h12"/><path d="M6 11v6"/><path d="M18 11v6"/><path d="M5 17v2"/><path d="M19 17v2"/></svg>`
         },
         {
           col: 'Comedor',
           label: 'Comedor',
-          iconSvg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="10" rx="6" ry="2.5"/><path d="M12 12.5V19"/><path d="M9 19h6"/><path d="M4 9v4"/><path d="M4 13v6"/><path d="M4 9a2 2 0 0 1 2-2"/><path d="M20 9v4"/><path d="M20 13v6"/><path d="M20 9a2 2 0 0 0-2-2"/></svg>`
+          iconSvg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h10"/><path d="M9 11v8"/><path d="M15 11v8"/><path d="M3 8v11"/><path d="M3 13h3v6"/><path d="M21 8v11"/><path d="M21 13h-3v6"/></svg>`
         },
         {
           col: 'Habitación',
           label: 'Habitación',
-          iconSvg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20"/><path d="M3 7v12"/><path d="M21 11v8"/><path d="M3 14h18"/><path d="M6 14V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><rect x="7" y="10" width="4" height="2" rx="0.5"/><rect x="13" y="10" width="4" height="2" rx="0.5"/></svg>`
-        },
-        {
-          col: 'Verano Atemporal',
-          label: 'Un verano atemporal',
-          iconSvg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="6" r="2.5"/><path d="M18 1.5v1.5M18 9v1.5M13.5 6H15M21 6h1.5"/><path d="M3 17l6-9h5l3 9"/><path d="M6 17l-3 4"/><path d="M14 17l2 4"/><path d="M7 13h9"/></svg>`
+          iconSvg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19h20"/><path d="M3 7v12"/><path d="M21 11v8"/><path d="M3 14h18"/><path d="M6 14V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5"/><rect x="7" y="10" width="4" height="2" rx="0.5"/><rect x="13" y="10" width="4" height="2" rx="0.5"/></svg>`
         },
         {
           col: 'Estudio',
-          label: 'Estudio',
-          iconSvg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18"/><path d="M5 13v7"/><path d="M19 13v7"/><rect x="8.5" y="8" width="7" height="5" rx="1"/><line x1="7" y1="13" x2="17" y2="13"/><path d="M6 13V8a2 2 0 0 1 2-2"/></svg>`
+          label: 'Oficina en casa',
+          iconSvg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>`
         },
         {
-          col: 'Iluminación',
-          label: 'Iluminación & Styling',
-          iconSvg: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="8"/><path d="M7 13a5 5 0 0 1 10 0z"/><line x1="6.5" y1="13" x2="17.5" y2="13"/><circle cx="12" cy="15.5" r="1.5"/><line x1="12" y1="18.5" x2="12" y2="21"/><line x1="8.5" y1="17.5" x2="7" y2="20"/><line x1="15.5" y1="17.5" x2="17" y2="20"/></svg>`
+          col: 'Mascotas',
+          label: 'Mascotas',
+          iconSvg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="8.5" r="1.6"/><circle cx="11" cy="6.2" r="1.6"/><circle cx="14.8" cy="6.8" r="1.6"/><circle cx="17.5" cy="10" r="1.5"/><path d="M12 11.2c-2.6 0-5 2-5 4.4 0 1.4 1.1 2.4 2.5 2.4 1.1 0 1.6-.4 2.5-.4s1.4.4 2.5.4c1.4 0 2.5-1 2.5-2.4 0-2.4-2.4-4.4-5-4.4Z"/></svg>`
+        },
+        {
+          col: 'Decoración y Styling',
+          label: 'Accesorios y Styling',
+          iconSvg: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13h8l-1.2 7H9.2L8 13Z"/><path d="M12 13V8"/><path d="M12 10c-2.2 0-3.5-1.5-3.5-3.5 2 0 3.5 1.3 3.5 3.5Z"/><path d="M12 8.5c2.2 0 3.5-1.5 3.5-3.5-2 0-3.5 1.3-3.5 3.5Z"/></svg>`
         }
       ];
 
       document.getElementById('spacesShowcaseGrid').innerHTML = spaceBanners.map(sb => `
-        <button type="button" class="collection-mosaic-card" onclick="selectSpaceCol('${sb.col}')">
-          <div class="mosaic-icon-clean">
-            ${sb.iconSvg}
-          </div>
-          <strong>${sb.label}</strong>
-          <small>Explorar colección &rarr;</small>
+        <button type="button" class="mist-space-card" onclick="selectSpaceCol('${sb.col}')">
+          <span class="mist-space-card__icon">${sb.iconSvg}</span>
+          <h3>${sb.label}</h3>
+          <span class="mist-space-card__link">Explorar &rarr;</span>
         </button>
       `).join('');
+
+      // Interacción sutil de swatches en el bloque Atelier
+      const specLabel = document.getElementById('atelierSpecLabel');
+      document.querySelectorAll('.mist-swatch[data-finish]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mist-swatch[data-finish]').forEach(b => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          if (specLabel) {
+            specLabel.textContent = `Acabado ${btn.dataset.finish} · Medidas y telas personalizables`;
+          }
+        });
+      });
 
       window.selectSpaceCol = (col) => {
         if (col === 'Verano Atemporal') {

@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229y') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261229z') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1635,7 +1635,7 @@ button { cursor: pointer; }
 
 .services-checkered-band {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229y') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229z') center top / 100% auto repeat-y fixed;
   color: var(--ink);
   padding: clamp(3.4rem, 6vw, 5rem) clamp(1.5rem, 14vw, 14rem);
   text-align: center;
@@ -1734,7 +1734,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229y') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229z') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1944,7 +1944,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229y') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261229z') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4047,7 +4047,7 @@ html.mist-anim-ready :where(
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229y') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261229z') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4227,7 +4227,7 @@ html.mist-anim-ready :where(
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261229y') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261229z') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -8553,6 +8553,326 @@ textarea.oqps-input {
   .mist-story-card,
   .mist-story-card__media img,
   .mist-motion__progress-bar {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ========================================================
+   CATÁLOGO — SOLUCIONES POR AMBIENTE + ATELIER A MEDIDA
+   ======================================================== */
+.mist-custom-spaces {
+  --sp-grad-a: #0E2620;
+  --sp-grad-b: #16372E;
+  --sp-card-bg: rgba(255, 255, 255, 0.075);
+  --sp-card-border: rgba(255, 255, 255, 0.14);
+  --sp-cream: #F6F3EC;
+  --sp-rust: #D8744B;
+  --sp-muted: rgba(246, 243, 236, 0.76);
+  background:
+    radial-gradient(circle at 20% 25%, rgba(42, 92, 74, 0.34), transparent 50%),
+    radial-gradient(circle at 82% 76%, rgba(34, 80, 64, 0.28), transparent 48%),
+    linear-gradient(145deg, var(--sp-grad-a) 0%, var(--sp-grad-b) 55%, #0D231D 100%);
+  color: #FFFFFF;
+  padding: clamp(4.2rem, 7vw, 6.2rem) clamp(1.25rem, 4vw, 3.5rem);
+  position: relative;
+  overflow: hidden;
+}
+.mist-spaces__container {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+/* Columna Izquierda */
+.mist-spaces__kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--sp-muted);
+  margin-bottom: 0.7rem;
+}
+.mist-spaces__title {
+  margin: 0 0 1.05rem;
+  font-size: clamp(2.05rem, 3.4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+.mist-spaces__script {
+  font-weight: 400;
+  font-size: 1.32em;
+  color: var(--sp-rust);
+  display: inline-block;
+  line-height: 0.85;
+  margin-left: 0.12rem;
+}
+.mist-spaces__lead {
+  margin: 0 0 2.15rem;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--sp-muted);
+  max-width: 500px;
+}
+
+/* Grilla 3x2 de Ambientes en vidrio oscuro */
+.mist-spaces__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.mist-space-card {
+  font-family: inherit;
+  background: var(--sp-card-bg);
+  border: 1px solid var(--sp-card-border);
+  border-radius: 14px;
+  padding: 1.25rem 0.9rem 1.15rem;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.26s ease, border-color 0.26s ease, transform 0.26s var(--ease), box-shadow 0.26s ease;
+}
+.mist-space-card:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.30);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(0, 10, 7, 0.22);
+}
+.mist-space-card:active {
+  transform: scale(0.97);
+}
+.mist-space-card:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+.mist-space-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 0.6rem;
+}
+.mist-space-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+.mist-space-card__link {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #D88A66;
+  transition: color 0.2s ease;
+}
+.mist-space-card:hover .mist-space-card__link {
+  color: #FFFFFF;
+}
+
+/* Columna Derecha: Bloque Unificado Atelier con sofá sobresaliendo */
+.mist-atelier-wrap {
+  padding-top: 2.8rem;
+}
+.mist-atelier-block {
+  position: relative;
+  background: #FFFFFF;
+  color: #132F28;
+  border-radius: 22px;
+  box-shadow: 0 28px 58px rgba(4, 16, 12, 0.36);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease);
+}
+.mist-atelier-block:hover {
+  transform: translateY(-3px);
+}
+
+/* Plataforma superior donde posa el sofá */
+.mist-atelier-platform {
+  position: relative;
+  padding: 0 1.6rem 1rem;
+  background: linear-gradient(180deg, #F3F0E7 0%, #FAF8F3 100%);
+  border-radius: 22px 22px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 150px;
+}
+.mist-atelier-sofa {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-top: -5.4rem;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(14, 34, 28, 0.26));
+  position: relative;
+  z-index: 2;
+}
+
+/* Barra intermedia de acabados y medidas */
+.mist-atelier-spec-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.95rem 1.7rem;
+  background: #F4F1E8;
+  border-top: 1px solid rgba(19, 47, 40, 0.08);
+  border-bottom: 1px solid rgba(19, 47, 40, 0.08);
+}
+.mist-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+.mist-swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.mist-swatch:hover {
+  transform: scale(1.1);
+}
+.mist-swatch.is-selected {
+  box-shadow: 0 0 0 2px #132F28, 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.mist-swatch:focus-visible {
+  outline: 2px solid #132F28;
+  outline-offset: 2px;
+}
+.mist-swatch--olive { background: #55614B; }
+.mist-swatch--terracotta { background: #B05436; }
+.mist-swatch--oak { background: #D0A97E; }
+.mist-swatch--walnut { background: #6C4A38; }
+
+.mist-spec-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(19, 47, 40, 0.14);
+  flex-shrink: 0;
+}
+.mist-spec-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #384642;
+  line-height: 1.3;
+}
+.mist-spec-icon {
+  font-weight: 700;
+  color: #132F28;
+}
+
+/* Contenido inferior blanco */
+.mist-atelier-content {
+  padding: 1.65rem 1.85rem 1.9rem;
+  background: #FFFFFF;
+  border-radius: 0 0 22px 22px;
+  display: flex;
+  flex-direction: column;
+}
+.mist-atelier-kicker {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #B85A3A;
+  margin-bottom: 0.45rem;
+}
+.mist-atelier-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.52rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #102B24;
+}
+.mist-atelier-desc {
+  margin: 0 0 1.4rem;
+  font-size: 0.84rem;
+  line-height: 1.56;
+  color: #4A5653;
+}
+.mist-atelier-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #102B24;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.82rem 1.5rem;
+  border-radius: 999px;
+  transition: background 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+.mist-atelier-btn:hover {
+  background: #1C453B;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(16, 43, 36, 0.24);
+}
+.mist-atelier-btn:focus-visible {
+  outline: 2px solid #102B24;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .mist-spaces__container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .mist-atelier-wrap {
+    order: -1;
+    max-width: 560px;
+    width: 100%;
+    margin: 0 auto;
+    padding-top: 2.2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .mist-spaces__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mist-atelier-sofa {
+    margin-top: -3.8rem;
+  }
+  .mist-atelier-spec-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .mist-spec-divider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-space-card,
+  .mist-atelier-block,
+  .mist-atelier-btn,
+  .mist-swatch {
     transition: none !important;
     transform: none !important;
   }
