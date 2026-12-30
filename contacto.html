@@ -7,10 +7,10 @@
   <meta name="description" content="Contáctanos hoy mismo en MIST DESIGN. Agenda tu cita previa en Bogotá, explora piezas disponibles, reseñas y preguntas frecuentes.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230j">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230k">
   <script defer src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script defer src="data/mist-catalog.js?v=20261230j"></script>
-  <script defer src="assets/mist-app.js?v=20261230j"></script>
+  <script defer src="data/mist-catalog.js?v=20261230k"></script>
+  <script defer src="assets/mist-app.js?v=20261230k"></script>
 </head>
 <body data-page="contacto">
   <div id="mistHeader"></div>
@@ -85,7 +85,7 @@
           </div>
 
           <div class="mist-contact__illustration mist-parallax-slow">
-            <img class="mist-illustration-frame mist-reveal-img" src="assets/img/disenio-sin-tiitulo-31-MuOvSIlz86EhFtx2.png?v=20261230j" alt="Ilustración de estudio interior MIST DESIGN">
+            <img class="mist-illustration-frame mist-reveal-img" src="assets/img/disenio-sin-tiitulo-31-MuOvSIlz86EhFtx2.png?v=20261230k" alt="Ilustración de estudio interior MIST DESIGN">
           </div>
         </div>
       </div>
@@ -126,55 +126,113 @@
     </section>
 
     <!-- ==================== DIVISIÓN 4: PREGUNTAS FRECUENTES ==================== -->
-    <section class="faq-teal-band" id="faq">
-      <div class="container">
-        <h2 class="faq-teal-heading">Preguntas <span class="font-bimbo">frecuentes</span></h2>
+    <section class="mist-faq-section" id="preguntas-frecuentes" aria-labelledby="mist-faq-title">
+      <div class="mist-faq__container">
+        <!-- Columna izquierda -->
+        <div class="mist-faq__intro">
+          <span class="mist-faq__kicker">DUDAS FRECUENTES &middot; TALLER MIST</span>
+          <h2 id="mist-faq-title" class="mist-faq__title">
+            Preguntas<br />
+            <span class="font-bimbo mist-faq__script">frecuentes</span>
+          </h2>
+          <p class="mist-faq__copy">
+            Todo lo que necesitas saber sobre nuestras piezas, tiempos de fabricación y atención en taller.
+          </p>
+          <a
+            href="https://wa.me/573114445233?text=Hola%20Mist%20Design%2C%20tengo%20una%20consulta%20sobre%20sus%20muebles."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mist-faq__cta"
+            data-track="faq_whatsapp_cta"
+          >
+            Escribir por WhatsApp <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
 
-        <div class="faq-2-cols">
-          <div>
-            <details class="faq-teal-item">
-              <summary><span>¿Qué es Mist Design?</span><span class="faq-teal-plus">+</span></summary>
-              <div class="faq-teal-body">
-                Mist Design es una marca colombiana dedicada a la creación de muebles únicos con alma. Fusionamos la estética del <strong>diseño mid-century</strong> con la maestría de la <strong>artesanía local</strong> para ofrecerte piezas funcionales, duraderas y con una historia detrás de cada detalle.
+        <!-- Columna derecha: Acordeón -->
+        <div class="mist-faq__list" id="mistFaqList">
+          <div class="mist-faq-item is-open">
+            <button type="button" class="mist-faq-item__trigger" aria-expanded="true" aria-controls="faq-panel-1">
+              <span>¿Qué es Mist Design?</span>
+              <span class="mist-faq-item__icon" aria-hidden="true">&minus;</span>
+            </button>
+            <div class="mist-faq-item__panel" id="faq-panel-1">
+              <div class="mist-faq-item__panel-inner">
+                <p>
+                  Mist Design es una marca colombiana dedicada a la creación de muebles únicos con alma. Fusionamos la estética del diseño mid-century con la maestría de la artesanía local para ofrecerte piezas funcionales, duraderas y con una historia detrás de cada detalle.
+                </p>
               </div>
-            </details>
-
-            <details class="faq-teal-item">
-              <summary><span>¿Cómo funcionan sus envíos y tiempos de entrega?</span><span class="faq-teal-plus">+</span></summary>
-              <div class="faq-teal-body">
-                Nuestras piezas son fabricadas a mano con cuidado artesanal. Una vez realizas tu pedido, el tiempo de entrega varía según la pieza y tu ubicación en Colombia. Te mantendremos informado en cada etapa del proceso para que sepas exactamente cuándo llegará tu mueble.
-              </div>
-            </details>
-
-            <details class="faq-teal-item">
-              <summary><span>¿Qué materiales utilizan en sus muebles?</span><span class="faq-teal-plus">+</span></summary>
-              <div class="faq-teal-body">
-                Utilizamos maderas seleccionadas de alta calidad y <strong>telas inteligentes de última tecnología</strong>. Nuestra tapicería es resistente, fácil de limpiar e ideal para hogares con mascotas (pet-friendly), garantizando que el diseño y la funcionalidad convivan en perfecta armonía.
-              </div>
-            </details>
+            </div>
           </div>
 
-          <div>
-            <details class="faq-teal-item">
-              <summary><span>¿Tienen tienda física o solo venta online?</span><span class="faq-teal-plus">+</span></summary>
-              <div class="faq-teal-body">
-                Actualmente puedes explorar todo nuestro catálogo a través de nuestra tienda online, y también recibir atención personalizada en nuestro taller de Bogotá con cita previa. Nuestro equipo está disponible para asesorarte en materiales, acabados y medidas para tu espacio.
+          <div class="mist-faq-item">
+            <button type="button" class="mist-faq-item__trigger" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>¿Cómo funcionan sus envíos y tiempos de entrega?</span>
+              <span class="mist-faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="mist-faq-item__panel" id="faq-panel-2">
+              <div class="mist-faq-item__panel-inner">
+                <p>
+                  Nuestras piezas son fabricadas a mano con cuidado artesanal. Una vez realizas tu pedido, el tiempo de entrega varía según la pieza y tu ubicación en Colombia. Te mantendremos informado en cada etapa del proceso para que sepas exactamente cuándo llegará tu mueble.
+                </p>
               </div>
-            </details>
+            </div>
+          </div>
 
-            <details class="faq-teal-item">
-              <summary><span>¿Cómo puedo contactarlos?</span><span class="faq-teal-plus">+</span></summary>
-              <div class="faq-teal-body">
-                Estamos listos para resolver tus dudas. Puedes escribirnos a través del formulario superior en esta página, enviarnos un correo a <strong>paolozano@lookandfeelinterior.com</strong> o escribirnos directo vía WhatsApp al <strong>(57) 311 444 5233</strong>.
+          <div class="mist-faq-item">
+            <button type="button" class="mist-faq-item__trigger" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>¿Qué materiales utilizan en sus muebles?</span>
+              <span class="mist-faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="mist-faq-item__panel" id="faq-panel-3">
+              <div class="mist-faq-item__panel-inner">
+                <p>
+                  Trabajamos con maderas seleccionadas, acabados en cromo y metales de alta resistencia, tapicerías inteligentes y opciones pet-friendly pensadas para el uso cotidiano en hogares y proyectos comerciales.
+                </p>
               </div>
-            </details>
+            </div>
+          </div>
 
-            <details class="faq-teal-item">
-              <summary><span>¿Dónde puedo aprender más sobre diseño y cuidado de muebles?</span><span class="faq-teal-plus">+</span></summary>
-              <div class="faq-teal-body">
-                Te invitamos a visitar nuestro <a href="diario.html" style="color:#FFFFFF; text-decoration:underline; font-weight:700;">Diario / Blog</a>, donde compartimos consejos de decoración, tendencias mid-century y guías prácticas para mantener tus muebles de Mist Design como nuevos por mucho más tiempo.
+          <div class="mist-faq-item">
+            <button type="button" class="mist-faq-item__trigger" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>¿Tienen tienda física o solo venta online?</span>
+              <span class="mist-faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="mist-faq-item__panel" id="faq-panel-4">
+              <div class="mist-faq-item__panel-inner">
+                <p>
+                  Actualmente puedes explorar todo nuestro catálogo a través de nuestra tienda online, y también recibir atención personalizada en nuestro taller de Bogotá con cita previa. Nuestro equipo está disponible para asesorarte en materiales, acabados y medidas para tu espacio.
+                </p>
               </div>
-            </details>
+            </div>
+          </div>
+
+          <div class="mist-faq-item">
+            <button type="button" class="mist-faq-item__trigger" aria-expanded="false" aria-controls="faq-panel-5">
+              <span>¿Cómo puedo contactarlos?</span>
+              <span class="mist-faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="mist-faq-item__panel" id="faq-panel-5">
+              <div class="mist-faq-item__panel-inner">
+                <p>
+                  Estamos listos para resolver tus dudas. Puedes escribirnos a través del formulario superior en esta página, enviarnos un correo a <a href="mailto:paolozano@lookandfeelinterior.com">paolozano@lookandfeelinterior.com</a> o escribirnos directo vía WhatsApp al <a href="https://wa.me/573114445233" target="_blank" rel="noopener noreferrer">(57) 311 444 5233</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mist-faq-item">
+            <button type="button" class="mist-faq-item__trigger" aria-expanded="false" aria-controls="faq-panel-6">
+              <span>¿Dónde puedo aprender más sobre diseño y cuidado de muebles?</span>
+              <span class="mist-faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="mist-faq-item__panel" id="faq-panel-6">
+              <div class="mist-faq-item__panel-inner">
+                <p>
+                  Te invitamos a visitar nuestro <a href="diario.html">Diario / Blog</a>, donde compartimos consejos de decoración, tendencias mid-century y guías prácticas para mantener tus muebles de Mist Design como nuevos por mucho más tiempo.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -279,7 +337,7 @@
           <!-- Fila inferior izquierda (arriba en móvil): Imagen ilustrada en tarjeta de estudio alineada -->
           <div class="mist-unified-visual">
             <div class="mist-unified-visual-inner mist-parallax-slow">
-              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261230j" alt="Composición ilustrada mid-century MIST DESIGN">
+              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261230k" alt="Composición ilustrada mid-century MIST DESIGN">
             </div>
             <div class="mist-unified-photo-bar">
               <span class="mist-photo-glass-pill mist-unified-pill-inline">Mid-Century · Hecho en Bogotá</span>
@@ -608,6 +666,32 @@
           renderRevs();
         });
         renderRevs();
+      }
+
+      // Acordeón Preguntas Frecuentes
+      const faqList = document.getElementById('mistFaqList');
+      if (faqList) {
+        const faqItems = Array.from(faqList.querySelectorAll('.mist-faq-item'));
+        faqItems.forEach((item) => {
+          const btn = item.querySelector('.mist-faq-item__trigger');
+          const icon = item.querySelector('.mist-faq-item__icon');
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            const willOpen = !item.classList.contains('is-open');
+            faqItems.forEach((other) => {
+              const otherBtn = other.querySelector('.mist-faq-item__trigger');
+              const otherIcon = other.querySelector('.mist-faq-item__icon');
+              other.classList.remove('is-open');
+              if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+              if (otherIcon) otherIcon.textContent = '+';
+            });
+            if (willOpen) {
+              item.classList.add('is-open');
+              btn.setAttribute('aria-expanded', 'true');
+              if (icon) icon.textContent = '−';
+            }
+          });
+        });
       }
     });
   </script>

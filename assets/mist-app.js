@@ -657,6 +657,7 @@
       .review-blob-card,
       .google-review-card,
       .faq-teal-item,
+      .mist-faq-item,
       .ig-4-card,
       .metrics-4-grid > div,
       .verano-steps-grid > li,
@@ -698,6 +699,7 @@
       .mist-unified-lead,
       .mist-blog-subtitle,
       .mist-community__subtitle,
+      .mist-faq__copy,
       .mist-bento-head p
     `;
 

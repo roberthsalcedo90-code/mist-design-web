@@ -468,7 +468,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230j') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230k') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -1653,7 +1653,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230j') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230k') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -1848,7 +1848,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230j') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230k') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2058,7 +2058,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230j') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230k') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -2896,59 +2896,228 @@ button { cursor: pointer; }
   box-shadow: 0 2px 10px rgba(0,0,0,0.04);
 }
 
-/* División 4: Preguntas Frecuentes Teal Band */
-.faq-teal-band {
-  background: #367684;
-  color: #FFFFFF;
-  padding: clamp(3.2rem, 6vw, 4.8rem) 0;
+/* División 4: Preguntas Frecuentes — Verde bosque en movimiento + Acordeón glass */
+.mist-faq-section {
+  --g-deep: #0B1B18;
+  --g-dark: #102622;
+  --g-mid: #16332D;
+  --g-olive: #1E4037;
+  --ivory: #F6F3EC;
+  --white: #FFFFFF;
+  background: linear-gradient(
+    130deg,
+    var(--g-deep),
+    var(--g-dark),
+    var(--g-mid),
+    var(--g-olive),
+    var(--g-dark),
+    var(--g-deep)
+  );
+  background-size: 400% 400%;
+  animation: mistFaqGradientFlow 18s ease infinite;
+  color: var(--white);
+  padding: clamp(4.2rem, 7vw, 6.2rem) clamp(1.25rem, 4vw, 3.5rem);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(246, 243, 236, 0.08);
+  scroll-margin-top: 88px;
 }
-.faq-teal-heading {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  color: #E7DFD4;
-  margin: 0 0 clamp(1.8rem, 3.5vw, 2.6rem);
-  line-height: 1.15;
+
+@keyframes mistFaqGradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
-.faq-teal-heading .font-bimbo {
-  font-size: 1.32em;
-  font-weight: 400;
-  color: #FFFFFF;
-}
-.faq-2-cols {
+
+.mist-faq__container {
+  max-width: 1240px;
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 3.2rem;
+  grid-template-columns: minmax(290px, 355px) minmax(0, 1fr);
+  gap: clamp(2.2rem, 5vw, 4.5rem);
+  align-items: center;
 }
-.faq-teal-item {
-  border-bottom: 1px solid rgba(255,255,255,0.45);
+
+.mist-faq__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
-.faq-teal-item summary {
-  list-style: none;
+
+.mist-faq__kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: rgba(246, 243, 236, 0.72);
+  margin-bottom: 0.85rem;
+  text-transform: uppercase;
+}
+
+.mist-faq__title {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.2rem, 3.8vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+
+.mist-faq__script {
+  font-weight: 400;
+  font-size: 1.26em;
+  line-height: 0.88;
+  color: rgba(246, 243, 236, 0.92);
+  display: inline-block;
+}
+
+.mist-faq__copy {
+  margin: 0 0 1.85rem;
+  font-size: 0.88rem;
+  line-height: 1.64;
+  color: rgba(246, 243, 236, 0.82);
+  max-width: 330px;
+}
+
+.mist-faq__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.82rem 1.55rem;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--g-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.mist-faq__cta:hover {
+  background: var(--ivory);
+  color: var(--g-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+}
+
+.mist-faq__cta:active {
+  transform: scale(0.97);
+}
+
+.mist-faq__cta:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 3px;
+}
+
+.mist-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.mist-faq-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mist-faq-item:hover {
+  border-color: rgba(246, 243, 236, 0.24);
+}
+
+.mist-faq-item.is-open {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(246, 243, 236, 0.3);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
+}
+
+.mist-faq-item__trigger {
+  width: 100%;
+  padding: 1.18rem 1.4rem;
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-align: left;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.2rem 0;
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: #FFFFFF;
   cursor: pointer;
 }
-.faq-teal-item summary::-webkit-details-marker { display: none; }
-.faq-teal-plus {
+
+.mist-faq-item__trigger:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.mist-faq-item__icon {
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1;
-  transition: transform 0.2s ease;
+  color: var(--ivory);
   flex-shrink: 0;
 }
-.faq-teal-item[open] .faq-teal-plus { transform: rotate(45deg); }
-.faq-teal-body {
-  padding: 0 0 1.25rem;
-  font-size: 0.87rem;
-  line-height: 1.65;
-  color: rgba(255,255,255,0.92);
-  text-align: justify;
+
+.mist-faq-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mist-faq-item.is-open .mist-faq-item__panel {
+  grid-template-rows: 1fr;
+}
+
+.mist-faq-item__panel-inner {
+  overflow: hidden;
+}
+
+.mist-faq-item__panel p {
+  margin: 0;
+  padding: 0 1.4rem 1.3rem;
+  font-size: 0.86rem;
+  line-height: 1.66;
+  color: rgba(246, 243, 236, 0.84);
+}
+
+.mist-faq-item__panel a {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mist-faq-item__panel a:hover {
+  opacity: 0.82;
+}
+
+@media (max-width: 900px) {
+  .mist-faq__container {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+  .mist-faq__copy {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mist-faq-section {
+    animation: none !important;
+  }
+  .mist-faq-item__panel,
+  .mist-faq__cta {
+    transition: none !important;
+  }
 }
 
 /* División 5: Ubicación + Mapa (Verde bosque en gradiente de marca) */
@@ -4161,7 +4330,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230j') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230k') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -4341,7 +4510,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230j') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230k') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
