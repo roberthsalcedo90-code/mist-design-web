@@ -514,7 +514,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230x') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230y') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -2055,7 +2055,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230x') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230y') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2317,7 +2317,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230x') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230y') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2527,7 +2527,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230x') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230y') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4839,7 +4839,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230x') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230y') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -5019,7 +5019,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230x') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230y') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -9150,25 +9150,30 @@ textarea.oqps-input {
 .mist-journal-card {
   flex: 0 0 clamp(275px, 26vw, 336px);
   scroll-snap-align: start;
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(246, 243, 236, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 22px;
   padding: 0.72rem;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+  box-shadow: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, border-color 0.28s ease;
 }
 
 .mist-journal-card.is-active {
-  transform: translateY(-6px) scale(1.018);
-  border-color: rgba(255, 255, 255, 0.28);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(246, 243, 236, 0.28);
+  box-shadow: none;
 }
 
 .mist-journal-card:hover {
-  transform: translateY(-6px) scale(1.018);
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.105);
+  border-color: rgba(246, 243, 236, 0.34);
+  box-shadow: none;
 }
 
 .mist-journal-card__media {
@@ -9177,7 +9182,7 @@ textarea.oqps-input {
   border-radius: 14px;
   overflow: hidden;
   aspect-ratio: 4 / 3.45;
-  background: #E8E3D9;
+  background: #102622;
 }
 
 .mist-journal-card__media img {
@@ -9199,15 +9204,15 @@ textarea.oqps-input {
   z-index: 2;
   padding: 0.34rem 0.78rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(11, 27, 24, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  color: var(--ink);
+  color: #F6F3EC;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: 0 4px 12px rgba(23, 51, 47, 0.08);
 }
 
 .mist-journal-card__body {
@@ -9222,7 +9227,7 @@ textarea.oqps-input {
   font-size: var(--mist-fs-h3);
   font-weight: 700;
   line-height: 1.34;
-  color: var(--ink);
+  color: #FFFFFF;
 }
 
 .mist-journal-card__body h3 a {
@@ -9239,7 +9244,7 @@ textarea.oqps-input {
   margin: 0 0 1.15rem;
   font-size: var(--mist-fs-body);
   line-height: 1.56;
-  color: var(--muted);
+  color: rgba(246, 243, 236, 0.8);
   flex: 1;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -9251,20 +9256,21 @@ textarea.oqps-input {
   align-self: flex-start;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--ink);
+  color: #F6F3EC;
   text-decoration: none;
-  border-bottom: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid rgba(246, 243, 236, 0.72);
   padding-bottom: 2px;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .mist-journal-card__link:hover {
-  opacity: 0.72;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
   transform: translateX(2px);
 }
 
 .mist-journal-card__link:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid #F6F3EC;
   outline-offset: 3px;
   border-radius: 3px;
 }
