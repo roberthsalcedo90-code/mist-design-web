@@ -650,6 +650,8 @@
       .mist-cita-glass-card,
       .mist-contact__card,
       .mist-trade-v2__card,
+      .mist-kpi-card,
+      .mist-step-item,
       .mist-unified-metric,
       .mist-unified-card,
       .mist-unified-visual,
@@ -701,6 +703,7 @@
       .mist-blog-subtitle,
       .mist-community__subtitle,
       .mist-faq__copy,
+      .mist-process-b__copy,
       .mist-bento-head p
     `;
 

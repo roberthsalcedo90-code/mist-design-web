@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
 
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230r">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230s">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -52,8 +52,8 @@
   }
   </script>
   <script defer src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script defer src="data/mist-catalog.js?v=20261230r"></script>
-  <script defer src="assets/mist-app.js?v=20261230r"></script>
+  <script defer src="data/mist-catalog.js?v=20261230s"></script>
+  <script defer src="assets/mist-app.js?v=20261230s"></script>
 </head>
 <body data-page="contacto">
   <div id="mistHeader"></div>
@@ -128,7 +128,7 @@
           </div>
 
           <div class="mist-contact__illustration mist-parallax-slow">
-            <img class="mist-illustration-frame mist-reveal-img" src="assets/img/disenio-sin-tiitulo-31-MuOvSIlz86EhFtx2.png?v=20261230r" alt="Ilustración de estudio interior MIST DESIGN">
+            <img class="mist-illustration-frame mist-reveal-img" src="assets/img/disenio-sin-tiitulo-31-MuOvSIlz86EhFtx2.png?v=20261230s" alt="Ilustración de estudio interior MIST DESIGN">
           </div>
         </div>
       </div>
@@ -345,84 +345,122 @@
       </div>
     </section>
 
-    <!-- ==================== DIVISIÓN 6 UNIFICADA: CONOCE MIST DESIGN + ASESORÍA PERSONALIZADA ==================== -->
-    <section class="mist-studio-unified-band" id="personalizar" aria-label="Conoce Mist Design y asesoría personalizada">
-      <div class="container">
-        <div class="mist-unified-bento mist-parallax-stage">
-          <!-- Fila superior izquierda: Título alineado y limpio -->
-          <div class="mist-unified-intro">
-            <span class="mist-kicker">CONOCE MIST DESIGN · ASESORÍA GRATUITA 40 MIN</span>
-            <h2 class="mist-unified-title">
+    <!-- ==================== DIVISIÓN 6: ASESORÍA Y DISEÑO PERSONALIZADO (3 PASOS + ALIANZA) ==================== -->
+    <section class="mist-process-b" id="personalizar" aria-labelledby="mist-process-b-title">
+      <div class="mist-process-b__top">
+        <!-- Encabezado y KPIs -->
+        <header class="mist-process-b__header">
+          <div class="mist-process-b__intro">
+            <span class="mist-process-b__kicker">CONOCE MIST DESIGN &middot; ASESORÍA GRATUITA 40 MIN</span>
+            <h2 id="mist-process-b-title" class="mist-process-b__title">
               Asesoría y diseño
-              <span class="font-bimbo mist-unified-script">personalizado</span>
+              <span class="font-bimbo mist-process-b__script">personalizado</span>
             </h2>
-            <p class="mist-unified-lead">
+            <p class="mist-process-b__copy">
               Creamos muebles que cuentan historias, combinando estética mid-century con maderas nobles, acero cromado y telas inteligentes hechas a tu medida en Colombia.
             </p>
           </div>
 
-          <!-- Fila superior derecha: 3 cuadritos separados en gradiente verde marca, alineados 100% con la tarjeta inferior -->
-          <div class="mist-unified-metrics" aria-label="Indicadores Mist Design">
-            <div class="mist-unified-metric mist-unified-metric--1">
+          <div class="mist-process-b__kpis" aria-label="Indicadores de Mist Design Co.">
+            <div class="mist-kpi-card">
               <strong>150+</strong>
               <span>Clientes felices</span>
             </div>
-            <div class="mist-unified-metric mist-unified-metric--2">
+            <div class="mist-kpi-card">
               <strong>100%</strong>
               <span>Calidad artesanal</span>
             </div>
-            <div class="mist-unified-metric mist-unified-metric--3">
+            <div class="mist-kpi-card">
               <strong>40 min</strong>
               <span>Asesoría sin costo</span>
             </div>
           </div>
+        </header>
 
-          <!-- Fila inferior izquierda (arriba en móvil): Imagen ilustrada en tarjeta de estudio alineada -->
-          <div class="mist-unified-visual">
-            <div class="mist-unified-visual-inner mist-parallax-slow">
-              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261230r" alt="Composición ilustrada mid-century MIST DESIGN">
+        <!-- Línea de proceso de 3 pasos conectados -->
+        <div class="mist-process-b__timeline">
+          <!-- Paso 01 -->
+          <article class="mist-step-item">
+            <div class="mist-step-item__visual">
+              <span class="mist-step-item__num" aria-hidden="true">01</span>
+              <div class="mist-step-item__frame">
+                <img
+                  src="assets/img/paso-01-protagonista.jpg?v=20261230s"
+                  alt="Ilustración de sofá, butaca y mesa baja mid-century"
+                  width="422"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
-            <div class="mist-unified-photo-bar">
-              <span class="mist-photo-glass-pill mist-unified-pill-inline">Mid-Century · Hecho en Bogotá</span>
+            <h3 class="mist-step-item__title">El protagonista</h3>
+            <p class="mist-step-item__copy">
+              Eliges la pieza Mist que más te gusta de nuestro catálogo como punto de partida.
+            </p>
+          </article>
+
+          <!-- Paso 02 -->
+          <article class="mist-step-item">
+            <div class="mist-step-item__visual">
+              <span class="mist-step-item__num" aria-hidden="true">02</span>
+              <div class="mist-step-item__frame">
+                <img
+                  src="assets/img/paso-02-espacio.jpg?v=20261230s"
+                  alt="Ilustración de plano arquitectónico, cinta métrica e iluminación natural"
+                  width="424"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
+            <h3 class="mist-step-item__title">El espacio</h3>
+            <p class="mist-step-item__copy">
+              Nos cuentas sobre tus medidas, iluminación natural y uso diario del hogar.
+            </p>
+          </article>
+
+          <!-- Paso 03 -->
+          <article class="mist-step-item">
+            <div class="mist-step-item__visual">
+              <span class="mist-step-item__num" aria-hidden="true">03</span>
+              <div class="mist-step-item__frame">
+                <img
+                  src="assets/img/paso-03-inspiracion.jpg?v=20261230s"
+                  alt="Ilustración de muestras de maderas, acero cromado y telas inteligentes"
+                  width="426"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <h3 class="mist-step-item__title">Tu inspiración</h3>
+            <p class="mist-step-item__copy">
+              Seleccionamos contigo maderas, cromados y telas antifluido / pet-friendly a tu medida.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Franja inferior de alianza a borde completo -->
+      <div class="mist-process-b__alliance">
+        <div class="mist-process-b__alliance-inner">
+          <div class="mist-process-b__alliance-text">
+            <span class="mist-alliance-pill">MARCA ALIADA</span>
+            <h3>Remodelación, construcción y consultoría &mdash; Por LookAndFeel Interior</h3>
+            <p>Diseño y ejecución integral de interiores de principio a fin, transformando tu espacio.</p>
           </div>
-
-          <!-- Fila inferior derecha: Tarjeta blanca de 3 pasos alineada exactamente bajo los 3 cuadritos -->
-          <div class="mist-unified-card">
-            <div class="mist-unified-card-head">
-              <span class="mist-unified-card-kicker">EXPERIENCIA 1 A 1</span>
-              <h3>Cómo diseñamos tu pieza en 3 pasos</h3>
-            </div>
-
-            <ol class="asesoria-steps-list mist-unified-steps">
-              <li>
-                <span class="asesoria-step-num">01</span>
-                <div>
-                  <strong>El protagonista</strong>
-                  <p>Eliges la pieza Mist que más te gusta de nuestro catálogo como punto de partida.</p>
-                </div>
-              </li>
-              <li>
-                <span class="asesoria-step-num">02</span>
-                <div>
-                  <strong>El espacio</strong>
-                  <p>Nos cuentas sobre tus medidas, iluminación natural y uso diario del hogar.</p>
-                </div>
-              </li>
-              <li>
-                <span class="asesoria-step-num">03</span>
-                <div>
-                  <strong>Tu inspiración</strong>
-                  <p>Seleccionamos contigo maderas, cromados y telas antifluido / pet-friendly a tu medida.</p>
-                </div>
-              </li>
-            </ol>
-
-            <div class="mist-unified-ctas">
-              <a href="https://wa.me/573114445233?text=Hola%20Mist%20Design,%20quiero%20agendar%20mi%20sesi%C3%B3n%20gratuita%20de%2040%20min%20para%20personalizar%20un%20mueble." target="_blank" rel="noopener" class="btn-mist">Agendar sesión por WhatsApp &rarr;</a>
-              <a href="catalogo.html" class="btn-mist-outline">Ver colección</a>
-            </div>
-          </div>
+          <a
+            href="https://wa.me/573114445233?text=Hola%20Mist%20Design%2C%20quiero%20agendar%20mi%20asesor%C3%ADa%20personalizada%20de%2040%20min."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mist-process-b__cta"
+            data-track="asesoria_whatsapp_cta"
+          >
+            Agendar sesión por WhatsApp <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </div>
     </section>
