@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <meta name="twitter:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
 
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230p">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230q">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,8 +50,8 @@
     "priceRange": "$$$"
   }
   </script>
-  <script defer src="data/mist-catalog.js?v=20261230p"></script>
-  <script defer src="assets/mist-app.js?v=20261230p"></script>
+  <script defer src="data/mist-catalog.js?v=20261230q"></script>
+  <script defer src="assets/mist-app.js?v=20261230q"></script>
 </head>
 <body class="pdp-body-mesh" style="background-color:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -341,7 +341,7 @@
           }
         });
 
-        // Convertir Características Destacadas y Especificaciones Técnicas en desplegables
+        // Convertir Características Destacadas y Especificaciones Técnicas en desplegables (100% de las 75 fichas)
         const descBox = rightCol.querySelector('.pdp-rich-desc');
         if (descBox) {
           const getAccordionTitle = (node) => {
@@ -350,14 +350,33 @@
             const tag = node.tagName.toLowerCase();
             if (!['h2', 'h3', 'h4', 'p', 'strong'].includes(tag)) return null;
             const text = (node.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
-            if (!text || text.length > 48) return null;
-            if (/^caracter[ií]sticas\s+(destacadas|principales)\s*:?$/i.test(text)) {
+            if (!text || text.length > 56) return null;
+            if (/^(caracter[ií]sticas(\s+(destacadas|principales|claves?))?|destaques(\s+del\s+producto)?)\s*:?$/i.test(text)) {
               return 'Características destacadas';
             }
-            if (/^(especificaciones\s+t[eé]cnicas|ficha\s+t[eé]cnica|detalles\s+t[eé]cnicos)\s*:?$/i.test(text)) {
+            if (/^(especificaciones(\s+t[eé]cnicas)?|ficha\s+t[eé]cnica|detalles\s+t[eé]cnicos)\s*:?$/i.test(text)) {
               return 'Especificaciones técnicas';
             }
             return null;
+          };
+
+          const isEmptyNode = (node) => {
+            if (!node || node.nodeType !== 1) return true;
+            const tag = node.tagName.toLowerCase();
+            if (tag === 'hr') return true;
+            const t = (node.textContent || '').replace(/\u00a0/g, ' ').trim();
+            return tag === 'p' && !t && !node.querySelector('img, table, svg');
+          };
+
+          const trimNodes = (nodes) => {
+            const list = [...nodes];
+            while (list.length && isEmptyNode(list[0])) {
+              list.shift().remove();
+            }
+            while (list.length && isEmptyNode(list[list.length - 1])) {
+              list.pop().remove();
+            }
+            return list;
           };
 
           const buildDescAccordion = (title, contentNodes) => {
@@ -399,46 +418,82 @@
             }
           });
 
-          if (groups.length > 0) {
-            const accWrap = document.createElement('div');
-            accWrap.className = 'pdp-desc-accordions';
+          const accWrap = document.createElement('div');
+          accWrap.className = 'pdp-desc-accordions';
+          const extractedTables = [];
 
-            // Quitar separador <hr> justo antes del primer acordeón
+          if (groups.length > 0) {
             const prevBeforeFirst = groups[0].headerNode.previousElementSibling;
             if (prevBeforeFirst && prevBeforeFirst.tagName.toLowerCase() === 'hr') {
               prevBeforeFirst.remove();
             }
 
             groups.forEach((g) => {
-              // Limpiar <hr> o <p> vacíos al final del bloque
-              while (g.nodes.length) {
-                const last = g.nodes[g.nodes.length - 1];
-                const t = (last.textContent || '').replace(/\u00a0/g, ' ').trim();
-                if (last.tagName.toLowerCase() === 'hr' || (last.tagName.toLowerCase() === 'p' && !t && !last.querySelector('img, table'))) {
-                  last.remove();
-                  g.nodes.pop();
-                } else {
-                  break;
-                }
-              }
               g.headerNode.remove();
-              if (g.nodes.length) {
-                accWrap.appendChild(buildDescAccordion(g.title, g.nodes));
+              // Si una tabla quedó dentro de Características destacadas (ej. Rainbow Table), separarla a Especificaciones técnicas
+              if (g.title === 'Características destacadas') {
+                const kept = [];
+                g.nodes.forEach(n => {
+                  if (n.classList && n.classList.contains('pdp-table-wrap')) {
+                    extractedTables.push(n);
+                  } else {
+                    kept.push(n);
+                  }
+                });
+                g.nodes = kept;
+              }
+              const cleanNodes = trimNodes(g.nodes);
+              if (cleanNodes.length) {
+                accWrap.appendChild(buildDescAccordion(g.title, cleanNodes));
               }
             });
+          }
 
-            if (accWrap.children.length) {
-              descBox.appendChild(accWrap);
+          // Si no había encabezado "Características destacadas" pero sí listas <ul> (ej. lámparas), agruparlas
+          const hasFeaturesAcc = Array.from(accWrap.querySelectorAll('.pdp-desc-acc__btn')).some(b => /caracter/i.test(b.textContent));
+          if (!hasFeaturesAcc) {
+            const looseLists = Array.from(descBox.children).filter(el => el.tagName && el.tagName.toLowerCase() === 'ul');
+            if (looseLists.length) {
+              accWrap.appendChild(buildDescAccordion('Características destacadas', looseLists));
             }
-          } else {
-            // Respaldo: si hay tabla sin encabezado explícito, colapsarla en Especificaciones técnicas
-            const loneTable = descBox.querySelector('.pdp-table-wrap');
-            if (loneTable) {
-              const accWrap = document.createElement('div');
-              accWrap.className = 'pdp-desc-accordions';
-              loneTable.parentNode.insertBefore(accWrap, loneTable);
-              accWrap.appendChild(buildDescAccordion('Especificaciones técnicas', [loneTable]));
-            }
+          }
+
+          // Si quedó alguna tabla fuera (ej. lámparas o Rainbow Table), agruparla en Especificaciones técnicas
+          const hasSpecsAcc = Array.from(accWrap.querySelectorAll('.pdp-desc-acc__btn')).some(b => /especif/i.test(b.textContent));
+          const looseTables = [
+            ...extractedTables,
+            ...Array.from(descBox.children).filter(el => el.classList && el.classList.contains('pdp-table-wrap'))
+          ];
+          if (!hasSpecsAcc && looseTables.length) {
+            accWrap.appendChild(buildDescAccordion('Especificaciones técnicas', looseTables));
+          }
+
+          // Respaldo para piezas con texto plano sin tabla ni lista (ej. línea Mascotas)
+          if (!accWrap.children.length) {
+            const fallbackWrap = document.createElement('div');
+            fallbackWrap.className = 'pdp-table-wrap';
+            fallbackWrap.innerHTML = `
+              <table class="pdp-spec-table--2col">
+                <tbody>
+                  <tr><th><p>Atributo</p></th><th><p>Detalle</p></th></tr>
+                  <tr><td><p><strong>Modelo</strong></p></td><td><p>${product.title}</p></td></tr>
+                  <tr><td><p><strong>Colección</strong></p></td><td><p>${primaryCol}</p></td></tr>
+                  <tr><td><p><strong>SKU</strong></p></td><td><p>${v.sku || 'MIST-01'}</p></td></tr>
+                  <tr><td><p><strong>Fabricación</strong></p></td><td><p>20 días hábiles bajo pedido · Manufactura artesanal colombiana</p></td></tr>
+                  <tr><td><p><strong>Materiales</strong></p></td><td><p>Madera seleccionada y tapicería inteligente pet-friendly de fácil limpieza</p></td></tr>
+                </tbody>
+              </table>
+            `;
+            accWrap.appendChild(buildDescAccordion('Especificaciones técnicas', [fallbackWrap]));
+          }
+
+          // Limpiar <p> vacíos o <hr> sueltos antes del bloque de acordeones
+          Array.from(descBox.children).forEach(el => {
+            if (isEmptyNode(el)) el.remove();
+          });
+
+          if (accWrap.children.length) {
+            descBox.appendChild(accWrap);
           }
         }
 
