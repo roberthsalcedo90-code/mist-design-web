@@ -603,7 +603,7 @@
             </div>
             <ul class="footer-links">
               <li><a href="mailto:${DATA.brand.email}">${DATA.brand.email}</a></li>
-              <li><a href="https://wa.me/${DATA.brand.whatsapp}" target="_blank">WhatsApp ${DATA.brand.whatsapp_display}</a></li>
+              <li><a href="https://wa.me/${DATA.brand.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp ${DATA.brand.whatsapp_display}</a></li>
             </ul>
           </div>
         </div>
@@ -1044,7 +1044,9 @@
 
     const validateField = (el, forceShow = false) => {
       if (!el || typeof el.checkValidity !== 'function') return true;
-      const valid = el.validity.valid && (el.value.trim().length > 0 || !el.required);
+      const valid = el.type === 'checkbox'
+        ? (!el.required || el.checked)
+        : (el.validity.valid && (el.value.trim().length > 0 || !el.required));
       if (!valid && forceShow) {
         el.classList.add('user-invalid-fallback');
         el.setAttribute('aria-invalid', 'true');
@@ -1157,10 +1159,12 @@
       };
 
       const tryAdvance = () => {
-        const activeInput = steps[idx].querySelector('input, select, textarea');
-        if (activeInput && !validateField(activeInput, true)) {
-          activeInput.focus();
-          return false;
+        const fields = Array.from(steps[idx].querySelectorAll('input, select, textarea'));
+        for (const f of fields) {
+          if (!validateField(f, true)) {
+            f.focus();
+            return false;
+          }
         }
         if (idx < total - 1) {
           showStep(idx + 1, true);
@@ -1220,12 +1224,15 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        // Validar todos los pasos antes de enviar
+        // Validar todos los campos de todos los pasos (incluye casilla Ley 1581) antes de enviar
         for (let i = 0; i < total; i++) {
-          const inp = steps[i].querySelector('input, select, textarea');
-          if (inp && !validateField(inp, true)) {
-            showStep(i, true);
-            return;
+          const fields = Array.from(steps[i].querySelectorAll('input, select, textarea'));
+          for (const inp of fields) {
+            if (!validateField(inp, true)) {
+              showStep(i, false);
+              inp.focus();
+              return;
+            }
           }
         }
         // Disparar evento personalizado para el envío a WhatsApp
