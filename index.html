@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muebles Mid-Century en Bogotá y Colombia | MIST DESIGN</title>
   <meta name="description" content="Descubre nuestros muebles Mid-Century artesanales y únicos en Bogotá. Diseños funcionales, maderas de alta calidad y telas pet-friendly. ¡Compra online o agenda tu asesoría!" />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230f" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230g" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -129,7 +129,7 @@
         <!-- Celda principal: Colección Cromo / Tendencia -->
         <article class="mist-card mist-card-hero">
           <div class="mist-bento-media mist-bento-media--hero">
-            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261230f" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 55%;">
+            <img class="mist-reveal-img" src="assets/img/bento-cromo.jpg?v=20261230g" alt="Colección Cromos y maderas nobles MIST DESIGN" loading="lazy" style="object-position:center 55%;">
             <div class="mist-glass-tag mist-glass-tag--float">Tendencia · Acero Cromado</div>
           </div>
           <div class="mist-card-body">
@@ -142,7 +142,7 @@
         <!-- Poltronas -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261230f" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 74%;">
+            <img class="mist-reveal-img" src="assets/img/bento-poltronas.jpg?v=20261230g" alt="Poltronas Mid-Century MIST DESIGN" loading="lazy" style="object-position:center 74%;">
             <div class="mist-glass-tag mist-glass-tag--float">01 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -155,7 +155,7 @@
         <!-- Comedor -->
         <article class="mist-card">
           <div class="mist-bento-media">
-            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261230f" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 62%;">
+            <img class="mist-reveal-img" src="assets/img/bento-comedor.jpg?v=20261230g" alt="Comedor MIST DESIGN" loading="lazy" style="object-position:center 62%;">
             <div class="mist-glass-tag mist-glass-tag--float">02 · Colección</div>
           </div>
           <div class="mist-card-body">
@@ -255,54 +255,50 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN 10: DIARIO MIST EN MOVIMIENTO (CARRUSEL EDITORIAL INTERACTIVO) -->
+  <!-- DIVISIÓN 10: DIARIO MIST EN MOVIMIENTO (CARRUSEL EDITORIAL) -->
   <section
-    id="home-diario-mist"
-    class="mist-motion-blog mist-motion-blog--home"
-    aria-labelledby="mist-motion-title"
+    id="diario-mist"
+    class="mist-journal-section"
+    aria-labelledby="mist-journal-title"
   >
-    <div class="mist-motion__layout">
-      <!-- Columna izquierda -->
-      <div class="mist-motion__intro">
-        <p class="mist-motion__kicker">Diario Mist &middot; Historias en movimiento</p>
-        <h2 id="mist-motion-title" class="mist-motion__title">
-          Diario <span class="font-bimbo mist-motion__script">Mist</span><br />
+    <div class="mist-journal__container">
+      <!-- Columna izquierda: Intro + contador + CTA único -->
+      <div class="mist-journal__intro">
+        <span class="mist-journal__kicker">Diario Mist &middot; Historias en movimiento</span>
+        <h2 id="mist-journal-title" class="mist-journal__title">
+          Diario <span class="font-bimbo mist-journal__script">mist</span><br />
           en movimiento.
         </h2>
-        <p class="mist-motion__lead">
-          Un recorrido dinámico por el diseño, la iluminación y el mobiliario mid-century en Colombia. Desliza, lee y transforma tu espacio.
+        <p class="mist-journal__copy">
+          Un blog para inspirarte. Un recorrido dinámico por el diseño, la iluminación y el mobiliario mid-century en Colombia. Historias, tendencias y espacios con alma.
         </p>
 
-        <!-- Contador y barra de progreso -->
-        <div class="mist-motion__counter" aria-live="polite">
-          <strong id="mistMotionCurrent">01</strong>
-          <span>/</span>
-          <span id="mistMotionTotal">05</span>
-        </div>
-        <div class="mist-motion__progress-track" aria-hidden="true">
-          <div class="mist-motion__progress-bar" id="mistMotionBar"></div>
+        <div class="mist-journal__counter" aria-live="polite">
+          <span id="mistJournalCurrent">01</span>
+          <span class="mist-journal__sep">/</span>
+          <span id="mistJournalTotal">05</span>
         </div>
 
-        <!-- Controles de carrusel -->
-        <div class="mist-motion__controls">
-          <button type="button" class="mist-circle-btn" id="mistMotionPrev" aria-label="Artículo anterior">&larr;</button>
-          <button type="button" class="mist-circle-btn" id="mistMotionNext" aria-label="Siguiente artículo">&rarr;</button>
-          <span class="mist-drag-hint">Desliza para explorar &rarr;</span>
-        </div>
-
-        <!-- Botones principales -->
-        <div class="mist-motion__actions">
-          <a href="diario.html" class="mist-pill mist-pill--dark" data-track="home_blog_leer_diario">LEER DIARIO &rarr;</a>
-          <a href="diario.html#articulos" class="mist-pill mist-pill--outline" data-track="home_blog_ver_todos">VER TODOS LOS ARTÍCULOS</a>
-        </div>
+        <a href="diario.html" class="mist-journal__cta" data-track="home_journal_ver_articulos">
+          VER ARTÍCULOS <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
 
-      <!-- Columna derecha: Carrusel deslizable -->
-      <div class="mist-motion__track-wrap">
-        <div class="mist-motion__track" id="mistMotionTrack" role="region" tabindex="0" aria-label="Entradas destacadas del blog"></div>
-        <div class="mist-motion__track-foot" aria-hidden="true">
-          <span class="mist-drag-hint">Arrastra para navegar &rarr;</span>
-        </div>
+      <!-- Columna derecha: Carrusel horizontal limpio + paginación por puntos -->
+      <div class="mist-journal__carousel-wrap">
+        <div
+          class="mist-journal__track"
+          id="mistJournalTrack"
+          role="region"
+          tabindex="0"
+          aria-label="Artículos destacados del Diario Mist"
+        ></div>
+        <div
+          class="mist-journal__dots"
+          id="mistJournalDots"
+          role="tablist"
+          aria-label="Seleccionar artículo"
+        ></div>
       </div>
     </div>
   </section>
@@ -362,8 +358,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261230f"></script>
-  <script src="assets/mist-app.js?v=20261230f"></script>
+  <script src="data/mist-catalog.js?v=20261230g"></script>
+  <script src="assets/mist-app.js?v=20261230g"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -525,17 +521,15 @@
         });
       }
 
-      // Diario Mist en movimiento (Carrusel horizontal deslizable con entradas reales)
-      const motionSection = document.getElementById('home-diario-mist');
-      const motionTrack = document.getElementById('mistMotionTrack');
-      const prevBtn = document.getElementById('mistMotionPrev');
-      const nextBtn = document.getElementById('mistMotionNext');
-      const currentEl = document.getElementById('mistMotionCurrent');
-      const totalEl = document.getElementById('mistMotionTotal');
-      const barEl = document.getElementById('mistMotionBar');
+      // Diario Mist en movimiento (Carrusel horizontal limpio con paginación por puntos)
+      const journalSection = document.getElementById('diario-mist');
+      const journalTrack = document.getElementById('mistJournalTrack');
+      const journalDotsWrap = document.getElementById('mistJournalDots');
+      const journalCurrentEl = document.getElementById('mistJournalCurrent');
+      const journalTotalEl = document.getElementById('mistJournalTotal');
 
-      if (motionTrack && D.blogs && D.blogs.length) {
-        const storyPills = [
+      if (journalTrack && D.blogs && D.blogs.length) {
+        const journalBadges = [
           '01 · TENDENCIA',
           '02 · MATERIALES',
           '03 · TEXTILES',
@@ -543,86 +537,115 @@
           '05 · ESTILO'
         ];
         const stories = D.blogs.slice(0, 5);
-        motionTrack.innerHTML = stories.map((b, i) => {
+        journalTrack.innerHTML = stories.map((b, i) => {
           const href = `articulo.html?slug=${encodeURIComponent(b.slug)}`;
           const img = b.image || D.brand.ambient_img;
-          const trackId = `home_blog_post_0${i + 1}`;
+          const trackId = `home_journal_post_0${i + 1}`;
           return `
-            <article class="mist-story-card ${i === 0 ? 'is-active' : ''}" data-index="${i}">
-              <a href="${href}" class="mist-story-card__media" data-track="${trackId}">
-                <span class="mist-story-pill">${storyPills[i] || `0${i + 1} · DIARIO`}</span>
+            <article class="mist-journal-card ${i === 0 ? 'is-active' : ''}" data-index="${i}">
+              <a href="${href}" class="mist-journal-card__media" data-track="${trackId}">
+                <span class="mist-journal-card__badge">${journalBadges[i] || `0${i + 1} · DIARIO`}</span>
                 <img src="${img}" alt="${b.title}" loading="lazy" decoding="async" />
               </a>
-              <div class="mist-story-card__body">
+              <div class="mist-journal-card__body">
                 <h3><a href="${href}" data-track="${trackId}">${b.title}</a></h3>
                 <p>${b.excerpt}</p>
-                <a href="${href}" class="mist-story-link" data-track="${trackId}">Leer más &rarr;</a>
+                <a href="${href}" class="mist-journal-card__link" data-track="${trackId}">Leer más &rarr;</a>
               </div>
             </article>
           `;
         }).join('');
 
-        const cards = Array.from(motionTrack.querySelectorAll('.mist-story-card'));
+        if (journalDotsWrap) {
+          journalDotsWrap.innerHTML = stories.map((b, i) => `
+            <button
+              type="button"
+              class="mist-journal__dot ${i === 0 ? 'is-active' : ''}"
+              data-index="${i}"
+              role="tab"
+              aria-label="Artículo ${i + 1}: ${b.title}"
+              aria-selected="${i === 0 ? 'true' : 'false'}"
+            ></button>
+          `).join('');
+        }
+
+        const cards = Array.from(journalTrack.querySelectorAll('.mist-journal-card'));
+        const dots = journalDotsWrap ? Array.from(journalDotsWrap.querySelectorAll('.mist-journal__dot')) : [];
         const total = cards.length;
-        if (totalEl) totalEl.textContent = String(total).padStart(2, '0');
+        if (journalTotalEl) journalTotalEl.textContent = String(total).padStart(2, '0');
 
         let activeIndex = 0;
 
-        const updateMotionUI = (index) => {
-          activeIndex = Math.max(0, Math.min(total - 1, index));
-          if (currentEl) currentEl.textContent = String(activeIndex + 1).padStart(2, '0');
-          if (barEl) barEl.style.width = `${((activeIndex + 1) / total) * 100}%`;
+        const setJournalActive = (idx) => {
+          activeIndex = Math.max(0, Math.min(total - 1, idx));
+          if (journalCurrentEl) journalCurrentEl.textContent = String(activeIndex + 1).padStart(2, '0');
           cards.forEach((c, i) => c.classList.toggle('is-active', i === activeIndex));
-          if (prevBtn) prevBtn.disabled = activeIndex === 0;
-          if (nextBtn) nextBtn.disabled = activeIndex === total - 1;
+          dots.forEach((dot, i) => {
+            const active = i === activeIndex;
+            dot.classList.toggle('is-active', active);
+            dot.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
         };
 
-        const goToStory = (index) => {
-          const clamped = Math.max(0, Math.min(total - 1, index));
-          const target = cards[clamped];
-          if (!target) return;
-          motionTrack.scrollTo({ left: target.offsetLeft - 6, behavior: 'smooth' });
-          updateMotionUI(clamped);
+        const goToJournalCard = (idx) => {
+          const clamped = Math.max(0, Math.min(total - 1, idx));
+          const card = cards[clamped];
+          if (!card) return;
+          journalTrack.scrollTo({ left: card.offsetLeft - 8, behavior: 'smooth' });
+          setJournalActive(clamped);
         };
 
-        if (prevBtn) prevBtn.addEventListener('click', () => goToStory(activeIndex - 1));
-        if (nextBtn) nextBtn.addEventListener('click', () => goToStory(activeIndex + 1));
+        dots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const idx = Number(dot.dataset.index);
+            goToJournalCard(idx);
+          });
+        });
 
-        motionTrack.addEventListener('scroll', () => {
-          if (!cards.length) return;
-          const step = cards[0].offsetWidth + 22;
-          const idx = Math.round(motionTrack.scrollLeft / step);
-          if (idx !== activeIndex) updateMotionUI(idx);
+        let rafId = null;
+        journalTrack.addEventListener('scroll', () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(() => {
+            if (!cards.length) return;
+            const gap = parseFloat(getComputedStyle(journalTrack).gap) || 22;
+            const step = cards[0].offsetWidth + gap;
+            const maxScroll = journalTrack.scrollWidth - journalTrack.clientWidth;
+            let idx = Math.round(journalTrack.scrollLeft / step);
+            if (maxScroll > 0 && journalTrack.scrollLeft >= maxScroll - 8) {
+              idx = total - 1;
+            }
+            if (idx !== activeIndex) setJournalActive(idx);
+          });
         }, { passive: true });
 
-        motionTrack.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight') { e.preventDefault(); goToStory(activeIndex + 1); }
-          if (e.key === 'ArrowLeft') { e.preventDefault(); goToStory(activeIndex - 1); }
+        journalTrack.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); goToJournalCard(activeIndex + 1); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); goToJournalCard(activeIndex - 1); }
         });
 
         let isDown = false;
         let startX = 0;
         let scrollStart = 0;
-        motionTrack.addEventListener('pointerdown', (e) => {
+        journalTrack.addEventListener('pointerdown', (e) => {
           if (e.target.closest('a, button')) return;
           isDown = true;
-          motionTrack.classList.add('is-dragging');
-          startX = e.pageX - motionTrack.offsetLeft;
-          scrollStart = motionTrack.scrollLeft;
+          journalTrack.classList.add('is-dragging');
+          startX = e.pageX - journalTrack.offsetLeft;
+          scrollStart = journalTrack.scrollLeft;
         });
         window.addEventListener('pointerup', () => {
           isDown = false;
-          motionTrack.classList.remove('is-dragging');
+          journalTrack.classList.remove('is-dragging');
         });
-        motionTrack.addEventListener('pointermove', (e) => {
+        journalTrack.addEventListener('pointermove', (e) => {
           if (!isDown) return;
           e.preventDefault();
-          const x = e.pageX - motionTrack.offsetLeft;
-          motionTrack.scrollLeft = scrollStart - (x - startX) * 1.15;
+          const x = e.pageX - journalTrack.offsetLeft;
+          journalTrack.scrollLeft = scrollStart - (x - startX) * 1.15;
         });
 
-        if (motionSection) {
-          motionSection.addEventListener('click', (e) => {
+        if (journalSection) {
+          journalSection.addEventListener('click', (e) => {
             const tracked = e.target.closest('[data-track]');
             if (!tracked) return;
             window.dataLayer = window.dataLayer || [];
@@ -634,7 +657,7 @@
           });
         }
 
-        updateMotionUI(0);
+        setJournalActive(0);
       }
     })();
   </script>

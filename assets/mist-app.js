@@ -636,6 +636,7 @@
       .mist-prod-card,
       .mist-card,
       .mist-story-card,
+      .mist-journal-card,
       .mist-post-featured,
       .mist-post-card,
       .mist-pillar-card,
@@ -686,6 +687,7 @@
     const copyFadeSelector = `
       .mist-ed-lead,
       .mist-motion__lead,
+      .mist-journal__copy,
       .mist-spaces__lead,
       .catalog-forest-desc,
       .mist-services__copy,
@@ -731,7 +733,7 @@
 
     const revealTrackSiblings = (el) => {
       // Si la tarjeta vive en un carrusel horizontal, revela en ola toda la pista cuando entra en pantalla
-      const track = el.closest('.mist-side-track, .mist-motion__track');
+      const track = el.closest('.mist-side-track, .mist-motion__track, .mist-journal__track');
       if (!track || track.dataset.mistTrackRevealed === '1') return false;
       track.dataset.mistTrackRevealed = '1';
       track.querySelectorAll('.mist-reveal-item:not(.is-revealed)').forEach((card, i) => {
