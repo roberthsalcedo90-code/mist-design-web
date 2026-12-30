@@ -6,10 +6,10 @@
   <title>Artículo de Inspiración | MIST DESIGN</title>
   <meta name="description" content="Artículos de interiorismo, diseño de muebles Mid-Century, guías de color, iluminación y cuidado de materiales en Colombia.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229x">
-  <script defer src="data/mist-catalog.js?v=20261229x"></script>
-  <script defer src="data/mist-articles-content.js?v=20261229x"></script>
-  <script defer src="assets/mist-app.js?v=20261229x"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229y">
+  <script defer src="data/mist-catalog.js?v=20261229y"></script>
+  <script defer src="data/mist-articles-content.js?v=20261229y"></script>
+  <script defer src="assets/mist-app.js?v=20261229y"></script>
 </head>
 <body style="background:#FDFBF7;">
   <div id="mistHeader"></div>
@@ -260,11 +260,11 @@
         'lindby-lamp'
       ];
       let recProducts = recSlugs.map(s => D.products.find(p => p.slug === s)).filter(Boolean);
-      if (recProducts.length < 4) {
-        const fallbacks = D.products.filter(p => !recProducts.includes(p)).slice(0, 4 - recProducts.length);
+      if (recProducts.length < 8) {
+        const fallbacks = D.products.filter(p => !recProducts.includes(p)).slice(0, 8 - recProducts.length);
         recProducts = recProducts.concat(fallbacks);
       }
-      document.getElementById('articleProductsGrid').innerHTML = recProducts.map(MistApp.renderProductCard).join('');
+      MistApp.renderProductCarousel('articleProductsGrid', recProducts, { label: 'Piezas recomendadas del artículo' });
 
       // 10. Botones de compartir
       const shareUrl = window.location.href;

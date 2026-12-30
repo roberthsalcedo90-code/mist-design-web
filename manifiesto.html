@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manifiesto &amp; Materiales de Origen — MIST DESIGN</title>
   <meta name="description" content="Muebles Colombianos y Mobiliario Moderno inspirados en la Bauhaus: Madera maciza de Flor Morado, textiles inteligentes pet-friendly y manufactura artesanal bajo pedido." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229x" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229y" />
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       </div>
 
       <div class="manifiesto-hero-art">
-        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229x" alt="Collage Nuestro Manifiesto MIST 2025">
+        <img src="assets/img/manifiesto-collage-nuevo.png?v=20261229y" alt="Collage Nuestro Manifiesto MIST 2025">
       </div>
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
@@ -281,8 +281,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229x"></script>
-  <script src="assets/mist-app.js?v=20261229x"></script>
+  <script src="data/mist-catalog.js?v=20261229y"></script>
+  <script src="assets/mist-app.js?v=20261229y"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -309,7 +309,7 @@
         });
       }
 
-      // 2. Catálogo inferior: Sofás y Chaises (SIN paralaje ni overlay)
+      // 2. Catálogo inferior: Todos los Sofás y Chaises en carrusel 4-up deslizable (con ordenamiento)
       const sofaSlugs = [
         'chaise-modular',
         'sillas-modernas-chaise-lounge',
@@ -318,10 +318,15 @@
         'curvy-sofa',
         'peace-sofa-cama'
       ];
-      let showcase = sofaSlugs.map(s => D.products.find(p => p.slug === s)).filter(Boolean);
-      if (showcase.length < 6) {
-        showcase = D.products.filter(p => p.collections && (p.collections.includes('Sofás') || p.collections.includes('Sala'))).slice(0, 6);
-      }
+      const showcase = [];
+      const seenSofas = new Set();
+      sofaSlugs.forEach(s => {
+        const found = D.products.find(p => p.slug === s);
+        if (found && !seenSofas.has(found.id)) { seenSofas.add(found.id); showcase.push(found); }
+      });
+      D.products
+        .filter(p => (p.collections || []).includes('Sofás') || /sofa|sofá|chaise/i.test(p.title))
+        .forEach(p => { if (!seenSofas.has(p.id)) { seenSofas.add(p.id); showcase.push(p); } });
 
       const countEl = document.getElementById('mistCatalogCount');
       if (countEl) countEl.textContent = `(${showcase.length} referencias)`;
@@ -329,47 +334,21 @@
       const gridEl = document.getElementById('mistCatalogGrid');
       const pagEl = document.getElementById('mistCatalogPagination');
       const sortEl = document.getElementById('mistCatalogSort');
+      if (pagEl) pagEl.hidden = true;
 
-      let curPage = 1;
       let sortMode = 'featured';
-      const perPage = 3;
 
       const renderShowcase = () => {
         let list = showcase.slice();
         if (sortMode === 'price-asc') list.sort((a, b) => (a.price || 0) - (b.price || 0));
         else if (sortMode === 'price-desc') list.sort((a, b) => (b.price || 0) - (a.price || 0));
 
-        const total = Math.max(1, Math.ceil(list.length / perPage));
-        if (curPage > total) curPage = 1;
-        const slice = list.slice((curPage - 1) * perPage, curPage * perPage);
-
-        gridEl.innerHTML = slice.map(MistApp.renderProductCard).join('');
-
-        let navHtml = `<button type="button" class="mist-page-arrow" data-dir="prev" ${curPage <= 1 ? 'disabled' : ''} aria-label="Página anterior">&larr;</button>`;
-        for (let n = 1; n <= total; n++) {
-          navHtml += `<button type="button" class="mist-page-num ${n === curPage ? 'is-active' : ''}" data-pg="${n}" ${n === curPage ? 'aria-current="page"' : ''}>${n}</button>`;
-        }
-        navHtml += `<button type="button" class="mist-page-arrow" data-dir="next" ${curPage >= total ? 'disabled' : ''} aria-label="Página siguiente">&rarr;</button>`;
-        pagEl.innerHTML = navHtml;
-
-        pagEl.querySelectorAll('[data-pg]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            curPage = Number(btn.dataset.pg);
-            renderShowcase();
-          });
-        });
-        pagEl.querySelectorAll('[data-dir]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            if (btn.dataset.dir === 'prev' && curPage > 1) { curPage--; renderShowcase(); }
-            if (btn.dataset.dir === 'next' && curPage < total) { curPage++; renderShowcase(); }
-          });
-        });
+        MistApp.renderProductCarousel(gridEl, list, { label: 'Catálogo Sofás y Chaises MIST DESIGN' });
       };
 
       if (sortEl) {
         sortEl.addEventListener('change', (e) => {
           sortMode = e.target.value;
-          curPage = 1;
           renderShowcase();
         });
       }

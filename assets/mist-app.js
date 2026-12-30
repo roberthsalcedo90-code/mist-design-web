@@ -258,6 +258,106 @@
     `;
   };
 
+  const renderProductCarousel = (targetOrId, products, options = {}) => {
+    const host = typeof targetOrId === 'string' ? document.getElementById(targetOrId) : targetOrId;
+    if (!host) return;
+    if (host._mistCarouselAbort) {
+      try { host._mistCarouselAbort.abort(); } catch (_) {}
+    }
+    const items = Array.isArray(products) ? products.filter(Boolean) : [];
+    const label = options.label || 'Carrusel de productos MIST DESIGN';
+
+    host.className = 'mist-side-carousel__shell';
+    host.innerHTML = `
+      <button type="button" class="mist-side-arrow mist-side-arrow--prev" aria-label="Productos anteriores">&larr;</button>
+      <div class="mist-side-track" role="region" tabindex="0" aria-label="${label.replace(/"/g, '&quot;')}">
+        ${items.map(renderProductCard).join('')}
+      </div>
+      <button type="button" class="mist-side-arrow mist-side-arrow--next" aria-label="Siguientes productos">&rarr;</button>
+    `;
+
+    const track = host.querySelector('.mist-side-track');
+    const prevBtn = host.querySelector('.mist-side-arrow--prev');
+    const nextBtn = host.querySelector('.mist-side-arrow--next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    if (typeof options.onRendered === 'function') {
+      options.onRendered(track);
+    }
+
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const sig = ctrl ? { signal: ctrl.signal } : {};
+    if (ctrl) host._mistCarouselAbort = ctrl;
+
+    const getStep = () => {
+      const card = track.querySelector('.mist-prod-card');
+      if (!card) return 300;
+      const styles = getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '18') || 18;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const syncArrows = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth - 2;
+      const noOverflow = maxScroll <= 2;
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = noOverflow || track.scrollLeft >= maxScroll;
+      prevBtn.hidden = noOverflow && items.length <= 4;
+      nextBtn.hidden = noOverflow && items.length <= 4;
+    };
+
+    const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -getStep(), behavior: scrollBehavior });
+    }, sig);
+
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: getStep(), behavior: scrollBehavior });
+    }, sig);
+
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        track.scrollBy({ left: getStep(), behavior: scrollBehavior });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        track.scrollBy({ left: -getStep(), behavior: scrollBehavior });
+      }
+    }, sig);
+
+    track.addEventListener('scroll', syncArrows, Object.assign({ passive: true }, sig));
+    window.addEventListener('resize', syncArrows, sig);
+
+    // Arrastre con mouse (sin interferir con clicks en enlaces o botones)
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || e.button !== 0 || e.target.closest('a, button')) return;
+      isDown = true;
+      track.classList.add('is-dragging');
+      startX = e.pageX - track.offsetLeft;
+      scrollStart = track.scrollLeft;
+    }, sig);
+
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+    }, sig);
+
+    track.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - track.offsetLeft;
+      track.scrollLeft = scrollStart - (x - startX) * 1.15;
+    }, sig);
+
+    requestAnimationFrame(syncArrows);
+  };
+
   const openQuickView = (productId) => {
     const p = DATA.products.find(x => x.id === productId);
     if (!p) return;
@@ -943,6 +1043,7 @@
     getWish,
     applyPromo,
     renderProductCard,
+    renderProductCarousel,
     openQuickView,
     closeQuickView,
     toast

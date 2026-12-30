@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog e Inspiración para transformar tus espacios | MIST DESIGN</title>
   <meta name="description" content="Vive Mist: guías de diseño mid-century, tendencia cromo, iluminación cálida, proyectos Wild Chair y Walnut Table en Colombia." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229x" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229y" />
 </head>
 <body>
 
@@ -13,7 +13,7 @@
   <section class="blog-vive-hero" aria-label="MIST — Tu espacio para inspirarte y crear">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="blog-hero-inner">
-      <img src="assets/img/banner-blog-art.png?v=20261229x" alt="MIST — Tu espacio para inspirarte y crear" class="blog-hero-art">
+      <img src="assets/img/banner-blog-art.png?v=20261229y" alt="MIST — Tu espacio para inspirarte y crear" class="blog-hero-art">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
@@ -371,19 +371,24 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229x"></script>
-  <script src="assets/mist-app.js?v=20261229x"></script>
+  <script src="data/mist-catalog.js?v=20261229y"></script>
+  <script src="assets/mist-app.js?v=20261229y"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
 
-      // 1. 4 lámparas destacadas (Iluminación)
+      // 1. Todas las piezas de Iluminación en carrusel 4-up (destacando las 4 principales al inicio)
       const lampSlugs = ['lindby-lamp', 'ecru-lamp', 'deco-lamp', 'sputnik-lamp'];
-      let lamps = lampSlugs.map(s => D.products.find(p => p.slug === s)).filter(Boolean);
-      if (lamps.length < 4) {
-        lamps = D.products.filter(p => p.collections && p.collections.includes('Iluminación')).slice(0, 4);
-      }
-      document.getElementById('blogLampGrid').innerHTML = lamps.map(MistApp.renderProductCard).join('');
+      const lampOrdered = [];
+      const lampSeen = new Set();
+      lampSlugs.forEach(s => {
+        const found = D.products.find(p => p.slug === s);
+        if (found && !lampSeen.has(found.id)) { lampSeen.add(found.id); lampOrdered.push(found); }
+      });
+      D.products
+        .filter(p => p.collections && p.collections.includes('Iluminación'))
+        .forEach(p => { if (!lampSeen.has(p.id)) { lampSeen.add(p.id); lampOrdered.push(p); } });
+      MistApp.renderProductCarousel('blogLampGrid', lampOrdered, { label: 'Iluminación MIST DESIGN' });
 
       // 2. Redirección si se abre diario.html con ?slug=... hacia articulo.html
       const slug = new URLSearchParams(location.search).get('slug');

@@ -7,10 +7,10 @@
   <meta name="description" content="Contáctanos hoy mismo en MIST DESIGN. Agenda tu cita previa en Bogotá, explora piezas disponibles, reseñas y preguntas frecuentes.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229x">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229y">
   <script defer src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script defer src="data/mist-catalog.js?v=20261229x"></script>
-  <script defer src="assets/mist-app.js?v=20261229x"></script>
+  <script defer src="data/mist-catalog.js?v=20261229y"></script>
+  <script defer src="assets/mist-app.js?v=20261229y"></script>
 </head>
 <body data-page="contacto">
   <div id="mistHeader"></div>
@@ -276,7 +276,7 @@
           <!-- Fila inferior izquierda (arriba en móvil): Imagen ilustrada en tarjeta de estudio alineada -->
           <div class="mist-unified-visual">
             <div class="mist-unified-visual-inner mist-parallax-slow">
-              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261229x" alt="Composición ilustrada mid-century MIST DESIGN">
+              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261229y" alt="Composición ilustrada mid-century MIST DESIGN">
             </div>
             <div class="mist-unified-photo-bar">
               <span class="mist-photo-glass-pill mist-unified-pill-inline">Mid-Century · Hecho en Bogotá</span>
@@ -541,31 +541,8 @@
         preferredSlugs.forEach(s => { if (bySlug.has(s) && !list.includes(bySlug.get(s))) list.push(bySlug.get(s)); });
         DATA.products.forEach(p => { if (list.length < 20 && !list.includes(p)) list.push(p); });
 
-        let page = 1;
-        const perPage = 4;
-        const totalPages = Math.max(1, Math.ceil(list.length / perPage));
-
-        const renderProds = () => {
-          const slice = list.slice((page - 1) * perPage, page * perPage);
-          prodsEl.innerHTML = slice.map(MistApp.renderProductCard).join('');
-
-          let btns = `<button type="button" aria-label="Anterior" data-nav="prev">&lsaquo;</button>`;
-          for (let i = 1; i <= totalPages; i++) {
-            btns += `<button type="button" class="${i === page ? 'active' : ''}" data-page="${i}">${i}</button>`;
-          }
-          btns += `<button type="button" aria-label="Siguiente" data-nav="next">&rsaquo;</button>`;
-          pagerEl.innerHTML = btns;
-        };
-
-        pagerEl.addEventListener('click', (e) => {
-          const btn = e.target.closest('button');
-          if (!btn) return;
-          if (btn.dataset.page) page = Number(btn.dataset.page);
-          else if (btn.dataset.nav === 'prev') page = page > 1 ? page - 1 : totalPages;
-          else if (btn.dataset.nav === 'next') page = page < totalPages ? page + 1 : 1;
-          renderProds();
-        });
-        renderProds();
+        MistApp.renderProductCarousel(prodsEl, list, { label: 'Piezas destacadas de Mist Design' });
+        if (pagerEl) pagerEl.hidden = true;
       }
 
       const revEl = document.getElementById('contactoReviewsGrid');

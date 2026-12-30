@@ -6,9 +6,9 @@
   <title>Pieza — MIST DESIGN</title>
   <meta name="description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229x">
-  <script defer src="data/mist-catalog.js?v=20261229x"></script>
-  <script defer src="assets/mist-app.js?v=20261229x"></script>
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229y">
+  <script defer src="data/mist-catalog.js?v=20261229y"></script>
+  <script defer src="assets/mist-app.js?v=20261229y"></script>
 </head>
 <body class="pdp-body-mesh" style="background-color:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -302,12 +302,13 @@
         const relatedGrid = document.getElementById('pdpRelatedGrid');
         if (!relatedGrid) return;
 
-        // Mostrar 4 productos recomendados con el renderizador oficial
-        const related = D.products
-          .filter(p => p.id !== product.id)
-          .slice(0, 4);
+        // Mostrar todos los productos de la misma categoría primero en carrusel 4-up
+        const prodCols = product.collections || [];
+        const sameCol = D.products.filter(p => p.id !== product.id && (p.collections || []).some(c => prodCols.includes(c)));
+        const others = D.products.filter(p => p.id !== product.id && !sameCol.includes(p));
+        const related = sameCol.concat(others).slice(0, 12);
 
-        relatedGrid.innerHTML = related.map(MistApp.renderProductCard).join('');
+        MistApp.renderProductCarousel(relatedGrid, related, { label: 'También te puede gustar' });
       };
 
       renderGallery();
