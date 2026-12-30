@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo — MIST DESIGN</title>
   <meta name="description" content="Una colección de 75 piezas únicas en mobiliario Mid-Century artesanal colombiano." />
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261229z" />
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230a" />
 </head>
 <body>
 
@@ -13,29 +13,29 @@
   <section class="catalog-hero-banner" aria-label="Catálogo MIST DESIGN — Muebles artesanales y piezas únicas">
     <div class="hero-snow" aria-hidden="true"></div>
     <div class="catalog-hero-inner">
-      <img src="assets/img/banner-catalogo-art.png?v=20261229z" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art">
+      <img src="assets/img/banner-catalogo-art.png?v=20261230a" alt="Catálogo MIST DESIGN — Para quienes reconocen una buena pieza a primera vista" class="catalog-hero-art">
     </div>
     <div class="hero-checkered-border" aria-hidden="true"></div>
   </section>
 
-  <section class="catalog-header" id="buscar">
+  <section class="catalog-header-forest" id="buscar">
     <div class="container">
-      <span class="mist-kicker">FURNITURE MENÚ · TIENDA CATÁLOGO</span>
-      <h1 class="mist-h1" id="catHeading">
-        75 <span class="font-bimbo" style="color:var(--forest-btn); font-size:1.22em;">piezas</span> únicas
+      <span class="catalog-forest-kicker">COLECCIÓN MIST &middot; DISEÑO DE AUTOR</span>
+      <h1 class="catalog-forest-title" id="catHeading">
+        75 <span class="font-bimbo catalog-forest-script">piezas</span> únicas
       </h1>
-      <p id="catDesc" style="max-width:580px; color:var(--muted); margin:0.75rem auto 0; font-size:0.88rem;">
-        Mobiliario Mid-Century artesanal hecho bajo pedido en Colombia.
+      <p id="catDesc" class="catalog-forest-desc">
+        Piezas protagonistas de tu espacio diseñadas para perdurar.
       </p>
-      <div class="search-pill">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#616161" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="search" id="searchInput" placeholder="Buscar sofá, poltrona, cromo, mascota..." aria-label="Buscar piezas" />
+      <div class="catalog-forest-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5A6663" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="searchInput" placeholder="Buscar sofás, mesas, sillas, iluminación, decoración..." aria-label="Buscar piezas" />
       </div>
     </div>
   </section>
 
   <!-- ESCAPARATE VISUAL VERANO ATEMPORAL (SE ACTIVA CON ?col=Verano Atemporal) -->
-  <section class="container" id="exteriorBanner" style="display:none; margin-bottom:2rem;">
+  <section class="container" id="exteriorBanner" style="display:none; margin-top:2rem; margin-bottom:1.5rem;">
     <div class="ext-banner-panel" style="background:#FFFFFF; border:1px solid var(--hairline);">
       <div class="split-band">
         <div>
@@ -55,23 +55,69 @@
     </div>
   </section>
 
-  <!-- DIVISIÓN PRINCIPAL: FILTROS + GRILLA DE PRODUCTOS -->
-  <section class="section-pad" style="padding-top:0.5rem;">
+  <!-- DIVISIÓN PRINCIPAL: FILTROS + GRILLA DE PRODUCTOS + BANNER PERSONALIZACIÓN + PAGINACIÓN -->
+  <section class="catalog-main-band" id="catalogoProductos">
     <div class="container">
-      <div class="filter-bar">
-        <div class="filter-pills" id="categoryPills"></div>
-        <div style="display:flex; align-items:center; gap:0.65rem;">
-          <span style="font-size:0.74rem; color:var(--muted);" id="resultCount">75 piezas</span>
-          <select id="sortSelect" class="select-sort" aria-label="Ordenar productos">
-            <option value="featured">Ordenar: Destacados</option>
-            <option value="price-asc">Precio: Menor a mayor</option>
-            <option value="price-desc">Precio: Mayor a menor</option>
-            <option value="alpha">Nombre: A &rarr; Z</option>
-          </select>
+      <!-- Fila 1: Etiquetas principales centradas -->
+      <div class="catalog-pills-center" id="categoryPills"></div>
+
+      <!-- Fila 2: Contador + chips de atributo + ordenar por -->
+      <div class="catalog-toolbar-row">
+        <span class="catalog-result-count" id="resultCount">Mostrando 12 de 75 piezas</span>
+
+        <div class="catalog-attr-chips" id="attrChips" role="group" aria-label="Filtros rápidos">
+          <button type="button" class="catalog-attr-chip" data-attr="bestsellers">Best sellers</button>
+          <button type="button" class="catalog-attr-chip" data-attr="petfriendly">Pet-friendly</button>
+          <button type="button" class="catalog-attr-chip" data-attr="madera">Madera natural</button>
         </div>
+
+        <label class="catalog-sort-inline">
+          <span>Ordenar por:</span>
+          <select id="sortSelect" aria-label="Ordenar productos">
+            <option value="featured">Destacado</option>
+            <option value="price-asc">Menor precio</option>
+            <option value="price-desc">Mayor precio</option>
+            <option value="alpha">Nombre A &rarr; Z</option>
+          </select>
+        </label>
       </div>
 
+      <!-- Grilla 4 columnas (12 piezas por página) -->
       <div class="product-grid" id="catalogGrid"></div>
+
+      <!-- Banner compacto Personalización a medida · 20 días hábiles -->
+      <section class="mist-custom-banner" aria-label="Personalización a medida">
+        <div class="mist-custom-banner__card">
+          <div class="mist-custom-banner__left">
+            <div class="mist-custom-banner__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 12h22v24H8z" />
+                <path d="M8 20h10v8" />
+                <path d="M22 20h8" />
+                <path d="M18 36V28h12" />
+                <path d="M35 12l5 5-14 14-6 1 1-6 14-14z" />
+              </svg>
+            </div>
+
+            <div class="mist-custom-banner__copy">
+              <span class="mist-custom-banner__kicker">TALLER MIST &middot; HECHO A MEDIDA</span>
+              <h3 class="mist-custom-banner__title">
+                Personalización a medida <span class="mist-custom-banner__dot">&middot;</span> 20 días hábiles
+              </h3>
+              <p class="mist-custom-banner__subtitle">
+                Ajustamos dimensiones, telas y acabados en nuestro taller artesanal.
+              </p>
+            </div>
+          </div>
+
+          <a href="#soluciones-y-personalizacion" class="mist-custom-banner__btn" data-track="catalog_custom_banner">
+            Ver opciones <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Paginación numerada -->
+      <nav class="mist-cat-pagination" id="catalogPagination" aria-label="Paginación del catálogo"></nav>
     </div>
   </section>
 
@@ -98,7 +144,7 @@
           <!-- Plataforma Superior con el Sofá sobresaliendo -->
           <div class="mist-atelier-platform">
             <img
-              src="assets/img/catalogo-sofa-personaliza.png?v=20261229z"
+              src="assets/img/catalogo-sofa-personaliza.png?v=20261230a"
               alt="Sofá modular verde oliva personalizado MIST DESIGN"
               class="mist-atelier-sofa mist-reveal-img"
               loading="lazy"
@@ -137,8 +183,8 @@
     </div>
   </section>
 
-  <script src="data/mist-catalog.js?v=20261229z"></script>
-  <script src="assets/mist-app.js?v=20261229z"></script>
+  <script src="data/mist-catalog.js?v=20261230a"></script>
+  <script src="assets/mist-app.js?v=20261230a"></script>
   <script>
     (function () {
       const D = window.MIST_DATA;
@@ -147,6 +193,9 @@
       let onlyWish = params.get('wish') === '1';
       let searchQ = params.get('q') || '';
       let sortBy = 'featured';
+      let activeAttr = '';
+      let curPage = 1;
+      const perPage = 12;
 
       const pillList = [
         { id: '', label: 'Todo' },
@@ -221,14 +270,35 @@
         }
         onlyWish = false;
         activeCol = col;
+        activeAttr = '';
+        curPage = 1;
+        syncAttrChips();
         renderPills();
         renderProducts();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('catalogoProductos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
 
       const searchEl = document.getElementById('searchInput');
       const sortEl = document.getElementById('sortSelect');
+      const pagEl = document.getElementById('catalogPagination');
       searchEl.value = searchQ;
+
+      const syncAttrChips = () => {
+        document.querySelectorAll('.catalog-attr-chip[data-attr]').forEach(btn => {
+          const isOn = btn.dataset.attr === activeAttr;
+          btn.classList.toggle('is-active', isOn);
+          btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+        });
+      };
+
+      document.querySelectorAll('.catalog-attr-chip[data-attr]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAttr = activeAttr === btn.dataset.attr ? '' : btn.dataset.attr;
+          curPage = 1;
+          syncAttrChips();
+          renderProducts();
+        });
+      });
 
       const renderPills = () => {
         document.getElementById('categoryPills').innerHTML = pillList.map(p => {
@@ -241,6 +311,7 @@
             const id = btn.dataset.id;
             if (id === '__wish__') { onlyWish = !onlyWish; activeCol = ''; }
             else { onlyWish = false; activeCol = (activeCol === id && id !== '') ? '' : id; }
+            curPage = 1;
             renderPills();
             renderProducts();
           });
@@ -255,20 +326,28 @@
         if (onlyWish) {
           const wish = MistApp.getWish();
           items = items.filter(p => wish.includes(p.id));
-          document.getElementById('catHeading').innerHTML = `Tus <span class="font-bimbo" style="color:var(--terra); font-size:1.22em;">favoritos</span>`;
+          document.getElementById('catHeading').innerHTML = `Tus <span class="font-bimbo catalog-forest-script">favoritos</span>`;
           document.getElementById('catDesc').textContent = 'Piezas que guardaste para tu espacio.';
         } else if (activeCol) {
           items = items.filter(p => p.collections && p.collections.includes(activeCol));
           const cleanName = activeCol.replace('✨ ', '');
           const hasAccent = /[áéíóúüñÁÉÍÓÚÜÑ]/.test(cleanName);
           document.getElementById('catHeading').innerHTML = hasAccent
-            ? `<span style="color:var(--forest-btn);">${cleanName}</span>`
-            : `<span class="font-bimbo" style="color:var(--forest-btn); font-size:1.28em;">${cleanName}</span>`;
+            ? `<span>${cleanName}</span>`
+            : `<span class="font-bimbo catalog-forest-script" style="font-size:1.3em;">${cleanName}</span>`;
           const sp = D.spaces.find(s => s.id === activeCol);
           document.getElementById('catDesc').textContent = sp ? sp.desc : `Selección curada en ${cleanName}.`;
         } else {
-          document.getElementById('catHeading').innerHTML = `${D.products.length} <span class="font-bimbo" style="color:var(--forest-btn); font-size:1.22em;">piezas</span> únicas`;
-          document.getElementById('catDesc').textContent = 'Mobiliario Mid-Century artesanal hecho bajo pedido en Colombia.';
+          document.getElementById('catHeading').innerHTML = `${D.products.length} <span class="font-bimbo catalog-forest-script">piezas</span> únicas`;
+          document.getElementById('catDesc').textContent = 'Piezas protagonistas de tu espacio diseñadas para perdurar.';
+        }
+
+        if (activeAttr === 'bestsellers') {
+          items = items.filter(p => (p.collections || []).some(c => c.startsWith('✨')));
+        } else if (activeAttr === 'petfriendly') {
+          items = items.filter(p => (p.collections || []).includes('Mascotas') || /pet|antifluido|mascota|inteligente/i.test(`${p.title} ${p.excerpt || ''} ${p.description_html || ''}`));
+        } else if (activeAttr === 'madera') {
+          items = items.filter(p => /madera|flor morado|nogal|walnut|roble|cedro|pino/i.test(`${p.title} ${p.subtitle || ''} ${p.excerpt || ''} ${p.description_html || ''}`));
         }
 
         const q = searchQ.trim().toLowerCase();
@@ -287,23 +366,61 @@
         else if (sortBy === 'price-desc') items.sort((a, b) => b.price - a.price);
         else if (sortBy === 'alpha') items.sort((a, b) => a.title.localeCompare(b.title, 'es'));
 
-        document.getElementById('resultCount').textContent = `${items.length} piezas`;
-        const grid = document.getElementById('catalogGrid');
+        const totalItems = items.length;
+        const totalPages = Math.max(1, Math.ceil(totalItems / perPage));
+        if (curPage > totalPages) curPage = 1;
+        const slice = items.slice((curPage - 1) * perPage, curPage * perPage);
 
-        if (!items.length) {
+        document.getElementById('resultCount').textContent = totalItems
+          ? `Mostrando ${slice.length} de ${totalItems} piezas`
+          : '0 piezas';
+
+        const grid = document.getElementById('catalogGrid');
+        if (!totalItems) {
           grid.innerHTML = `
             <div style="grid-column:1/-1; padding:3rem 1.5rem; text-align:center; background:#fff; border-radius:20px; border:1px solid var(--hairline);">
               <h3 class="mist-h2" style="margin-bottom:0.5rem;">Sin resultados</h3>
               <p style="color:var(--muted); margin:0 0 1.25rem;">Prueba otro filtro o solicita una pieza personalizada a medida.</p>
               <button type="button" class="btn-mist" onclick="location.href='catalogo.html'">Ver Todo el Catálogo</button>
             </div>`;
+          if (pagEl) pagEl.innerHTML = '';
           return;
         }
-        grid.innerHTML = items.map(MistApp.renderProductCard).join('');
+        grid.innerHTML = slice.map(MistApp.renderProductCard).join('');
+
+        if (pagEl) {
+          if (totalPages <= 1) {
+            pagEl.innerHTML = '';
+          } else {
+            let html = '';
+            if (curPage > 1) {
+              html += `<button type="button" class="mist-cat-page-pill" data-nav="prev">&larr; Anterior</button>`;
+            }
+            for (let p = 1; p <= totalPages; p++) {
+              html += `<button type="button" class="mist-cat-page-num ${p === curPage ? 'is-active' : ''}" data-pg="${p}" ${p === curPage ? 'aria-current="page"' : ''}>${p}</button>`;
+            }
+            if (curPage < totalPages) {
+              html += `<button type="button" class="mist-cat-page-pill" data-nav="next">Siguiente &rarr;</button>`;
+            }
+            pagEl.innerHTML = html;
+          }
+        }
       };
 
-      searchEl.addEventListener('input', (e) => { searchQ = e.target.value; renderProducts(); });
-      sortEl.addEventListener('change', (e) => { sortBy = e.target.value; renderProducts(); });
+      if (pagEl) {
+        pagEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('button');
+          if (!btn) return;
+          if (btn.dataset.pg) curPage = Number(btn.dataset.pg);
+          else if (btn.dataset.nav === 'prev' && curPage > 1) curPage--;
+          else if (btn.dataset.nav === 'next') curPage++;
+          renderProducts();
+          document.getElementById('catalogoProductos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      searchEl.addEventListener('input', (e) => { searchQ = e.target.value; curPage = 1; renderProducts(); });
+      sortEl.addEventListener('change', (e) => { sortBy = e.target.value; curPage = 1; renderProducts(); });
 
       renderPills();
       renderProducts();
