@@ -1,14 +1,57 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pieza — MIST DESIGN</title>
-  <meta name="description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="canonical" href="https://roberthsalcedo90-code.github.io/mist-design-web/producto.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230l">
-  <script defer src="data/mist-catalog.js?v=20261230l"></script>
-  <script defer src="assets/mist-app.js?v=20261230l"></script>
+  <title>Pieza Mid-Century Artesanal | MIST DESIGN</title>
+  <meta name="description" content="Ficha técnica, acabados en madera Flor Morado y telas inteligentes pet-friendly de mobiliario Mid-Century artesanal MIST DESIGN en Bogotá y Colombia.">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="MIST DESIGN">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:url" content="https://roberthsalcedo90-code.github.io/mist-design-web/producto.html">
+  <meta property="og:title" content="Pieza Mid-Century Artesanal | MIST DESIGN">
+  <meta property="og:type" content="product">
+  <meta property="og:description" content="Ficha técnica, acabados en madera Flor Morado y telas inteligentes pet-friendly de mobiliario Mid-Century artesanal MIST DESIGN.">
+  <meta property="og:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
+  <meta property="og:image:secure_url" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pieza Mid-Century Artesanal | MIST DESIGN">
+  <meta name="twitter:description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
+  <meta name="twitter:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
+
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230m">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FurnitureStore",
+    "name": "MIST DESIGN",
+    "legalName": "Look and Feel Interior Design SAS",
+    "taxID": "901.474.603-3",
+    "url": "https://roberthsalcedo90-code.github.io/mist-design-web/",
+    "logo": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/nuevo-logo-mist-MXvfMEvcyobQszuP.png",
+    "telephone": "+573114445233",
+    "email": "paolozano@lookandfeelinterior.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carrera 23 #72A-61",
+      "addressLocality": "Bogotá",
+      "addressRegion": "Cundinamarca",
+      "addressCountry": "CO"
+    },
+    "openingHours": "Mo-Sa 08:00-18:00",
+    "priceRange": "$$$"
+  }
+  </script>
+  <script defer src="data/mist-catalog.js?v=20261230m"></script>
+  <script defer src="assets/mist-app.js?v=20261230m"></script>
 </head>
 <body class="pdp-body-mesh" style="background-color:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -119,7 +162,7 @@
         const curV = (product.variants && product.variants[activeVariantIdx]) || {};
         const badgeLabel = (curV.options && curV.options.length) ? curV.options.join(' · ') : primaryCol;
         mainImgBox.innerHTML = `
-          <img src="${currentImg}" alt="${product.title}" class="${animateSwap ? 'pdp-img-swap' : ''}">
+          <img src="${currentImg}" alt="${product.title} — ${badgeLabel} MIST DESIGN" width="900" height="900" loading="eager" fetchpriority="high" decoding="async" class="${animateSwap ? 'pdp-img-swap' : ''}">
           <span class="pdp-main-glass-pill">${badgeLabel}</span>
         `;
 
@@ -149,7 +192,51 @@
         const variantLabel = (v.options && v.options.length) ? v.options.join(' / ') : (v.title || '');
         const priceTxt = (window.MistApp && MistApp.formatCOP) ? MistApp.formatCOP(v.price || product.price) : ('$' + Number(v.price || product.price).toLocaleString('es-CO') + ' COP');
         const liked = (window.MistApp && MistApp.getWish) ? MistApp.getWish().includes(product.id) : false;
-        const waUrl = `https://wa.me/573114445233?text=${encodeURIComponent(`Hola Mist Design! Quiero consultar o comprar: ${product.title}${variantLabel ? ` — ${variantLabel}` : ''} (${v.sku || product.slug}).`)}`;
+        const waUrl = `https://wa.me/573114445233?text=${encodeURIComponent(`Hola Mist Design, quiero pedir: ${product.title}${variantLabel ? ` - ${variantLabel}` : ''} (${v.sku || product.slug}).`)}`;
+
+        // Actualizar metadatos SEO y Schema.org/Product dinámicamente con la variante activa
+        const descText = (product.excerpt || product.subtitle || `${product.title} — Mueble Mid-Century hecho a mano en Colombia por MIST DESIGN.`).slice(0, 160);
+        const setMeta = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute('content', val); };
+        setMeta('meta[name="description"]', descText);
+        setMeta('meta[property="og:title"]', `${product.title} | MIST DESIGN`);
+        setMeta('meta[property="og:description"]', descText);
+        setMeta('meta[property="og:image"]', gallery[0]);
+        setMeta('meta[property="og:image:secure_url"]', gallery[0]);
+        setMeta('meta[name="twitter:title"]', `${product.title} | MIST DESIGN`);
+        setMeta('meta[name="twitter:description"]', descText);
+        setMeta('meta[name="twitter:image"]', gallery[0]);
+        const canonEl = document.querySelector('link[rel="canonical"]');
+        if (canonEl) canonEl.href = `https://roberthsalcedo90-code.github.io/mist-design-web/producto.html?slug=${encodeURIComponent(product.slug)}`;
+
+        let prodLd = document.getElementById('mistProductJsonLd');
+        if (!prodLd) {
+          prodLd = document.createElement('script');
+          prodLd.type = 'application/ld+json';
+          prodLd.id = 'mistProductJsonLd';
+          document.head.appendChild(prodLd);
+        }
+        prodLd.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: product.title,
+          image: gallery,
+          description: descText,
+          sku: v.sku || product.slug,
+          brand: { '@type': 'Brand', name: 'MIST DESIGN' },
+          offers: {
+            '@type': 'Offer',
+            url: `https://roberthsalcedo90-code.github.io/mist-design-web/producto.html?slug=${encodeURIComponent(product.slug)}`,
+            priceCurrency: 'COP',
+            price: Number(v.price || product.price || 0),
+            availability: 'https://schema.org/InStock',
+            seller: { '@type': 'Organization', name: 'Look and Feel Interior Design SAS' }
+          }
+        });
+
+        // Evitar doble H1 dentro de la descripción HTML
+        const safeDescHtml = product.description_html
+          ? product.description_html.replace(/<h1(\b[^>]*)>/gi, '<h3$1>').replace(/<\/h1>/gi, '</h3>')
+          : `<p>${product.excerpt || 'Pieza de autor elaborada bajo pedido con los más altos estándares artesanales de Look and Feel Interior Design S.A.S.'}</p>`;
 
         const renderDot = (lbl) => (window.MistApp && MistApp.renderSwatchDot) ? MistApp.renderSwatchDot(lbl) : '';
 
@@ -194,16 +281,15 @@
         ` : '';
 
         rightCol.innerHTML = `
-          <!-- Breadcrumb superior -->
-          <div style="font-size:0.75rem; color:var(--muted); margin-bottom:0.4rem;">
-            <a href="catalogo.html" style="color:var(--muted); text-decoration:none;">&lsaquo; Catálogo</a> &nbsp;/&nbsp;
+          <nav aria-label="Ruta de navegación" style="font-size:0.75rem; color:var(--muted); margin-bottom:0.4rem;">
+            <a href="index.html" style="color:var(--muted); text-decoration:none;">Inicio</a> &nbsp;/&nbsp;
             <a href="catalogo.html?col=${encodeURIComponent(primaryCol)}" style="color:var(--muted); text-decoration:none;">${primaryCol}</a> &nbsp;/&nbsp;
             <span style="color:var(--ink); font-weight:600;">${product.title}</span>
-          </div>
+          </nav>
 
           <span class="pdp-kicker">${primaryCol}</span>
           <h1 class="pdp-title">${product.title}</h1>
-          <div class="pdp-price">${priceTxt}</div>
+          <div class="pdp-price" id="product-price">${priceTxt}</div>
 
           ${product.subtitle ? `<div class="pdp-subtitle">${product.subtitle}</div>` : ''}
           <div class="pdp-sku">SKU: <strong>${v.sku || 'CLC-01'}</strong></div>
@@ -217,20 +303,26 @@
               <span class="pdp-qty-val" id="pdpQtyVal">${qty}</span>
               <button type="button" id="pdpPlus" aria-label="Más cantidad">+</button>
             </div>
-            <button type="button" class="pdp-add-btn" id="pdpBuyBtn">Comprar ahora &rarr;</button>
+            <button type="button" class="pdp-add-btn" id="pdpBuyBtn">Agregar al carrito &rarr;</button>
             <button type="button" class="pdp-wish-btn" id="pdpWishBtn" aria-label="Guardar en favoritos">${liked ? '♥' : '♡'}</button>
           </div>
 
-          <a href="${waUrl}" target="_blank" rel="noopener" class="pdp-wa-btn">
-            Consultar disponibilidad inmediata por WhatsApp
+          <a id="whatsapp-order-btn" href="${waUrl}" target="_blank" rel="noopener" class="pdp-wa-btn">
+            Pedir por WhatsApp${variantLabel ? ` · ${variantLabel}` : ''}
           </a>
 
-          <!-- Descripción completa, características y tabla técnica -->
+          <!-- Información de confianza junto al CTA -->
+          <ul class="pdp-trust-list" aria-label="Información de fabricación, envíos y garantía">
+            <li><strong>Fabricación:</strong> 20 días hábiles bajo pedido.</li>
+            <li><strong>Envíos:</strong> 5 a 10 días hábiles en Bogotá y Colombia.</li>
+            <li><strong>Garantía:</strong> 100% calidad garantizada por Look and Feel Interior Design SAS.</li>
+            <li><strong>Pagos:</strong> Tarjeta, PSE, transferencia y pagos en línea.</li>
+          </ul>
+
+          <!-- Descripción completa, características y tabla técnica (un solo H1 en la página) -->
           <div class="pdp-rich-desc">
-            ${product.description_html || `
-              <h1>${product.title}</h1>
-              <p>${product.excerpt || 'Pieza de autor elaborada bajo pedido con los más altos estándares artesanales de Look and Feel Interior Design S.A.S.'}</p>
-            `}
+            <h2 class="pdp-specs-heading">Especificaciones y materiales</h2>
+            ${safeDescHtml}
           </div>
         `;
 

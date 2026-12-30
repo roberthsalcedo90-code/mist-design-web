@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.mistdesignco.com/sitemap.xml
+
+Sitemap: https://roberthsalcedo90-code.github.io/mist-design-web/sitemap.xml

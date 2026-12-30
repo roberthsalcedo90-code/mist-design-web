@@ -1,15 +1,58 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Artículo de Inspiración | MIST DESIGN</title>
-  <meta name="description" content="Artículos de interiorismo, diseño de muebles Mid-Century, guías de color, iluminación y cuidado de materiales en Colombia.">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="canonical" href="https://roberthsalcedo90-code.github.io/mist-design-web/articulo.html">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230l">
-  <script defer src="data/mist-catalog.js?v=20261230l"></script>
-  <script defer src="data/mist-articles-content.js?v=20261230l"></script>
-  <script defer src="assets/mist-app.js?v=20261230l"></script>
+  <title>Artículo de Inspiración | Diario MIST DESIGN</title>
+  <meta name="description" content="Artículos de interiorismo, diseño de muebles Mid-Century, guías de color, iluminación y cuidado de materiales en Colombia.">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="MIST DESIGN">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:url" content="https://roberthsalcedo90-code.github.io/mist-design-web/articulo.html">
+  <meta property="og:title" content="Artículo de Inspiración | Diario MIST DESIGN">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Artículos de interiorismo, diseño de muebles Mid-Century, guías de color, iluminación y cuidado de materiales en Colombia.">
+  <meta property="og:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
+  <meta property="og:image:secure_url" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Artículo de Inspiración | Diario MIST DESIGN">
+  <meta name="twitter:description" content="Artículos de interiorismo, diseño de muebles Mid-Century y cuidado de materiales en Colombia.">
+  <meta name="twitter:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
+
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230m">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FurnitureStore",
+    "name": "MIST DESIGN",
+    "legalName": "Look and Feel Interior Design SAS",
+    "taxID": "901.474.603-3",
+    "url": "https://roberthsalcedo90-code.github.io/mist-design-web/",
+    "logo": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/xnVtBOd44LiC4fNz/nuevo-logo-mist-MXvfMEvcyobQszuP.png",
+    "telephone": "+573114445233",
+    "email": "paolozano@lookandfeelinterior.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Carrera 23 #72A-61",
+      "addressLocality": "Bogotá",
+      "addressRegion": "Cundinamarca",
+      "addressCountry": "CO"
+    },
+    "openingHours": "Mo-Sa 08:00-18:00",
+    "priceRange": "$$$"
+  }
+  </script>
+  <script defer src="data/mist-catalog.js?v=20261230m"></script>
+  <script defer src="data/mist-articles-content.js?v=20261230m"></script>
+  <script defer src="assets/mist-app.js?v=20261230m"></script>
 </head>
 <body style="background:#FDFBF7;">
   <div id="mistHeader"></div>
@@ -63,7 +106,7 @@
       <div class="mist-parallax-stage">
         <figure class="article-hero-media mist-parallax-slow" id="articleHeroBox">
           <span class="blog-card-glass-tag" id="articleHeroGlassTag">Inspiración · MIST</span>
-          <img class="article-hero-img" id="articleHeroImg" src="" alt="">
+          <img class="article-hero-img" id="articleHeroImg" src="" alt="" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async">
         </figure>
       </div>
 
@@ -266,8 +309,40 @@
       }
       MistApp.renderProductCarousel('articleProductsGrid', recProducts, { label: 'Piezas recomendadas del artículo' });
 
-      // 10. Botones de compartir
-      const shareUrl = window.location.href;
+      // 10. Metadatos SEO dinámicos + Schema.org/Article + Botones de compartir
+      const shareUrl = `https://roberthsalcedo90-code.github.io/mist-design-web/articulo.html?slug=${encodeURIComponent(blog.slug)}`;
+      const artDesc = (blog.excerpt || editorial.lead || blog.title).slice(0, 160);
+      const artImg = blog.image || D.brand.ambient_img;
+      const setArtMeta = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute('content', val); };
+      setArtMeta('meta[name="description"]', artDesc);
+      setArtMeta('meta[property="og:title"]', `${blog.title} | MIST DESIGN`);
+      setArtMeta('meta[property="og:description"]', artDesc);
+      setArtMeta('meta[property="og:url"]', shareUrl);
+      setArtMeta('meta[property="og:image"]', artImg);
+      setArtMeta('meta[property="og:image:secure_url"]', artImg);
+      setArtMeta('meta[name="twitter:title"]', `${blog.title} | MIST DESIGN`);
+      setArtMeta('meta[name="twitter:description"]', artDesc);
+      setArtMeta('meta[name="twitter:image"]', artImg);
+      const artCanon = document.querySelector('link[rel="canonical"]');
+      if (artCanon) artCanon.href = shareUrl;
+      const artLd = document.createElement('script');
+      artLd.type = 'application/ld+json';
+      artLd.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: blog.title,
+        description: artDesc,
+        image: artImg,
+        author: { '@type': 'Organization', name: 'MIST DESIGN' },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Look and Feel Interior Design SAS',
+          logo: { '@type': 'ImageObject', url: D.brand.logo }
+        },
+        mainEntityOfPage: shareUrl
+      });
+      document.head.appendChild(artLd);
+
       document.getElementById('shareWaBtn').href = `https://wa.me/?text=${encodeURIComponent(`Te comparto este artículo de Mist Design: "${blog.title}" ${shareUrl}`)}`;
       document.getElementById('shareCopyBtn').addEventListener('click', () => {
         navigator.clipboard.writeText(shareUrl).then(() => {
