@@ -647,6 +647,7 @@
       .mist-walnut-thumb,
       .pet-exp-panel,
       .mist-cita-glass-card,
+      .mist-contact__card,
       .mist-unified-metric,
       .mist-unified-card,
       .mist-unified-visual,

@@ -7,26 +7,29 @@
   <meta name="description" content="Contáctanos hoy mismo en MIST DESIGN. Agenda tu cita previa en Bogotá, explora piezas disponibles, reseñas y preguntas frecuentes.">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230c">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230d">
   <script defer src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
-  <script defer src="data/mist-catalog.js?v=20261230c"></script>
-  <script defer src="assets/mist-app.js?v=20261230c"></script>
+  <script defer src="data/mist-catalog.js?v=20261230d"></script>
+  <script defer src="assets/mist-app.js?v=20261230d"></script>
 </head>
 <body data-page="contacto">
   <div id="mistHeader"></div>
 
   <main>
-    <!-- ==================== DIVISIÓN 1: CONTÁCTANOS HOY MISMO ==================== -->
-    <section class="contacto-hero-band" id="cita">
-      <div class="container">
-        <div class="contacto-hero-head">
-          <h1>Contáctanos <strong>hoy mismo</strong></h1>
-          <p>Estamos aquí para ayudarte con tu espacio ideal</p>
-        </div>
+    <!-- ==================== DIVISIÓN 1: CONTÁCTANOS HOY MISMO (BANNER VERDE LÍQUIDO) ==================== -->
+    <section class="mist-contact-banner" id="cita" aria-labelledby="mist-contact-title">
+      <div class="mist-contact__container">
+        <header class="mist-contact__header">
+          <span class="mist-contact__kicker">TALLER MIST &middot; ASESORÍA PERSONALIZADA</span>
+          <h1 id="mist-contact-title" class="mist-contact__title">
+            Contáctanos <span class="font-bimbo mist-contact__script">hoy mismo</span>
+          </h1>
+          <p class="mist-contact__subtitle">Estamos aquí para ayudarte con tu espacio ideal</p>
+        </header>
 
-        <div class="contacto-hero-grid mist-parallax-stage">
-          <div class="contacto-form-card">
-            <form id="contactoMainForm" class="oqps-form" data-mist-oqps="true" novalidate aria-label="Formulario de contacto paso a paso">
+        <div class="mist-contact__body mist-parallax-stage">
+          <div class="mist-contact__card">
+            <form id="contactoMainForm" class="oqps-form mist-contact-oqps" data-mist-oqps="true" novalidate aria-label="Formulario de contacto paso a paso">
               <div class="oqps-header">
                 <div class="oqps-meta-row">
                   <span class="oqps-step-badge">Pregunta 1 de 3</span>
@@ -39,7 +42,7 @@
               <div class="oqps-stage">
                 <div class="oqps-step">
                   <span class="oqps-q-num">01 · Empecemos</span>
-                  <label class="oqps-question" for="cNombre">¿Cómo te llamas? <span style="color:#882407;" aria-hidden="true">*</span></label>
+                  <label class="oqps-question" for="cNombre">¿Cómo te llamas? <span style="color:#D86B43;" aria-hidden="true">*</span></label>
                   <span class="oqps-hint" id="cNombreHint">Tu nombre o el de tu estudio / empresa.</span>
                   <input class="oqps-input" id="cNombre" name="nombre" type="text" required autocomplete="name" enterkeyhint="next" aria-describedby="cNombreHint" data-error="cNombreErr" placeholder="Ej. Laura Gómez">
                   <div class="oqps-error" id="cNombreErr"><span role="img" aria-label="Error">⚠</span> Por favor escribe tu nombre para continuar.</div>
@@ -47,7 +50,7 @@
 
                 <div class="oqps-step" hidden>
                   <span class="oqps-q-num">02 · Contacto</span>
-                  <label class="oqps-question" for="cCorreo">¿Cuál es tu correo electrónico? <span style="color:#882407;" aria-hidden="true">*</span></label>
+                  <label class="oqps-question" for="cCorreo">¿Cuál es tu correo electrónico? <span style="color:#D86B43;" aria-hidden="true">*</span></label>
                   <span class="oqps-hint" id="cCorreoHint">Te enviaremos propuestas y seguimiento a esta dirección.</span>
                   <input class="oqps-input" id="cCorreo" name="correo" type="email" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="cCorreoHint" data-error="cCorreoErr" placeholder="correo@ejemplo.com">
                   <div class="oqps-error" id="cCorreoErr"><span role="img" aria-label="Error">⚠</span> Ingresa un correo electrónico válido (ejemplo@dominio.com).</div>
@@ -56,7 +59,7 @@
                 <div class="oqps-step" hidden>
                   <span class="oqps-q-num">03 · Tu espacio</span>
                   <div class="oqps-recap" aria-hidden="true"></div>
-                  <label class="oqps-question" for="cMensaje">Cuéntanos sobre tu mueble o proyecto ideal <span style="color:#882407;" aria-hidden="true">*</span></label>
+                  <label class="oqps-question" for="cMensaje">Cuéntanos sobre tu mueble o proyecto ideal <span style="color:#D86B43;" aria-hidden="true">*</span></label>
                   <span class="oqps-hint" id="cMensajeHint">Comparte pieza de interés, medidas aproximadas o colores que imaginas.</span>
                   <textarea class="oqps-input" id="cMensaje" name="mensaje" required enterkeyhint="done" aria-describedby="cMensajeHint" data-error="cMensajeErr" placeholder="Ej. Busco un sofá Bellini en tela verde oliva de 2.40 m..."></textarea>
                   <div class="oqps-error" id="cMensajeErr"><span role="img" aria-label="Error">⚠</span> Cuéntanos brevemente qué tienes en mente antes de enviar.</div>
@@ -81,8 +84,8 @@
             </form>
           </div>
 
-          <div class="contacto-art-wrap mist-parallax-slow">
-            <img src="assets/img/disenio-sin-tiitulo-31-MuOvSIlz86EhFtx2.png" alt="Ilustración de estudio interior MIST DESIGN">
+          <div class="mist-contact__illustration mist-parallax-slow">
+            <img class="mist-illustration-frame mist-reveal-img" src="assets/img/disenio-sin-tiitulo-31-MuOvSIlz86EhFtx2.png?v=20261230d" alt="Ilustración de estudio interior MIST DESIGN">
           </div>
         </div>
       </div>
@@ -276,7 +279,7 @@
           <!-- Fila inferior izquierda (arriba en móvil): Imagen ilustrada en tarjeta de estudio alineada -->
           <div class="mist-unified-visual">
             <div class="mist-unified-visual-inner mist-parallax-slow">
-              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261230c" alt="Composición ilustrada mid-century MIST DESIGN">
+              <img class="mist-reveal-img" src="assets/img/subtiitulo-5-jJuKH2qoN2zaI0fL.png?v=20261230d" alt="Composición ilustrada mid-century MIST DESIGN">
             </div>
             <div class="mist-unified-photo-bar">
               <span class="mist-photo-glass-pill mist-unified-pill-inline">Mid-Century · Hecho en Bogotá</span>
