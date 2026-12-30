@@ -30,6 +30,15 @@
   --font-bimbo: 'Bimbo Finetip', cursive, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --container: 1320px;
+
+  /* Escala tipográfica unificada MIST DESIGN (H1, H2, H3, Leads, Párrafos y Kickers) */
+  --mist-fs-h1: clamp(2.1rem, 3.5vw, 2.95rem);
+  --mist-fs-h2: clamp(1.85rem, 3vw, 2.55rem);
+  --mist-fs-h3: clamp(1.05rem, 1.3vw, 1.18rem);
+  --mist-fs-lead: 0.94rem;
+  --mist-fs-body: 0.875rem;
+  --mist-fs-kicker: 0.72rem;
+  --mist-bimbo-scale: 1.24em;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -505,7 +514,7 @@ button { cursor: pointer; }
   width: 100%;
   height: clamp(40px, 4.5vw, 66px);
   flex-shrink: 0;
-  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230v') 0 center / auto 100% repeat-x;
+  background: #F6F3EE url('img/cenefa-cuadros-horizontal.png?v=20261230w') 0 center / auto 100% repeat-x;
   animation: mistCheckeredScroll 28s linear infinite;
   display: block;
 }
@@ -2046,7 +2055,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230v') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230w') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2308,7 +2317,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230v') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230w') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -2518,7 +2527,7 @@ button { cursor: pointer; }
 /* ---------- MANIFIESTO (ESTILO Y TAMAÑO EXACTO AL HOME) ---------- */
 .manifiesto-hero-banner {
   position: relative;
-  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230v') center top / 100% auto repeat-y fixed;
+  background: #F4EFE7 url('img/cenefa-cuadros-verticales.png?v=20261230w') center top / 100% auto repeat-y fixed;
   width: 100%;
   height: 100svh;
   min-height: 500px;
@@ -4830,7 +4839,7 @@ button { cursor: pointer; }
   height: 100svh;
   min-height: 500px;
   max-height: 860px;
-  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230v') center top / 100% auto repeat-y fixed;
+  background: #4E1112 url('img/banner-verano-bg.jpg?v=20261230w') center top / 100% auto repeat-y fixed;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
@@ -5010,7 +5019,7 @@ button { cursor: pointer; }
   top: 0;
   bottom: 0;
   width: var(--strip-w);
-  background: url('img/cenefa-strip-2col.png?v=20261230v') top left / 100% auto repeat-y;
+  background: url('img/cenefa-strip-2col.png?v=20261230w') top left / 100% auto repeat-y;
   pointer-events: none;
   z-index: 1;
 }
@@ -10717,6 +10726,187 @@ textarea.oqps-input {
   .mist-step-item__frame,
   .mist-process-b__cta {
     transition: none !important;
+  }
+}
+
+/* ========================================================
+   SISTEMA TIPOGRÁFICO UNIFICADO GLOBAL (H1, H2, H3, PÁRRAFOS)
+   Garantiza jerarquía consistente en todas las páginas y secciones
+   ======================================================== */
+
+/* 1. Todos los H1 principales de página / portada interior */
+h1.mist-h1,
+.catalog-forest-title,
+.mist-contact__title,
+.mist-trade-v2__title,
+.manifiesto-script-title,
+.blog-script-headline,
+.article-title {
+  font-size: var(--mist-fs-h1);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* En ficha de producto el H1 vive en columna 50%: mismo rango armónico */
+.pdp-title {
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+/* 2. Todos los H2 / títulos de sección en toda la web */
+h2.mist-h1,
+.mist-h1--single-line,
+.mist-h2,
+.pets-clean-heading,
+.mist-bento-head h2,
+.mist-journal__title,
+.mist-services-2x2__title,
+.subscribe-title,
+.mist-spaces__title,
+.catalog-spaces-heading,
+.mist-services__title,
+.mist-community__title,
+.essence-script-sub,
+.mist-blog-title,
+.mist-ed-title,
+.mist-ed-title--md,
+.mist-cita-heading,
+.mist-faq__title,
+.ubicacion-top-grid h2,
+.mist-process-b__title,
+.conoce-mist-title,
+.alianzas-beneficios-title,
+.alianzas-kit-head h2,
+.alianzas-form-title,
+.alianzas-social-title,
+.article-section h2,
+.article-shop-head h3 {
+  font-size: var(--mist-fs-h2);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+/* Proporción uniforme de la tipografía manuscrita Bimbo dentro de H1 y H2 */
+h1 .font-bimbo,
+h2 .font-bimbo,
+.mist-h1 .font-bimbo,
+.mist-h2 .font-bimbo,
+.catalog-forest-script,
+.mist-contact__script,
+.mist-trade-v2__script,
+.mist-journal__script,
+.mist-services-2x2__script,
+.mist-spaces__script,
+.mist-services__script,
+.mist-community__script,
+.mist-blog-script,
+.mist-ed-script,
+.mist-faq__script,
+.mist-process-b__script,
+.alianzas-social-title .font-bimbo,
+.pets-clean-heading .font-bimbo,
+.subscribe-title .font-bimbo {
+  font-size: var(--mist-bimbo-scale) !important;
+  font-weight: 400;
+  line-height: 0.9;
+}
+
+/* 3. Todos los subtítulos H3 y títulos de tarjetas */
+.mist-srv-card__title,
+.mist-step-item__title,
+.mist-ed-subtitle,
+.mist-post-card__title,
+.mist-post-featured__title,
+.mist-journal-card__body h3,
+.mist-pillar-card__head h3,
+.mist-card h3,
+.pdp-related-box h3,
+.pdp-specs-heading,
+.mist-process-b__alliance-text h3,
+.mist-atelier-title,
+.mist-custom-banner__title,
+.mist-catalog-heading h3,
+.pdp-rich-desc h2,
+.pdp-rich-desc h3 {
+  font-size: var(--mist-fs-h3);
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+/* 4. Todos los párrafos introductorios / subtítulos de sección */
+.hero-gift-lead,
+.mist-bento-head p,
+.mist-journal__copy,
+.mist-services-2x2__subtitle,
+.subscribe-lead,
+.mist-spaces__lead,
+.catalog-forest-desc,
+.mist-services__copy,
+.mist-services__meta,
+.mist-community__subtitle,
+.mist-blog-subtitle,
+.mist-ed-lead,
+.mist-ed-text,
+.mist-walnut-copy .mist-ed-text,
+.mist-cita-text,
+.mist-contact__subtitle,
+.mist-trade-v2__copy,
+.mist-faq__copy,
+.ubicacion-copy,
+.mist-process-b__copy,
+.verano-concept-copy,
+.article-lead {
+  font-size: var(--mist-fs-lead);
+  line-height: 1.62;
+}
+
+/* 5. Todos los párrafos de cuerpo, tarjetas, acordeones y detalles (mín. 14px) */
+.mist-card p,
+.mist-srv-card__copy,
+.mist-step-item__copy,
+.mist-journal-card__body p,
+.mist-post-excerpt,
+.mist-pillar-card__head p,
+.mist-atelier-desc,
+.mist-custom-banner__subtitle,
+.mist-faq-item__panel p,
+.mist-process-b__alliance-text p,
+.pdp-rich-desc,
+.pdp-rich-desc p,
+.pdp-trust-list,
+.acc-body,
+.article-section p,
+.legal-doc p,
+.verano-detail-copy p,
+.pdp-subtitle {
+  font-size: var(--mist-fs-body);
+  line-height: 1.6;
+}
+
+/* 6. Todos los kickers / etiquetas superiores de sección */
+.mist-kicker,
+.mist-spaces__kicker,
+.catalog-forest-kicker,
+.mist-contact__kicker,
+.mist-trade-v2__kicker,
+.mist-faq__kicker,
+.mist-process-b__kicker,
+.alianzas-section-kicker,
+.mist-atelier-kicker,
+.mist-custom-banner__kicker {
+  font-size: var(--mist-fs-kicker);
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --mist-fs-h1: clamp(1.9rem, 7vw, 2.35rem);
+    --mist-fs-h2: clamp(1.65rem, 6.2vw, 2.1rem);
+    --mist-fs-h3: 1.04rem;
+    --mist-fs-lead: 0.92rem;
+    --mist-fs-body: 0.875rem;
   }
 }
 
