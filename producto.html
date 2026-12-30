@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <meta name="twitter:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
 
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230o">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230p">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,8 +50,8 @@
     "priceRange": "$$$"
   }
   </script>
-  <script defer src="data/mist-catalog.js?v=20261230o"></script>
-  <script defer src="assets/mist-app.js?v=20261230o"></script>
+  <script defer src="data/mist-catalog.js?v=20261230p"></script>
+  <script defer src="assets/mist-app.js?v=20261230p"></script>
 </head>
 <body class="pdp-body-mesh" style="background-color:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -340,6 +340,107 @@
             wrap.appendChild(tbl);
           }
         });
+
+        // Convertir Características Destacadas y Especificaciones Técnicas en desplegables
+        const descBox = rightCol.querySelector('.pdp-rich-desc');
+        if (descBox) {
+          const getAccordionTitle = (node) => {
+            if (!node || node.nodeType !== 1) return null;
+            if (node.classList.contains('pdp-specs-heading') || node.classList.contains('pdp-table-wrap')) return null;
+            const tag = node.tagName.toLowerCase();
+            if (!['h2', 'h3', 'h4', 'p', 'strong'].includes(tag)) return null;
+            const text = (node.textContent || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!text || text.length > 48) return null;
+            if (/^caracter[ií]sticas\s+(destacadas|principales)\s*:?$/i.test(text)) {
+              return 'Características destacadas';
+            }
+            if (/^(especificaciones\s+t[eé]cnicas|ficha\s+t[eé]cnica|detalles\s+t[eé]cnicos)\s*:?$/i.test(text)) {
+              return 'Especificaciones técnicas';
+            }
+            return null;
+          };
+
+          const buildDescAccordion = (title, contentNodes) => {
+            const acc = document.createElement('div');
+            acc.className = 'pdp-desc-acc';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pdp-desc-acc__btn';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.innerHTML = `<span>${title}</span><span class="pdp-desc-acc__icon" aria-hidden="true">+</span>`;
+            const panel = document.createElement('div');
+            panel.className = 'pdp-desc-acc__panel';
+            const inner = document.createElement('div');
+            inner.className = 'pdp-desc-acc__inner';
+            contentNodes.forEach(n => inner.appendChild(n));
+            panel.appendChild(inner);
+            acc.appendChild(btn);
+            acc.appendChild(panel);
+            btn.addEventListener('click', () => {
+              const isOpen = acc.classList.toggle('is-open');
+              btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              const icon = btn.querySelector('.pdp-desc-acc__icon');
+              if (icon) icon.textContent = isOpen ? '−' : '+';
+            });
+            return acc;
+          };
+
+          const children = Array.from(descBox.children);
+          const groups = [];
+          let activeGroup = null;
+
+          children.forEach((child) => {
+            const title = getAccordionTitle(child);
+            if (title) {
+              activeGroup = { title, headerNode: child, nodes: [] };
+              groups.push(activeGroup);
+            } else if (activeGroup) {
+              activeGroup.nodes.push(child);
+            }
+          });
+
+          if (groups.length > 0) {
+            const accWrap = document.createElement('div');
+            accWrap.className = 'pdp-desc-accordions';
+
+            // Quitar separador <hr> justo antes del primer acordeón
+            const prevBeforeFirst = groups[0].headerNode.previousElementSibling;
+            if (prevBeforeFirst && prevBeforeFirst.tagName.toLowerCase() === 'hr') {
+              prevBeforeFirst.remove();
+            }
+
+            groups.forEach((g) => {
+              // Limpiar <hr> o <p> vacíos al final del bloque
+              while (g.nodes.length) {
+                const last = g.nodes[g.nodes.length - 1];
+                const t = (last.textContent || '').replace(/\u00a0/g, ' ').trim();
+                if (last.tagName.toLowerCase() === 'hr' || (last.tagName.toLowerCase() === 'p' && !t && !last.querySelector('img, table'))) {
+                  last.remove();
+                  g.nodes.pop();
+                } else {
+                  break;
+                }
+              }
+              g.headerNode.remove();
+              if (g.nodes.length) {
+                accWrap.appendChild(buildDescAccordion(g.title, g.nodes));
+              }
+            });
+
+            if (accWrap.children.length) {
+              descBox.appendChild(accWrap);
+            }
+          } else {
+            // Respaldo: si hay tabla sin encabezado explícito, colapsarla en Especificaciones técnicas
+            const loneTable = descBox.querySelector('.pdp-table-wrap');
+            if (loneTable) {
+              const accWrap = document.createElement('div');
+              accWrap.className = 'pdp-desc-accordions';
+              loneTable.parentNode.insertBefore(accWrap, loneTable);
+              accWrap.appendChild(buildDescAccordion('Especificaciones técnicas', [loneTable]));
+            }
+          }
+        }
 
         const syncVariantPhoto = (idx) => {
           const selectedVar = product.variants && product.variants[idx];
