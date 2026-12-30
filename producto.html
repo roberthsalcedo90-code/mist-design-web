@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Ficha técnica, acabados y medidas de mobiliario Mid-Century artesanal MIST DESIGN.">
   <meta name="twitter:image" content="https://assets.zyrosite.com/xnVtBOd44LiC4fNz/mist-ambientes-54WaDpksqSr0326R.png">
 
-  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230u">
+  <link rel="stylesheet" href="assets/mist-theme.css?v=20261230v">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,8 +50,8 @@
     "priceRange": "$$$"
   }
   </script>
-  <script defer src="data/mist-catalog.js?v=20261230u"></script>
-  <script defer src="assets/mist-app.js?v=20261230u"></script>
+  <script defer src="data/mist-catalog.js?v=20261230v"></script>
+  <script defer src="assets/mist-app.js?v=20261230v"></script>
 </head>
 <body class="pdp-body-mesh" style="background-color:#F6F3EE;">
   <div id="mistHeader"></div>
@@ -144,7 +144,9 @@
       const gallery = rawGallery.length ? [...new Set(rawGallery)] : [D.brand.ambient_img];
 
       let activeVariantIdx = 0;
-      let activeImgIdx = 0;
+      const firstVarImg = product.variants && product.variants[0] && product.variants[0].image;
+      const initImgIdx = firstVarImg ? gallery.indexOf(firstVarImg) : -1;
+      let activeImgIdx = initImgIdx >= 0 ? initImgIdx : 0;
       let qty = 1;
 
       const renderGallery = (animateSwap = false) => {
@@ -179,6 +181,34 @@
         thumbCol.querySelectorAll('[data-idx]').forEach(btn => {
           btn.addEventListener('click', () => {
             activeImgIdx = Number(btn.dataset.idx);
+            const clickedImg = gallery[activeImgIdx];
+
+            // Sincronización bidireccional: al elegir una foto, selecciona la variante/color correspondiente
+            if (clickedImg && Array.isArray(product.variants) && product.variants.length > 1) {
+              const curVar = product.variants[activeVariantIdx];
+              const curOpts = (curVar && Array.isArray(curVar.options)) ? curVar.options : [];
+              const matchingIndices = product.variants
+                .map((vr, idx) => (vr.image && vr.image === clickedImg ? idx : -1))
+                .filter(idx => idx !== -1);
+
+              if (matchingIndices.length) {
+                // Si hay múltiples opciones (ej. Medida + Color), prioriza mantener la medida/opción actual
+                let bestIdx = matchingIndices[0];
+                if (matchingIndices.length > 1 && curOpts.length > 1) {
+                  let bestScore = -1;
+                  matchingIndices.forEach((idx) => {
+                    const opts = product.variants[idx].options || [];
+                    const score = opts.reduce((acc, val, i) => acc + (val === curOpts[i] ? 1 : 0), 0);
+                    if (score > bestScore) { bestScore = score; bestIdx = idx; }
+                  });
+                }
+                if (bestIdx !== activeVariantIdx) {
+                  activeVariantIdx = bestIdx;
+                  renderRightCol();
+                }
+              }
+            }
+
             renderGallery(true);
           });
         });
