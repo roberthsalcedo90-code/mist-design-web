@@ -240,17 +240,17 @@
         <div class="mist-prod-media">
           ${badge}
           <button type="button" class="prod-heart-btn ${liked ? 'liked' : ''}" data-pid="${p.id}" onclick="MistApp.toggleWish('${p.id}')" aria-label="Guardar favorito">${liked ? '♥' : '♡'}</button>
-          <a href="producto.html?slug=${encodeURIComponent(p.slug)}" style="display:block; width:100%; height:100%;">
+          <a href="producto.html?slug=${encodeURIComponent(p.slug)}" class="mist-prod-media-link">
             <img class="img-main" src="${img1}" alt="${p.title}" loading="lazy">
             ${img2 !== img1 ? `<img class="img-hover" src="${img2}" alt="${p.title}" loading="lazy">` : ''}
           </a>
           <button type="button" class="prod-quick-bag-btn" onclick="event.preventDefault(); event.stopPropagation(); ${buyAction}" title="${hasVariants ? 'Elegir color y agregar al carrito' : 'Agregar al carrito'}" aria-label="Agregar ${p.title} al carrito">${bagPlusSvg}</button>
         </div>
-        <div style="padding:0.85rem 0.35rem 0; display:flex; flex-direction:column; gap:0.25rem; flex:1;">
-          <div style="font-size:0.66rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted);">${getMainSpaceLabel(p)}</div>
-          <a href="producto.html?slug=${encodeURIComponent(p.slug)}" style="font-size:0.94rem; font-weight:700; color:var(--ink); line-height:1.25;">${p.title}</a>
-          <div style="margin-top:auto; padding-top:0.55rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-            <span style="font-size:0.86rem; font-weight:700; color:var(--forest-btn);">${formatCOP(p.price)}</span>
+        <div class="mist-prod-body">
+          <span class="mist-prod-cat">${getMainSpaceLabel(p)}</span>
+          <a href="producto.html?slug=${encodeURIComponent(p.slug)}" class="mist-prod-title">${p.title}</a>
+          <div class="mist-prod-footer">
+            <span class="mist-prod-price">${formatCOP(p.price)}</span>
             <button type="button" class="circle-accent-btn" onclick="${buyAction}" title="${hasVariants ? 'Elegir acabado' : 'Agregar a la bolsa'}" aria-label="Agregar ${p.title}">&rarr;</button>
           </div>
         </div>
@@ -269,14 +269,17 @@
 
     host.className = 'mist-side-carousel__shell';
     host.innerHTML = `
-      <button type="button" class="mist-side-arrow mist-side-arrow--prev" aria-label="Productos anteriores">&larr;</button>
       <div class="mist-side-track" role="region" tabindex="0" aria-label="${label.replace(/"/g, '&quot;')}">
         ${items.map(renderProductCard).join('')}
       </div>
-      <button type="button" class="mist-side-arrow mist-side-arrow--next" aria-label="Siguientes productos">&rarr;</button>
+      <div class="mist-carousel-nav" aria-label="Controles del carrusel">
+        <button type="button" class="mist-side-arrow mist-side-arrow--prev" aria-label="Productos anteriores">&larr;</button>
+        <button type="button" class="mist-side-arrow mist-side-arrow--next" aria-label="Siguientes productos">&rarr;</button>
+      </div>
     `;
 
     const track = host.querySelector('.mist-side-track');
+    const navWrap = host.querySelector('.mist-carousel-nav');
     const prevBtn = host.querySelector('.mist-side-arrow--prev');
     const nextBtn = host.querySelector('.mist-side-arrow--next');
     if (!track || !prevBtn || !nextBtn) return;
@@ -302,8 +305,12 @@
       const noOverflow = maxScroll <= 2;
       prevBtn.disabled = track.scrollLeft <= 2;
       nextBtn.disabled = noOverflow || track.scrollLeft >= maxScroll;
-      prevBtn.hidden = noOverflow && items.length <= 4;
-      nextBtn.hidden = noOverflow && items.length <= 4;
+      if (navWrap) {
+        navWrap.hidden = noOverflow && items.length <= 4;
+      } else {
+        prevBtn.hidden = noOverflow && items.length <= 4;
+        nextBtn.hidden = noOverflow && items.length <= 4;
+      }
     };
 
     const scrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
