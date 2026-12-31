@@ -297,7 +297,8 @@
       if (!card) return 300;
       const styles = getComputedStyle(track);
       const gap = parseFloat(styles.columnGap || styles.gap || '18') || 18;
-      return card.getBoundingClientRect().width + gap;
+      const single = card.getBoundingClientRect().width + gap;
+      return window.innerWidth <= 560 ? single * 2 : single;
     };
 
     const syncArrows = () => {
@@ -306,10 +307,10 @@
       prevBtn.disabled = track.scrollLeft <= 2;
       nextBtn.disabled = noOverflow || track.scrollLeft >= maxScroll;
       if (navWrap) {
-        navWrap.hidden = noOverflow && items.length <= 4;
+        navWrap.hidden = noOverflow;
       } else {
-        prevBtn.hidden = noOverflow && items.length <= 4;
-        nextBtn.hidden = noOverflow && items.length <= 4;
+        prevBtn.hidden = noOverflow;
+        nextBtn.hidden = noOverflow;
       }
     };
 
