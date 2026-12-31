@@ -1577,13 +1577,13 @@ button { cursor: pointer; }
 }
 .pdp-specs-heading {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #6C7573;
-  margin: 0 0 0.5rem;
-  line-height: 1.3;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: #5C6865;
+  margin: 0 0 0.4rem;
+  line-height: 1.35;
 }
 
 /* Descripción detallada y tabla técnica editorial (unificada 100% tipo Retro Table) */
@@ -1601,12 +1601,12 @@ button { cursor: pointer; }
 .pdp-rich-desc h2,
 .pdp-rich-desc .pdp-editorial-title {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
-  font-weight: 800;
+  font-size: clamp(1.15rem, 1.55vw, 1.32rem);
+  font-weight: 700;
   color: #0D231F;
-  margin: 0 0 0.9rem;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
 }
 .pdp-rich-desc h3,
 .pdp-rich-desc h4,
@@ -11072,13 +11072,13 @@ section h3:not(.article-shop-head h3),
 
 .pdp-specs-heading {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #6C7573;
-  margin: 0 0 0.5rem;
-  line-height: 1.3;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: #5C6865;
+  margin: 0 0 0.4rem;
+  line-height: 1.35;
 }
 
 /* Unificación absoluta de ficha de producto (modelo Retro Table en las 75 referencias) */
@@ -11086,12 +11086,12 @@ section h3:not(.article-shop-head h3),
 .pdp-rich-desc h2,
 .pdp-rich-desc .pdp-editorial-title {
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.15rem, 1.55vw, 1.32rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   color: #0D231F;
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.75rem;
 }
 .pdp-rich-desc .pdp-feat-title,
 .pdp-desc-acc__inner h3,
@@ -11132,7 +11132,7 @@ section h3:not(.article-shop-head h3),
   .pdp-rich-desc h1,
   .pdp-rich-desc h2,
   .pdp-rich-desc .pdp-editorial-title {
-    font-size: clamp(1.3rem, 5.4vw, 1.65rem);
+    font-size: 1.12rem;
   }
 }
 
